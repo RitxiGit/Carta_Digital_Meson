@@ -1,0 +1,157 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return isVerifiedUser() && (
+        request.auth.token.email == 'richitarazona@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isValidCategoria(cat) {
+      return cat in [
+        'Fritos',
+        'Raciones',
+        'Ensaladas',
+        'Bocatas Tortillas',
+        'Bocatas Otros',
+        'Bocatas Especiales',
+        'Postres',
+        'Vinos / Ardoak'
+      ];
+    }
+
+    function isValidProducto(data) {
+      return data.keys().hasAll([
+          'nombreEs',
+          'nombreEu',
+          'descripcionEs',
+          'descripcionEu',
+          'categoria',
+          'tieneMedio',
+          'precioEntero',
+          'precioMedio',
+          'unidadPrecio',
+          'orden',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'nombreEs',
+          'nombreEu',
+          'descripcionEs',
+          'descripcionEu',
+          'categoria',
+          'tieneMedio',
+          'precioEntero',
+          'precioMedio',
+          'unidadPrecio',
+          'orden',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.nombreEs is string && data.nombreEs.size() >= 1 && data.nombreEs.size() <= 160
+        && data.nombreEu is string && data.nombreEu.size() >= 1 && data.nombreEu.size() <= 160
+        && data.descripcionEs is string && data.descripcionEs.size() <= 400
+        && data.descripcionEu is string && data.descripcionEu.size() <= 400
+        && data.categoria is string && data.categoria.size() <= 40 && isValidCategoria(data.categoria)
+        && data.tieneMedio is bool
+        && data.precioEntero is number && data.precioEntero >= 0 && data.precioEntero <= 1000
+        && data.precioMedio is number && data.precioMedio >= 0 && data.precioMedio <= 1000
+        && data.unidadPrecio is string && data.unidadPrecio.size() <= 16
+        && data.orden is number && data.orden >= -1000000 && data.orden <= 1000000
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidAdminUser(data) {
+      return data.keys().hasAll(['email', 'role', 'createdAt'])
+        && data.keys().hasOnly(['email', 'role', 'createdAt'])
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 160
+        && data.role == 'admin'
+        && data.createdAt is timestamp;
+    }
+
+    function isValidSeedMeta(data) {
+      return data.keys().hasAll(['seeded', 'count', 'updatedAt'])
+        && data.keys().hasOnly(['seeded', 'count', 'updatedAt'])
+        && data.seeded is bool
+        && data.count is number && data.count >= 0 && data.count <= 1000
+        && data.updatedAt is timestamp;
+    }
+
+    // Public digital menu (no PII)
+    match /productos/{productoId} {
+      allow get: if isValidId(productoId);
+      allow list: if true;
+      allow create: if isAdmin()
+        && isValidId(productoId)
+        && isValidProducto(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isAdmin()
+        && isValidId(productoId)
+        && isValidProducto(incoming())
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          incoming().diff(existing()).affectedKeys().hasOnly(['precioEntero', 'precioMedio', 'updatedAt']) ||
+          incoming().diff(existing()).affectedKeys().hasOnly(['orden', 'updatedAt']) ||
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'nombreEs', 'nombreEu', 'descripcionEs', 'descripcionEu',
+            'categoria', 'tieneMedio', 'precioEntero', 'precioMedio', 'unidadPrecio', 'orden', 'updatedAt'
+          ])
+        );
+      allow delete: if isAdmin() && isValidId(productoId);
+    }
+
+    // Admin allowlist
+    match /admins/{adminUid} {
+      allow get: if isValidId(adminUid) && isSignedIn() && (request.auth.uid == adminUid || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isAdmin()
+        && isValidId(adminUid)
+        && isValidAdminUser(incoming())
+        && incoming().createdAt == request.time;
+      allow update: if false;
+      allow delete: if isAdmin() && isValidId(adminUid);
+    }
+
+    // Seed sentinel metadata
+    match /meta/{docId} {
+      allow get: if isValidId(docId) && isAdmin();
+      allow list: if false;
+      allow create, update: if isAdmin()
+        && isValidId(docId)
+        && isValidSeedMeta(incoming())
+        && incoming().updatedAt == request.time;
+      allow delete: if isAdmin() && isValidId(docId);
+    }
+  }
+}

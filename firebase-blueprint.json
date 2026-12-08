@@ -1,0 +1,148 @@
+{
+  "entities": {
+    "Producto": {
+      "title": "Producto",
+      "description": "Elemento de la carta del Mesón de la Nabarrería en castellano y euskera con soporte para tarifa única o doble (Entero / Medio 1/2).",
+      "type": "object",
+      "properties": {
+        "nombreEs": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160,
+          "description": "Nombre del producto en castellano."
+        },
+        "nombreEu": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160,
+          "description": "Nombre del producto en euskera."
+        },
+        "descripcionEs": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 400,
+          "description": "Descripción o ingredientes en castellano."
+        },
+        "descripcionEu": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 400,
+          "description": "Descripción o ingredientes en euskera."
+        },
+        "categoria": {
+          "type": "string",
+          "enum": [
+            "Fritos",
+            "Raciones",
+            "Ensaladas",
+            "Bocatas Tortillas",
+            "Bocatas Otros",
+            "Bocatas Especiales",
+            "Postres",
+            "Vinos / Ardoak"
+          ],
+          "description": "Categoría de la carta a la que pertenece el producto."
+        },
+        "tieneMedio": {
+          "type": "boolean",
+          "description": "Indica si el producto tiene tarifa doble (Medio 1/2 y Entero)."
+        },
+        "precioEntero": {
+          "type": "number",
+          "description": "Precio entero (o precio único si tieneMedio es false) en euros."
+        },
+        "precioMedio": {
+          "type": "number",
+          "description": "Precio del medio bocadillo (1/2) en euros."
+        },
+        "unidadPrecio": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 16,
+          "description": "Sufijo opcional de unidad de precio (p. ej. '/ud')."
+        },
+        "orden": {
+          "type": "number",
+          "description": "Posición de ordenación ascendente en la carta y panel admin."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Marca temporal de creación establecida por el servidor."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Marca temporal de última actualización establecida por el servidor."
+        }
+      },
+      "required": [
+        "nombreEs",
+        "nombreEu",
+        "descripcionEs",
+        "descripcionEu",
+        "categoria",
+        "tieneMedio",
+        "precioEntero",
+        "precioMedio",
+        "unidadPrecio",
+        "orden",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Documento de autorización de administrador en Firestore.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["email", "role", "createdAt"]
+    },
+    "SeedMeta": {
+      "title": "SeedMeta",
+      "description": "Documento centinela para registrar que la carta inicial ya fue cargada en Firestore.",
+      "type": "object",
+      "properties": {
+        "seeded": {
+          "type": "boolean"
+        },
+        "count": {
+          "type": "number"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["seeded", "count", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/productos/{productoId}": {
+      "schema": { "$ref": "#/entities/Producto" },
+      "description": "Colección pública de lectura en tiempo real con todos los productos de la carta."
+    },
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Lista blanca de administradores autorizados."
+    },
+    "/meta/{docId}": {
+      "schema": { "$ref": "#/entities/SeedMeta" },
+      "description": "Metadatos internos de inicialización de la carta."
+    }
+  }
+}

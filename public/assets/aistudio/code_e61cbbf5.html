@@ -1,0 +1,860 @@
+<!DOCTYPE html><html class="dark" lang="es"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Mesón de la Nabarrería — Carta / Menú</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=Syne:wght@600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-container-highest": "#1f1f1f",
+            "on-tertiary-fixed-variant": "#653e00",
+            "surface-bright": "#262626",
+            "on-secondary-container": "#ff9f95",
+            "tertiary": "#ffb95f",
+            "tertiary-container": "#a06500",
+            "primary-fixed": "#ffdad6",
+            "outline-variant": "#2e2e2e",
+            "inverse-surface": "#eaeae6",
+            "on-primary-fixed-variant": "#93000b",
+            "on-tertiary-fixed": "#2a1700",
+            "tertiary-fixed-dim": "#ffb95f",
+            "secondary-container": "#b91c1c",
+            "surface-container-lowest": "#0b0b0b",
+            "surface-variant": "#1f1f1f",
+            "secondary-fixed": "#ffdad6",
+            "secondary-fixed-dim": "#ffb4ac",
+            "surface": "#0b0b0b",
+            "on-primary": "#ffffff",
+            "on-secondary-fixed-variant": "#8e1214",
+            "surface-container": "#141414",
+            "tertiary-fixed": "#ffddb8",
+            "on-surface": "#ffffff",
+            "on-primary-container": "#ffffff",
+            "surface-container-high": "#1f1f1f",
+            "primary-fixed-dim": "#ffb4ab",
+            "on-error": "#690005",
+            "background": "#0b0b0b",
+            "surface-tint": "#dc2626",
+            "surface-container-low": "#141414",
+            "on-tertiary": "#472a00",
+            "secondary": "#dc2626",
+            "on-secondary-fixed": "#410002",
+            "surface-dim": "#0b0b0b",
+            "inverse-on-surface": "#141414",
+            "on-background": "#ffffff",
+            "on-secondary": "#ffffff",
+            "outline": "#525252",
+            "on-error-container": "#ffdad6",
+            "error": "#ffb4ab",
+            "on-tertiary-container": "#fff7f1",
+            "on-primary-fixed": "#410002",
+            "primary": "#dc2626",
+            "primary-container": "#dc2626",
+            "inverse-primary": "#bf0715",
+            "error-container": "#93000a",
+            "on-surface-variant": "#eaeae6"
+          },
+          "borderRadius": {
+            "DEFAULT": "1rem",
+            "lg": "2rem",
+            "xl": "3rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "gutter": "1rem",
+            "space-sm": "0.5rem",
+            "gutter-desktop": "1.5rem",
+            "space-md": "1rem",
+            "margin-tablet": "2rem",
+            "margin-desktop": "3rem",
+            "space-lg": "1.5rem",
+            "space-xs": "0.25rem",
+            "space-xl": "2.5rem",
+            "margin": "1rem"
+          },
+          "fontFamily": {
+            "body-md": ["Hanken Grotesk"],
+            "headline-lg": ["Syne"],
+            "body-sm": ["Hanken Grotesk"],
+            "label-sm": ["Space Grotesk"],
+            "label-md": ["Space Grotesk"],
+            "label-bilingual": ["Space Grotesk"],
+            "body-lg": ["Hanken Grotesk"],
+            "display-lg-mobile": ["Syne"],
+            "display-lg": ["Syne"],
+            "headline-md": ["Syne"],
+            "headline-sm": ["Syne"]
+          },
+          "fontSize": {
+            "body-md": ["15px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "headline-lg": ["32px", { "lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+            "body-sm": ["13px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "500" }],
+            "label-md": ["13px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "label-bilingual": ["11px", { "lineHeight": "14px", "letterSpacing": "0.08em", "fontWeight": "700" }],
+            "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+            "display-lg-mobile": ["34px", { "lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+            "display-lg": ["48px", { "lineHeight": "52px", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+            "headline-md": ["24px", { "lineHeight": "30px", "letterSpacing": "-0.01em", "fontWeight": "800" }],
+            "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "700" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-[#0B0B0B] text-white font-body-md text-body-md antialiased selection:bg-[#DC2626] selection:text-white">
+<!-- Fixed TopAppBar -->
+<header class="fixed top-0 left-0 right-0 z-50 bg-[#0B0B0B]/95 backdrop-blur-md border-b border-outline-variant/60">
+<div class="flex justify-between items-center w-full px-4 md:px-12 max-w-7xl mx-auto h-16">
+<a aria-label="Volver al inicio" class="flex items-center justify-center w-10 h-10 rounded-full text-[#EAEAE6] hover:bg-[#141414] hover:text-white active:scale-95 transition-all duration-150" href="/">
+<span class="material-symbols-outlined" data-icon="arrow_back">arrow_back</span>
+</a>
+<h1 class="font-headline-sm text-headline-sm font-extrabold text-white tracking-tight uppercase truncate px-2">Mesón de la Nabarrería</h1>
+<a class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#141414] border border-outline-variant text-white font-label-bilingual text-label-bilingual hover:bg-[#1f1f1f] active:scale-95 transition-all duration-150" href="/eu">
+<span class="material-symbols-outlined text-[16px]" data-icon="translate">translate</span>
+<span>EU</span>
+</a>
+</div>
+<!-- Sticky Category Quick-Jump Bar -->
+<nav aria-label="Categorías de la carta" class="w-full bg-[#141414]/95 backdrop-blur-md border-t border-outline-variant/40">
+<div class="max-w-4xl mx-auto px-4 md:px-12 py-2.5 flex items-center gap-2 overflow-x-auto no-scrollbar">
+<a class="shrink-0 px-3.5 py-1.5 rounded-full bg-[#DC2626] text-white font-label-md text-label-md transition-all duration-150" href="#fritos">Fritos</a>
+<a class="shrink-0 px-3.5 py-1.5 rounded-full bg-[#0B0B0B] border border-outline-variant text-[#EAEAE6] hover:border-[#DC2626] hover:text-white font-label-md text-label-md transition-all duration-150" href="#raciones">Raciones</a>
+<a class="shrink-0 px-3.5 py-1.5 rounded-full bg-[#0B0B0B] border border-outline-variant text-[#EAEAE6] hover:border-[#DC2626] hover:text-white font-label-md text-label-md transition-all duration-150" href="#ensaladas">Ensaladas</a>
+<a class="shrink-0 px-3.5 py-1.5 rounded-full bg-[#0B0B0B] border border-outline-variant text-[#EAEAE6] hover:border-[#DC2626] hover:text-white font-label-md text-label-md transition-all duration-150" href="#bocatas">Bocatas</a>
+<a class="shrink-0 px-3.5 py-1.5 rounded-full bg-[#0B0B0B] border border-outline-variant text-[#EAEAE6] hover:border-[#DC2626] hover:text-white font-label-md text-label-md transition-all duration-150" href="#bocatas-especiales">Bocatas Especiales</a>
+<a class="shrink-0 px-3.5 py-1.5 rounded-full bg-[#0B0B0B] border border-outline-variant text-[#EAEAE6] hover:border-[#DC2626] hover:text-white font-label-md text-label-md transition-all duration-150" href="#postres">Postres</a>
+</div>
+</nav>
+</header>
+<!-- Main Continuous Scroll Menu -->
+<main class="max-w-4xl mx-auto px-4 md:px-12 pt-32 pb-24 space-y-10">
+<!-- Editorial Intro & Celiac Note -->
+<section class="pt-2 pb-2 space-y-3">
+<div>
+<p class="font-label-bilingual text-label-bilingual text-[#DC2626] tracking-widest uppercase">CASCO ANTIGUO · PAMPLONA</p>
+<h2 class="font-headline-lg text-headline-lg text-white uppercase tracking-tight mt-1">Nuestra Carta</h2>
+<p class="font-body-sm text-body-sm text-[#EAEAE6] mt-1">Selección directa de barra y cocina. Pide desde tu mesa o en la barra.</p>
+</div>
+<div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-DEFAULT bg-[#141414] border border-[#DC2626]/60 text-white">
+<span class="material-symbols-outlined text-[18px] text-[#DC2626]" data-icon="info">info</span>
+<span class="font-label-md text-label-md text-[#EAEAE6]">Nota: Tenemos pan para celíacos</span>
+</div>
+</section>
+<!-- Category 1: FRITOS -->
+<section class="scroll-mt-32 space-y-3" id="fritos">
+<div class="flex items-baseline justify-between pb-2 border-b-2 border-[#DC2626]">
+<h3 class="font-headline-md text-headline-md text-white uppercase tracking-tight">Fritos</h3>
+<span class="font-label-sm text-label-sm text-[#EAEAE6] uppercase">De nuestra barra</span>
+</div>
+<div class="space-y-2.5">
+<article class="menu-item bg-[#141414] border border-outline-variant rounded-DEFAULT p-4 flex items-center justify-between gap-4" data-id="frito-ind" data-price="2.60" data-qty="0">
+<div class="min-w-0 flex-1">
+<h4 class="font-headline-sm text-headline-sm text-white">Fritos individuales</h4>
+<p class="font-body-sm text-body-sm text-[#EAEAE6] mt-1">Gamba, Jamón y Queso, Pimiento, Roquefort, Espinaca, Croqueta, Hongo.</p>
+</div>
+<div class="shrink-0 flex flex-col items-end gap-2">
+<span class="font-label-md text-label-md font-bold text-[#DC2626]">2,60 €/ud</span>
+<div class="action-slot">
+<button class="px-3.5 py-1.5 rounded-full bg-[#DC2626] text-white font-label-md text-label-md font-semibold hover:bg-[#b91c1c] active:scale-95 transition-all" onclick="updateQty('frito-ind', 1)" type="button">+ Añadir</button>
+</div>
+</div>
+</article>
+<article class="menu-item bg-[#141414] border border-outline-variant rounded-DEFAULT p-4 flex items-center justify-between gap-4" data-id="frito-mini" data-price="7.50" data-qty="0">
+<div class="min-w-0 flex-1">
+<h4 class="font-headline-sm text-headline-sm text-white">Mini fritos variados (8 uds)</h4>
+</div>
+<div class="shrink-0 flex flex-col items-end gap-2">
+<span class="font-label-md text-label-md font-bold text-[#DC2626]">7,50 €</span>
+<div class="action-slot">
+<button class="px-3.5 py-1.5 rounded-full bg-[#DC2626] text-white font-label-md text-label-md font-semibold hover:bg-[#b91c1c] active:scale-95 transition-all" onclick="updateQty('frito-mini', 1)" type="button">+ Añadir</button>
+</div>
+</div>
+</article>
+<article class="menu-item bg-[#141414] border border-outline-variant rounded-DEFAULT p-4 flex items-center justify-between gap-4" data-id="frito-rabas" data-price="9.50" data-qty="0">
+<div class="min-w-0 flex-1">
+<h4 class="font-headline-sm text-headline-sm text-white">Rabas Ración</h4>
+</div>
+<div class="shrink-0 flex flex-col items-end gap-2">
+<span class="font-label-md text-label-md font-bold text-[#DC2626]">9,50 €</span>
+<div class="action-slot">
+<button class="px-3.5 py-1.5 rounded-full bg-[#DC2626] text-white font-label-md text-label-md font-semibold hover:bg-[#b91c1c] active:scale-95 transition-all" onclick="updateQty('frito-rabas', 1)" type="button">+ Añadir</button>
+</div>
+</div>
+</article>
+<article class="menu-item bg-[#141414] border border-outline-variant rounded-DEFAULT p-4 flex items-center justify-between gap-4" data-id="frito-rabas-media" data-price="6.50" data-qty="0">
+<div class="min-w-0 flex-1">
+<h4 class="font-headline-sm text-headline-sm text-white">Rabas 1/2 Ración</h4>
+</div>
+<div class="shrink-0 flex flex-col items-end gap-2">
+<span class="font-label-md text-label-md font-bold text-[#DC2626]">6,50 €</span>
+<div class="action-slot">
+<button class="px-3.5 py-1.5 rounded-full bg-[#DC2626] text-white font-label-md text-label-md font-semibold hover:bg-[#b91c1c] active:scale-95 transition-all" onclick="updateQty('frito-rabas-media', 1)" type="button">+ Añadir</button>
+</div>
+</div>
+</article>
+</div>
+</section>
+<!-- Category 2: RACIONES -->
+<section class="scroll-mt-32 space-y-3" id="raciones">
+<div class="flex items-baseline justify-between pb-2 border-b-2 border-[#DC2626]">
+<h3 class="font-headline-md text-headline-md text-white uppercase tracking-tight">Raciones</h3>
+<span class="font-label-sm text-label-sm text-[#EAEAE6] uppercase">Para compartir</span>
+</div>
+<div class="space-y-2.5">
+<article class="menu-item bg-[#141414] border border-outline-variant rounded-DEFAULT p-4 flex items-center justify-between gap-4" data-id="rac-olivas" data-price="3.00" data-qty="0">
+<div class="min-w-0 flex-1"><h4 class="font-headline-sm text-headline-sm text-white">Olivas</h4></div>
+<div class="shrink-0 flex flex-col items-end gap-2">
+<span class="font-label-md text-label-md font-bold text-[#DC2626]">3,00 €</span>
+<div class="action-slot"><button class="px-3.5 py-1.5 rounded-full bg-[#DC2626] text-white font-label-md text-label-md font-semibold hover:bg-[#b91c1c] active:scale-95 transition-all" onclick="updateQty('rac-olivas', 1)" type="button">+ Añadir</button></div>
+</div>
+</article>
+<article class="menu-item bg-[#141414] border border-outline-variant rounded-DEFAULT p-4 flex items-center justify-between gap-4" data-id="rac-pollo" data-price="7.00" data-qty="0">
+<div class="min-w-0 flex-1"><h4 class="font-headline-sm text-headline-sm text-white">Crujientes de pollo</h4></div>
+<div class="shrink-0 flex flex-col items-end gap-2">
+<span class="font-label-md text-label-md font-bold text-[#DC2626]">7,00 €</span>
+<div class="action-slot"><button class="px-3.5 py-1.5 rounded-full bg-[#DC2626] text-white font-label-md text-label-md font-semibold hover:bg-[#b91c1c] active:scale-95 transition-all" onclick="updateQty('rac-pollo', 1)" type="button">+ Añadir</button></div>
+</div>
+</article>
+<article class="menu-item bg-[#141414] border border-outline-variant rounded-DEFAULT p-4 flex items-center justify-between gap-4" data-id="rac-bravas" data-price="6.50" data-qty="0">
+<div class="min-w-0 flex-1"><h4 class="font-headline-sm text-headline-sm text-white">Patatas bravas</h4></div>
+<div class="shrink-0 flex flex-col items-end gap-2">
+<span class="font-label-md text-label-md font-bold text-[#DC2626]">6,50 €</span>
+<div class="action-slot"><button class="px-3.5 py-1.5 rounded-full bg-[#DC2626] text-white font-label-md text-label-md font-semibold hover:bg-[#b91c1c] active:scale-95 transition-all" onclick="updateQty('rac-bravas', 1)" type="button">+ Añadir</button></div>
+</div>
+</article>
+<article class="menu-item bg-[#141414] border border-outline-variant rounded-DEFAULT p-4 flex items-center justify-between gap-4" data-id="rac-bravas-media" data-price="5.00" data-qty="0">
+<div class="min-w-0 flex-1"><h4 class="font-headline-sm text-headline-sm text-white">1/2 Patatas bravas</h4></div>
+<div class="shrink-0 flex flex-col items-end gap-2">
+<span class="font-label-md text-label-md font-bold text-[#DC2626]">5,00 €</span>
+<div class="action-slot"><button class="px-3.5 py-1.5 rounded-full bg-[#DC2626] text-white font-label-md text-label-md font-semibold hover:bg-[#b91c1c] active:scale-95 transition-all" onclick="updateQty('rac-bravas-media', 1)" type="button">+ Añadir</button></div>
+</div>
+</article>
+<article class="menu-item bg-[#141414] border border-outline-variant rounded-DEFAULT p-4 flex items-center justify-between gap-4" data-id="rac-idiazabal" data-price="8.00" data-qty="0">
+<div class="min-w-0 flex-1"><h4 class="font-headline-sm text-headline-sm text-white">Queso Idiazabal Ahumado</h4></div>
+<div class="shrink-0 flex flex-col items-end gap-2">
+<span class="font-label-md text-label-md font-bold text-[#DC2626]">8,00 €</span>
+<div class="action-slot"><button class="px-3.5 py-1.5 rounded-full bg-[#DC2626] text-white font-label-md text-label-md font-semibold hover:bg-[#b91c1c] active:scale-95 transition-all" onclick="updateQty('rac-idiazabal', 1)" type="button">+ Añadir</button></div>
+</div>
+</article>
+<article class="menu-item bg-[#141414] border border-outline-variant rounded-DEFAULT p-4 flex items-center justify-between gap-4" data-id="rac-chorizo" data-price="7.50" data-qty="0">
+<div class="min-w-0 flex-1"><h4 class="font-headline-sm text-headline-sm text-white">Chorizo al Vino Blanco</h4></div>
+<div class="shrink-0 flex flex-col items-end gap-2">
+<span class="font-label-md text-label-md font-bold text-[#DC2626]">7,50 €</span>
+<div class="action-slot"><button class="px-3.5 py-1.5 rounded-full bg-[#DC2626] text-white font-label-md text-label-md font-semibold hover:bg-[#b91c1c] active:scale-95 transition-all" onclick="updateQty('rac-chorizo', 1)" type="button">+ Añadir</button></div>
+</div>
+</article>
+<article class="menu-item bg-[#141414] border border-outline-variant rounded-DEFAULT p-4 flex items-center justify-between gap-4" data-id="rac-txistorra" data-price="7.50" data-qty="0">
+<div class="min-w-0 flex-1"><h4 class="font-headline-sm text-headline-sm text-white">Cazuelita de Txistorra</h4></div>
+<div class="shrink-0 flex flex-col items-end gap-2">
+<span class="font-label-md text-label-md font-bold text-[#DC2626]">7,50 €</span>
+<div class="action-slot"><button class="px-3.5 py-1.5 rounded-full bg-[#DC2626] text-white font-label-md text-label-md font-semibold hover:bg-[#b91c1c] active:scale-95 transition-all" onclick="updateQty('rac-txistorra', 1)" type="button">+ Añadir</button></div>
+</div>
+</article>
+<article class="menu-item bg-[#141414] border border-outline-variant rounded-DEFAULT p-4 flex items-center justify-between gap-4" data-id="rac-ajoarriero" data-price="9.50" data-qty="0">
+<div class="min-w-0 flex-1"><h4 class="font-headline-sm text-headline-sm text-white">Cazuelita de Ajoarriero</h4></div>
+<div class="shrink-0 flex flex-col items-end gap-2">
+<span class="font-label-md text-label-md font-bold text-[#DC2626]">9,50 €</span>
+<div class="action-slot"><button class="px-3.5 py-1.5 rounded-full bg-[#DC2626] text-white font-label-md text-label-md font-semibold hover:bg-[#b91c1c] active:scale-95 transition-all" onclick="updateQty('rac-ajoarriero', 1)" type="button">+ Añadir</button></div>
+</div>
+</article>
+<article class="menu-item bg-[#141414] border border-outline-variant rounded-DEFAULT p-4 flex items-center justify-between gap-4" data-id="rac-ajoarriero-huevo" data-price="10.00" data-qty="0">
+<div class="min-w-0 flex-1"><h4 class="font-headline-sm text-headline-sm text-white">Cazuela de Ajoarriero + Huevo</h4></div>
+<div class="shrink-0 flex flex-col items-end gap-2">
+<span class="font-label-md text-label-md font-bold text-[#DC2626]">10,00 €</span>
+<div class="action-slot"><button class="px-3.5 py-1.5 rounded-full bg-[#DC2626] text-white font-label-md text-label-md font-semibold hover:bg-[#b91c1c] active:scale-95 transition-all" onclick="updateQty('rac-ajoarriero-huevo', 1)" type="button">+ Añadir</button></div>
+</div>
+</article>
+</div>
+</section>
+<!-- Category 3: ENSALADAS -->
+<section class="scroll-mt-32 space-y-3" id="ensaladas">
+<div class="flex items-baseline justify-between pb-2 border-b-2 border-[#DC2626]">
+<h3 class="font-headline-md text-headline-md text-white uppercase tracking-tight">Ensaladas</h3>
+<span class="font-label-sm text-label-sm text-[#EAEAE6] uppercase">Frescas</span>
+</div>
+<div class="space-y-2.5">
+<article class="menu-item bg-[#141414] border border-outline-variant rounded-DEFAULT p-4 flex items-center justify-between gap-4" data-id="ens-mixta" data-price="9.00" data-qty="0">
+<div class="min-w-0 flex-1">
+<h4 class="font-headline-sm text-headline-sm text-white">Mixta</h4>
+<p class="font-body-sm text-body-sm text-[#EAEAE6] mt-1">Lechuga, tomate, cebolla, atún, huevo duro y espárrago.</p>
+</div>
+<div class="shrink-0 flex flex-col items-end gap-2">
+<span class="font-label-md text-label-md font-bold text-[#DC2626]">9,00 €</span>
+<div class="action-slot"><button class="px-3.5 py-1.5 rounded-full bg-[#DC2626] text-white font-label-md text-label-md font-semibold hover:bg-[#b91c1c] active:scale-95 transition-all" onclick="updateQty('ens-mixta', 1)" type="button">+ Añadir</button></div>
+</div>
+</article>
+<article class="menu-item bg-[#141414] border border-outline-variant rounded-DEFAULT p-4 flex items-center justify-between gap-4" data-id="ens-vegetariana" data-price="9.00" data-qty="0">
+<div class="min-w-0 flex-1">
+<h4 class="font-headline-sm text-headline-sm text-white">Vegetariana</h4>
+<p class="font-body-sm text-body-sm text-[#EAEAE6] mt-1">Bouquet de lechugas, col lombarda, soja germinada, picatostes, maíz dulce, levadura de cerveza, vinagre de manzana.</p>
+</div>
+<div class="shrink-0 flex flex-col items-end gap-2">
+<span class="font-label-md text-label-md font-bold text-[#DC2626]">9,00 €</span>
+<div class="action-slot"><button class="px-3.5 py-1.5 rounded-full bg-[#DC2626] text-white font-label-md text-label-md font-semibold hover:bg-[#b91c1c] active:scale-95 transition-all" onclick="updateQty('ens-vegetariana', 1)" type="button">+ Añadir</button></div>
+</div>
+</article>
+<article class="menu-item bg-[#141414] border border-outline-variant rounded-DEFAULT p-4 flex items-center justify-between gap-4" data-id="ens-pasta" data-price="9.50" data-qty="0">
+<div class="min-w-0 flex-1">
+<h4 class="font-headline-sm text-headline-sm text-white">Pasta</h4>
+<p class="font-body-sm text-body-sm text-[#EAEAE6] mt-1">Espirales de verduras, jamón york, queso emmental, piña, huevo duro, vinagreta de mostaza.</p>
+</div>
+<div class="shrink-0 flex flex-col items-end gap-2">
+<span class="font-label-md text-label-md font-bold text-[#DC2626]">9,50 €</span>
+<div class="action-slot"><button class="px-3.5 py-1.5 rounded-full bg-[#DC2626] text-white font-label-md text-label-md font-semibold hover:bg-[#b91c1c] active:scale-95 transition-all" onclick="updateQty('ens-pasta', 1)" type="button">+ Añadir</button></div>
+</div>
+</article>
+<article class="menu-item bg-[#141414] border border-outline-variant rounded-DEFAULT p-4 flex items-center justify-between gap-4" data-id="ens-cesar" data-price="10.00" data-qty="0">
+<div class="min-w-0 flex-1">
+<h4 class="font-headline-sm text-headline-sm text-white">César Mesón</h4>
+<p class="font-body-sm text-body-sm text-[#EAEAE6] mt-1">Lechuga, hoja de roble, tomate cherry, picatostes, palomitas de pollo, queso parmesano y salsa César.</p>
+</div>
+<div class="shrink-0 flex flex-col items-end gap-2">
+<span class="font-label-md text-label-md font-bold text-[#DC2626]">10,00 €</span>
+<div class="action-slot"><button class="px-3.5 py-1.5 rounded-full bg-[#DC2626] text-white font-label-md text-label-md font-semibold hover:bg-[#b91c1c] active:scale-95 transition-all" onclick="updateQty('ens-cesar', 1)" type="button">+ Añadir</button></div>
+</div>
+</article>
+</div>
+</section>
+<!-- Category 4: BOCATAS -->
+<section class="scroll-mt-32 space-y-6" id="bocatas">
+<div class="flex items-baseline justify-between pb-2 border-b-2 border-[#DC2626]">
+<h3 class="font-headline-md text-headline-md text-white uppercase tracking-tight">Bocatas</h3>
+<span class="font-label-sm text-label-sm text-[#EAEAE6] uppercase">Entero / 1/2</span>
+</div>
+<!-- Subcategory: Tortillas -->
+<div class="space-y-2.5">
+<h4 class="font-label-bilingual text-label-bilingual text-[#DC2626] uppercase tracking-wider">Tortillas (Entero / 1/2)</h4>
+<!-- Example marked card: 01. Jamón -->
+<article class="bocata-card bg-[#141414] border border-outline-variant rounded-DEFAULT p-4 space-y-3" data-id="boc-01" data-price-entero="7.00" data-price-medio="5.50" data-selected="">
+<div class="min-w-0">
+<h5 class="font-headline-sm text-headline-sm text-white">01. Jamón</h5>
+</div>
+<div class="flex flex-wrap items-center justify-between gap-2"><div class="flex flex-wrap items-center gap-2"><button class="px-3.5 py-1.5 rounded-full bg-[#DC2626] text-white font-label-md text-label-md font-semibold hover:bg-[#b91c1c] active:scale-95 transition-all" onclick="selectBocataSize('boc-01', 'medio'); addBocataToOrder('boc-01')" type="button">+ Medio · 5,50 €</button><button class="px-3.5 py-1.5 rounded-full bg-[#DC2626] text-white font-label-md text-label-md font-semibold hover:bg-[#b91c1c] active:scale-95 transition-all" onclick="selectBocataSize('boc-01', 'entero'); addBocataToOrder('boc-01')" type="button">+ Entero · 7,00 €</button></div></div>
+
+</article>
+<article class="bocata-card bg-[#141414] border border-outline-variant rounded-DEFAULT p-4 space-y-3" data-id="boc-02" data-price-entero="7.00" data-price-medio="5.50" data-selected="">
+<div class="min-w-0"><h5 class="font-headline-sm text-headline-sm text-white">02. Jamón y queso</h5></div>
+<div class="flex flex-wrap items-center justify-between gap-2"><div class="flex flex-wrap items-center gap-2"><button class="px-3.5 py-1.5 rounded-full bg-[#DC2626] text-white font-label-md text-label-md font-semibold hover:bg-[#b91c1c] active:scale-95 transition-all" onclick="selectBocataSize('boc-02', 'medio'); addBocataToOrder('boc-02')" type="button">+ Medio · 5,50 €</button><button class="px-3.5 py-1.5 rounded-full bg-[#DC2626] text-white font-label-md text-label-md font-semibold hover:bg-[#b91c1c] active:scale-95 transition-all" onclick="selectBocataSize('boc-02', 'entero'); addBocataToOrder('boc-02')" type="button">+ Entero · 7,00 €</button></div></div>
+</article>
+<article class="bocata-card bg-[#141414] border border-outline-variant rounded-DEFAULT p-4 space-y-3" data-id="boc-03" data-price-entero="7.00" data-price-medio="5.50" data-selected="">
+<div class="min-w-0"><h5 class="font-headline-sm text-headline-sm text-white">03. Jamón York</h5></div>
+<div class="flex flex-wrap items-center justify-between gap-2"><div class="flex flex-wrap items-center gap-2"><button class="px-3.5 py-1.5 rounded-full bg-[#DC2626] text-white font-label-md text-label-md font-semibold hover:bg-[#b91c1c] active:scale-95 transition-all" onclick="selectBocataSize('boc-03', 'medio'); addBocataToOrder('boc-03')" type="button">+ Medio · 5,50 €</button><button class="px-3.5 py-1.5 rounded-full bg-[#DC2626] text-white font-label-md text-label-md font-semibold hover:bg-[#b91c1c] active:scale-95 transition-all" onclick="selectBocataSize('boc-03', 'entero'); addBocataToOrder('boc-03')" type="button">+ Entero · 7,00 €</button></div></div>
+</article>
+<article class="bocata-card bg-[#141414] border border-outline-variant rounded-DEFAULT p-4 space-y-3" data-id="boc-04" data-price-entero="7.00" data-price-medio="5.50" data-selected="">
+<div class="min-w-0"><h5 class="font-headline-sm text-headline-sm text-white">04. Queso</h5></div>
+<div class="flex flex-wrap items-center justify-between gap-2"><div class="flex flex-wrap items-center gap-2"><button class="px-3.5 py-1.5 rounded-full bg-[#DC2626] text-white font-label-md text-label-md font-semibold hover:bg-[#b91c1c] active:scale-95 transition-all" onclick="selectBocataSize('boc-04', 'medio'); addBocataToOrder('boc-04')" type="button">+ Medio · 5,50 €</button><button class="px-3.5 py-1.5 rounded-full bg-[#DC2626] text-white font-label-md text-label-md font-semibold hover:bg-[#b91c1c] active:scale-95 transition-all" onclick="selectBocataSize('boc-04', 'entero'); addBocataToOrder('boc-04')" type="button">+ Entero · 7,00 €</button></div></div>
+</article>
+<article class="bocata-card bg-[#141414] border border-outline-variant rounded-DEFAULT p-4 space-y-3" data-id="boc-05" data-price-entero="7.00" data-price-medio="5.50" data-selected="">
+<div class="min-w-0"><h5 class="font-headline-sm text-headline-sm text-white">05. Queso Roquefort</h5></div>
+<div class="flex flex-wrap items-center justify-between gap-2"><div class="flex flex-wrap items-center gap-2"><button class="px-3.5 py-1.5 rounded-full bg-[#DC2626] text-white font-label-md text-label-md font-semibold hover:bg-[#b91c1c] active:scale-95 transition-all" onclick="selectBocataSize('boc-05', 'medio'); addBocataToOrder('boc-05')" type="button">+ Medio · 5,50 €</button><button class="px-3.5 py-1.5 rounded-full bg-[#DC2626] text-white font-label-md text-label-md font-semibold hover:bg-[#b91c1c] active:scale-95 transition-all" onclick="selectBocataSize('boc-05', 'entero'); addBocataToOrder('boc-05')" type="button">+ Entero · 7,00 €</button></div></div>
+</article>
+<article class="bocata-card bg-[#141414] border border-outline-variant rounded-DEFAULT p-4 space-y-3" data-id="boc-06" data-price-entero="7.00" data-price-medio="5.50" data-selected="">
+<div class="min-w-0">
+<h5 class="font-headline-sm text-headline-sm text-white">06. Mendizale</h5>
+<p class="font-body-sm text-body-sm text-[#EAEAE6] mt-1">Atún, cebolla, pimiento verde, pimiento rojo y guindilla.</p>
+</div>
+<div class="flex flex-wrap items-center justify-between gap-2"><div class="flex flex-wrap items-center gap-2"><button class="px-3.5 py-1.5 rounded-full bg-[#DC2626] text-white font-label-md text-label-md font-semibold hover:bg-[#b91c1c] active:scale-95 transition-all" onclick="selectBocataSize('boc-06', 'medio'); addBocataToOrder('boc-06')" type="button">+ Medio · 5,50 €</button><button class="px-3.5 py-1.5 rounded-full bg-[#DC2626] text-white font-label-md text-label-md font-semibold hover:bg-[#b91c1c] active:scale-95 transition-all" onclick="selectBocataSize('boc-06', 'entero'); addBocataToOrder('boc-06')" type="button">+ Entero · 7,00 €</button></div></div>
+</article>
+<article class="bocata-card bg-[#141414] border border-outline-variant rounded-DEFAULT p-4 space-y-3" data-id="boc-07" data-price-entero="7.00" data-price-medio="5.50" data-selected="">
+<div class="min-w-0"><h5 class="font-headline-sm text-headline-sm text-white">07. Atún y cebolla</h5></div>
+<div class="flex flex-wrap items-center justify-between gap-2"><div class="flex flex-wrap items-center gap-2"><button class="px-3.5 py-1.5 rounded-full bg-[#DC2626] text-white font-label-md text-label-md font-semibold hover:bg-[#b91c1c] active:scale-95 transition-all" onclick="selectBocataSize('boc-07', 'medio'); addBocataToOrder('boc-07')" type="button">+ Medio · 5,50 €</button><button class="px-3.5 py-1.5 rounded-full bg-[#DC2626] text-white font-label-md text-label-md font-semibold hover:bg-[#b91c1c] active:scale-95 transition-all" onclick="selectBocataSize('boc-07', 'entero'); addBocataToOrder('boc-07')" type="button">+ Entero · 7,00 €</button></div></div>
+</article>
+<article class="bocata-card bg-[#141414] border border-outline-variant rounded-DEFAULT p-4 space-y-3" data-id="boc-08" data-price-entero="7.00" data-price-medio="5.50" data-selected="">
+<div class="min-w-0"><h5 class="font-headline-sm text-headline-sm text-white">08. Espárragos, atún</h5></div>
+<div class="flex flex-wrap items-center justify-between gap-2"><div class="flex flex-wrap items-center gap-2"><button class="px-3.5 py-1.5 rounded-full bg-[#DC2626] text-white font-label-md text-label-md font-semibold hover:bg-[#b91c1c] active:scale-95 transition-all" onclick="selectBocataSize('boc-08', 'medio'); addBocataToOrder('boc-08')" type="button">+ Medio · 5,50 €</button><button class="px-3.5 py-1.5 rounded-full bg-[#DC2626] text-white font-label-md text-label-md font-semibold hover:bg-[#b91c1c] active:scale-95 transition-all" onclick="selectBocataSize('boc-08', 'entero'); addBocataToOrder('boc-08')" type="button">+ Entero · 7,00 €</button></div></div>
+</article>
+<article class="bocata-card bg-[#141414] border border-outline-variant rounded-DEFAULT p-4 space-y-3" data-id="boc-09" data-price-entero="7.50" data-price-medio="6.00" data-selected="">
+<div class="min-w-0"><h5 class="font-headline-sm text-headline-sm text-white">09. Gambas y gulas</h5></div>
+<div class="flex flex-wrap items-center justify-between gap-2"><div class="flex flex-wrap items-center gap-2"><button class="px-3.5 py-1.5 rounded-full bg-[#DC2626] text-white font-label-md text-label-md font-semibold hover:bg-[#b91c1c] active:scale-95 transition-all" onclick="selectBocataSize('boc-09', 'medio'); addBocataToOrder('boc-09')" type="button">+ Medio · 6,00 €</button><button class="px-3.5 py-1.5 rounded-full bg-[#DC2626] text-white font-label-md text-label-md font-semibold hover:bg-[#b91c1c] active:scale-95 transition-all" onclick="selectBocataSize('boc-09', 'entero'); addBocataToOrder('boc-09')" type="button">+ Entero · 7,50 €</button></div></div>
+</article>
+<article class="bocata-card bg-[#141414] border border-outline-variant rounded-DEFAULT p-4 space-y-3" data-id="boc-10" data-price-entero="7.00" data-price-medio="5.50" data-selected="">
+<div class="min-w-0"><h5 class="font-headline-sm text-headline-sm text-white">10. Espinacas y queso</h5></div>
+<div class="flex flex-wrap items-center justify-between gap-2"><div class="flex flex-wrap items-center gap-2"><button class="px-3.5 py-1.5 rounded-full bg-[#DC2626] text-white font-label-md text-label-md font-semibold hover:bg-[#b91c1c] active:scale-95 transition-all" onclick="selectBocataSize('boc-10', 'medio'); addBocataToOrder('boc-10')" type="button">+ Medio · 5,50 €</button><button class="px-3.5 py-1.5 rounded-full bg-[#DC2626] text-white font-label-md text-label-md font-semibold hover:bg-[#b91c1c] active:scale-95 transition-all" onclick="selectBocataSize('boc-10', 'entero'); addBocataToOrder('boc-10')" type="button">+ Entero · 7,00 €</button></div></div>
+</article>
+<article class="bocata-card bg-[#141414] border border-outline-variant rounded-DEFAULT p-4 space-y-3" data-id="boc-11" data-price-entero="7.50" data-price-medio="6.00" data-selected="">
+<div class="min-w-0"><h5 class="font-headline-sm text-headline-sm text-white">11. Espinacas, gambas, vegetal</h5></div>
+<div class="flex flex-wrap items-center justify-between gap-2"><div class="flex flex-wrap items-center gap-2"><button class="px-3.5 py-1.5 rounded-full bg-[#DC2626] text-white font-label-md text-label-md font-semibold hover:bg-[#b91c1c] active:scale-95 transition-all" onclick="selectBocataSize('boc-11', 'medio'); addBocataToOrder('boc-11')" type="button">+ Medio · 6,00 €</button><button class="px-3.5 py-1.5 rounded-full bg-[#DC2626] text-white font-label-md text-label-md font-semibold hover:bg-[#b91c1c] active:scale-95 transition-all" onclick="selectBocataSize('boc-11', 'entero'); addBocataToOrder('boc-11')" type="button">+ Entero · 7,50 €</button></div></div>
+</article>
+<article class="bocata-card bg-[#141414] border border-outline-variant rounded-DEFAULT p-4 space-y-3" data-id="boc-12" data-price-entero="7.50" data-price-medio="6.00" data-selected="">
+<div class="min-w-0"><h5 class="font-headline-sm text-headline-sm text-white">12. Gambas y brotes de ajos</h5></div>
+<div class="flex flex-wrap items-center justify-between gap-2"><div class="flex flex-wrap items-center gap-2"><button class="px-3.5 py-1.5 rounded-full bg-[#DC2626] text-white font-label-md text-label-md font-semibold hover:bg-[#b91c1c] active:scale-95 transition-all" onclick="selectBocataSize('boc-12', 'medio'); addBocataToOrder('boc-12')" type="button">+ Medio · 6,00 €</button><button class="px-3.5 py-1.5 rounded-full bg-[#DC2626] text-white font-label-md text-label-md font-semibold hover:bg-[#b91c1c] active:scale-95 transition-all" onclick="selectBocataSize('boc-12', 'entero'); addBocataToOrder('boc-12')" type="button">+ Entero · 7,50 €</button></div></div>
+</article>
+<article class="bocata-card bg-[#141414] border border-outline-variant rounded-DEFAULT p-4 space-y-3" data-id="boc-13" data-price-entero="7.50" data-price-medio="6.00" data-selected="">
+<div class="min-w-0"><h5 class="font-headline-sm text-headline-sm text-white">13. Gambas y vegetal</h5></div>
+<div class="flex flex-wrap items-center justify-between gap-2"><div class="flex flex-wrap items-center gap-2"><button class="px-3.5 py-1.5 rounded-full bg-[#DC2626] text-white font-label-md text-label-md font-semibold hover:bg-[#b91c1c] active:scale-95 transition-all" onclick="selectBocataSize('boc-13', 'medio'); addBocataToOrder('boc-13')" type="button">+ Medio · 6,00 €</button><button class="px-3.5 py-1.5 rounded-full bg-[#DC2626] text-white font-label-md text-label-md font-semibold hover:bg-[#b91c1c] active:scale-95 transition-all" onclick="selectBocataSize('boc-13', 'entero'); addBocataToOrder('boc-13')" type="button">+ Entero · 7,50 €</button></div></div>
+</article>
+<article class="bocata-card bg-[#141414] border border-outline-variant rounded-DEFAULT p-4 space-y-3" data-id="boc-14" data-price-entero="7.00" data-price-medio="5.50" data-selected="">
+<div class="min-w-0"><h5 class="font-headline-sm text-headline-sm text-white">14. Calabacín, cebolla y queso</h5></div>
+<div class="flex flex-wrap items-center justify-between gap-2"><div class="flex flex-wrap items-center gap-2"><button class="px-3.5 py-1.5 rounded-full bg-[#DC2626] text-white font-label-md text-label-md font-semibold hover:bg-[#b91c1c] active:scale-95 transition-all" onclick="selectBocataSize('boc-14', 'medio'); addBocataToOrder('boc-14')" type="button">+ Medio · 5,50 €</button><button class="px-3.5 py-1.5 rounded-full bg-[#DC2626] text-white font-label-md text-label-md font-semibold hover:bg-[#b91c1c] active:scale-95 transition-all" onclick="selectBocataSize('boc-14', 'entero'); addBocataToOrder('boc-14')" type="button">+ Entero · 7,00 €</button></div></div>
+</article>
+<article class="bocata-card bg-[#141414] border border-outline-variant rounded-DEFAULT p-4 space-y-3" data-id="boc-15" data-price-entero="7.00" data-price-medio="5.50" data-selected="">
+<div class="min-w-0"><h5 class="font-headline-sm text-headline-sm text-white">15. Patata con loncha de jamón serrano</h5></div>
+<div class="flex flex-wrap items-center justify-between gap-2"><div class="flex flex-wrap items-center gap-2"><button class="px-3.5 py-1.5 rounded-full bg-[#DC2626] text-white font-label-md text-label-md font-semibold hover:bg-[#b91c1c] active:scale-95 transition-all" onclick="selectBocataSize('boc-15', 'medio'); addBocataToOrder('boc-15')" type="button">+ Medio · 5,50 €</button><button class="px-3.5 py-1.5 rounded-full bg-[#DC2626] text-white font-label-md text-label-md font-semibold hover:bg-[#b91c1c] active:scale-95 transition-all" onclick="selectBocataSize('boc-15', 'entero'); addBocataToOrder('boc-15')" type="button">+ Entero · 7,00 €</button></div></div>
+</article>
+<article class="bocata-card bg-[#141414] border border-outline-variant rounded-DEFAULT p-4 space-y-3" data-id="boc-16" data-price-entero="7.00" data-price-medio="5.50" data-selected="">
+<div class="min-w-0"><h5 class="font-headline-sm text-headline-sm text-white">16. Patata con txaka</h5></div>
+<div class="flex flex-wrap items-center justify-between gap-2"><div class="flex flex-wrap items-center gap-2"><button class="px-3.5 py-1.5 rounded-full bg-[#DC2626] text-white font-label-md text-label-md font-semibold hover:bg-[#b91c1c] active:scale-95 transition-all" onclick="selectBocataSize('boc-16', 'medio'); addBocataToOrder('boc-16')" type="button">+ Medio · 5,50 €</button><button class="px-3.5 py-1.5 rounded-full bg-[#DC2626] text-white font-label-md text-label-md font-semibold hover:bg-[#b91c1c] active:scale-95 transition-all" onclick="selectBocataSize('boc-16', 'entero'); addBocataToOrder('boc-16')" type="button">+ Entero · 7,00 €</button></div></div>
+</article>
+<article class="bocata-card bg-[#141414] border border-outline-variant rounded-DEFAULT p-4 space-y-3" data-id="boc-17" data-price-entero="7.00" data-price-medio="5.50" data-selected="">
+<div class="min-w-0"><h5 class="font-headline-sm text-headline-sm text-white">17. Setas con jamón</h5></div>
+<div class="flex flex-wrap items-center justify-between gap-2"><div class="flex flex-wrap items-center gap-2"><button class="px-3.5 py-1.5 rounded-full bg-[#DC2626] text-white font-label-md text-label-md font-semibold hover:bg-[#b91c1c] active:scale-95 transition-all" onclick="selectBocataSize('boc-17', 'medio'); addBocataToOrder('boc-17')" type="button">+ Medio · 5,50 €</button><button class="px-3.5 py-1.5 rounded-full bg-[#DC2626] text-white font-label-md text-label-md font-semibold hover:bg-[#b91c1c] active:scale-95 transition-all" onclick="selectBocataSize('boc-17', 'entero'); addBocataToOrder('boc-17')" type="button">+ Entero · 7,00 €</button></div></div>
+</article>
+<article class="bocata-card bg-[#141414] border border-outline-variant rounded-DEFAULT p-4 space-y-3" data-id="boc-19" data-price-entero="7.00" data-price-medio="5.50" data-selected="">
+<div class="min-w-0"><h5 class="font-headline-sm text-headline-sm text-white">19. Cebolla y queso</h5></div>
+<div class="flex flex-wrap items-center justify-between gap-2"><div class="flex flex-wrap items-center gap-2"><button class="px-3.5 py-1.5 rounded-full bg-[#DC2626] text-white font-label-md text-label-md font-semibold hover:bg-[#b91c1c] active:scale-95 transition-all" onclick="selectBocataSize('boc-19', 'medio'); addBocataToOrder('boc-19')" type="button">+ Medio · 5,50 €</button><button class="px-3.5 py-1.5 rounded-full bg-[#DC2626] text-white font-label-md text-label-md font-semibold hover:bg-[#b91c1c] active:scale-95 transition-all" onclick="selectBocataSize('boc-19', 'entero'); addBocataToOrder('boc-19')" type="button">+ Entero · 7,00 €</button></div></div>
+</article>
+<article class="bocata-card bg-[#141414] border border-outline-variant rounded-DEFAULT p-4 space-y-3" data-id="boc-20" data-price-entero="7.00" data-price-medio="5.50" data-selected="">
+<div class="min-w-0"><h5 class="font-headline-sm text-headline-sm text-white">20. Tortilla ajoarriero</h5></div>
+<div class="flex flex-wrap items-center justify-between gap-2"><div class="flex flex-wrap items-center gap-2"><button class="px-3.5 py-1.5 rounded-full bg-[#DC2626] text-white font-label-md text-label-md font-semibold hover:bg-[#b91c1c] active:scale-95 transition-all" onclick="selectBocataSize('boc-20', 'medio'); addBocataToOrder('boc-20')" type="button">+ Medio · 5,50 €</button><button class="px-3.5 py-1.5 rounded-full bg-[#DC2626] text-white font-label-md text-label-md font-semibold hover:bg-[#b91c1c] active:scale-95 transition-all" onclick="selectBocataSize('boc-20', 'entero'); addBocataToOrder('boc-20')" type="button">+ Entero · 7,00 €</button></div></div>
+</article>
+<article class="bocata-card bg-[#141414] border border-outline-variant rounded-DEFAULT p-4 space-y-3" data-id="boc-21" data-price-entero="7.00" data-price-medio="5.50" data-selected="">
+<div class="min-w-0"><h5 class="font-headline-sm text-headline-sm text-white">21. Txistorra</h5></div>
+<div class="flex flex-wrap items-center justify-between gap-2"><div class="flex flex-wrap items-center gap-2"><button class="px-3.5 py-1.5 rounded-full bg-[#DC2626] text-white font-label-md text-label-md font-semibold hover:bg-[#b91c1c] active:scale-95 transition-all" onclick="selectBocataSize('boc-21', 'medio'); addBocataToOrder('boc-21')" type="button">+ Medio · 5,50 €</button><button class="px-3.5 py-1.5 rounded-full bg-[#DC2626] text-white font-label-md text-label-md font-semibold hover:bg-[#b91c1c] active:scale-95 transition-all" onclick="selectBocataSize('boc-21', 'entero'); addBocataToOrder('boc-21')" type="button">+ Entero · 7,00 €</button></div></div>
+</article>
+<article class="bocata-card bg-[#141414] border border-outline-variant rounded-DEFAULT p-4 space-y-3" data-id="boc-22" data-price-entero="7.00" data-price-medio="5.50" data-selected="">
+<div class="min-w-0"><h5 class="font-headline-sm text-headline-sm text-white">22. Francesa con vegetal</h5></div>
+<div class="flex flex-wrap items-center justify-between gap-2"><div class="flex flex-wrap items-center gap-2"><button class="px-3.5 py-1.5 rounded-full bg-[#DC2626] text-white font-label-md text-label-md font-semibold hover:bg-[#b91c1c] active:scale-95 transition-all" onclick="selectBocataSize('boc-22', 'medio'); addBocataToOrder('boc-22')" type="button">+ Medio · 5,50 €</button><button class="px-3.5 py-1.5 rounded-full bg-[#DC2626] text-white font-label-md text-label-md font-semibold hover:bg-[#b91c1c] active:scale-95 transition-all" onclick="selectBocataSize('boc-22', 'entero'); addBocataToOrder('boc-22')" type="button">+ Entero · 7,00 €</button></div></div>
+</article>
+</div>
+<!-- Subcategory: Otros -->
+<div class="space-y-2.5 pt-2">
+<h4 class="font-label-bilingual text-label-bilingual text-[#DC2626] uppercase tracking-wider">Otros (Entero / 1/2)</h4>
+<article class="bocata-card bg-[#141414] border border-outline-variant rounded-DEFAULT p-4 space-y-3" data-id="boc-23" data-price-entero="8.00" data-price-medio="6.50" data-selected="">
+<div class="min-w-0"><h5 class="font-headline-sm text-headline-sm text-white">23. Ajoarriero</h5></div>
+<div class="flex flex-wrap items-center justify-between gap-2"><div class="flex flex-wrap items-center gap-2"><button class="px-3.5 py-1.5 rounded-full bg-[#DC2626] text-white font-label-md text-label-md font-semibold hover:bg-[#b91c1c] active:scale-95 transition-all" onclick="selectBocataSize('boc-23', 'medio'); addBocataToOrder('boc-23')" type="button">+ Medio · 6,50 €</button><button class="px-3.5 py-1.5 rounded-full bg-[#DC2626] text-white font-label-md text-label-md font-semibold hover:bg-[#b91c1c] active:scale-95 transition-all" onclick="selectBocataSize('boc-23', 'entero'); addBocataToOrder('boc-23')" type="button">+ Entero · 8,00 €</button></div></div>
+</article>
+<article class="bocata-card bg-[#141414] border border-outline-variant rounded-DEFAULT p-4 space-y-3" data-id="boc-24" data-price-entero="7.00" data-price-medio="5.50" data-selected="">
+<div class="min-w-0"><h5 class="font-headline-sm text-headline-sm text-white">24. Txistorra</h5></div>
+<div class="flex flex-wrap items-center justify-between gap-2"><div class="flex flex-wrap items-center gap-2"><button class="px-3.5 py-1.5 rounded-full bg-[#DC2626] text-white font-label-md text-label-md font-semibold hover:bg-[#b91c1c] active:scale-95 transition-all" onclick="selectBocataSize('boc-24', 'medio'); addBocataToOrder('boc-24')" type="button">+ Medio · 5,50 €</button><button class="px-3.5 py-1.5 rounded-full bg-[#DC2626] text-white font-label-md text-label-md font-semibold hover:bg-[#b91c1c] active:scale-95 transition-all" onclick="selectBocataSize('boc-24', 'entero'); addBocataToOrder('boc-24')" type="button">+ Entero · 7,00 €</button></div></div>
+</article>
+<article class="bocata-card bg-[#141414] border border-outline-variant rounded-DEFAULT p-4 space-y-3" data-id="boc-25" data-price-entero="7.00" data-price-medio="5.50" data-selected="">
+<div class="min-w-0">
+<h5 class="font-headline-sm text-headline-sm text-white">25. Vegetal</h5>
+<p class="font-body-sm text-body-sm text-[#EAEAE6] mt-1">Lechuga, tomate, cebolla, mahonesa — con o sin atún.</p>
+</div>
+<div class="flex flex-wrap items-center justify-between gap-2"><div class="flex flex-wrap items-center gap-2"><button class="px-3.5 py-1.5 rounded-full bg-[#DC2626] text-white font-label-md text-label-md font-semibold hover:bg-[#b91c1c] active:scale-95 transition-all" onclick="selectBocataSize('boc-25', 'medio'); addBocataToOrder('boc-25')" type="button">+ Medio · 5,50 €</button><button class="px-3.5 py-1.5 rounded-full bg-[#DC2626] text-white font-label-md text-label-md font-semibold hover:bg-[#b91c1c] active:scale-95 transition-all" onclick="selectBocataSize('boc-25', 'entero'); addBocataToOrder('boc-25')" type="button">+ Entero · 7,00 €</button></div></div>
+</article>
+<article class="bocata-card bg-[#141414] border border-outline-variant rounded-DEFAULT p-4 space-y-3" data-id="boc-26" data-price-entero="8.00" data-price-medio="6.50" data-selected="">
+<div class="min-w-0"><h5 class="font-headline-sm text-headline-sm text-white">26. Lomo, beicon, j. york, alioli</h5></div>
+<div class="flex flex-wrap items-center justify-between gap-2"><div class="flex flex-wrap items-center gap-2"><button class="px-3.5 py-1.5 rounded-full bg-[#DC2626] text-white font-label-md text-label-md font-semibold hover:bg-[#b91c1c] active:scale-95 transition-all" onclick="selectBocataSize('boc-26', 'medio'); addBocataToOrder('boc-26')" type="button">+ Medio · 6,50 €</button><button class="px-3.5 py-1.5 rounded-full bg-[#DC2626] text-white font-label-md text-label-md font-semibold hover:bg-[#b91c1c] active:scale-95 transition-all" onclick="selectBocataSize('boc-26', 'entero'); addBocataToOrder('boc-26')" type="button">+ Entero · 8,00 €</button></div></div>
+</article>
+<article class="bocata-card bg-[#141414] border border-outline-variant rounded-DEFAULT p-4 space-y-3" data-id="boc-27" data-price-entero="7.00" data-price-medio="5.50" data-selected="">
+<div class="min-w-0"><h5 class="font-headline-sm text-headline-sm text-white">27. Lomo con queso</h5></div>
+<div class="flex flex-wrap items-center justify-between gap-2"><div class="flex flex-wrap items-center gap-2"><button class="px-3.5 py-1.5 rounded-full bg-[#DC2626] text-white font-label-md text-label-md font-semibold hover:bg-[#b91c1c] active:scale-95 transition-all" onclick="selectBocataSize('boc-27', 'medio'); addBocataToOrder('boc-27')" type="button">+ Medio · 5,50 €</button><button class="px-3.5 py-1.5 rounded-full bg-[#DC2626] text-white font-label-md text-label-md font-semibold hover:bg-[#b91c1c] active:scale-95 transition-all" onclick="selectBocataSize('boc-27', 'entero'); addBocataToOrder('boc-27')" type="button">+ Entero · 7,00 €</button></div></div>
+</article>
+<article class="bocata-card bg-[#141414] border border-outline-variant rounded-DEFAULT p-4 space-y-3" data-id="boc-28" data-price-entero="7.00" data-price-medio="5.50" data-selected="">
+<div class="min-w-0"><h5 class="font-headline-sm text-headline-sm text-white">28. Lomo con pimientos rojos</h5></div>
+<div class="flex flex-wrap items-center justify-between gap-2"><div class="flex flex-wrap items-center gap-2"><button class="px-3.5 py-1.5 rounded-full bg-[#DC2626] text-white font-label-md text-label-md font-semibold hover:bg-[#b91c1c] active:scale-95 transition-all" onclick="selectBocataSize('boc-28', 'medio'); addBocataToOrder('boc-28')" type="button">+ Medio · 5,50 €</button><button class="px-3.5 py-1.5 rounded-full bg-[#DC2626] text-white font-label-md text-label-md font-semibold hover:bg-[#b91c1c] active:scale-95 transition-all" onclick="selectBocataSize('boc-28', 'entero'); addBocataToOrder('boc-28')" type="button">+ Entero · 7,00 €</button></div></div>
+</article>
+<article class="bocata-card bg-[#141414] border border-outline-variant rounded-DEFAULT p-4 space-y-3" data-id="boc-29" data-price-entero="7.50" data-price-medio="6.00" data-selected="">
+<div class="min-w-0"><h5 class="font-headline-sm text-headline-sm text-white">29. Lomo, queso, pimientos</h5></div>
+<div class="flex flex-wrap items-center justify-between gap-2"><div class="flex flex-wrap items-center gap-2"><button class="px-3.5 py-1.5 rounded-full bg-[#DC2626] text-white font-label-md text-label-md font-semibold hover:bg-[#b91c1c] active:scale-95 transition-all" onclick="selectBocataSize('boc-29', 'medio'); addBocataToOrder('boc-29')" type="button">+ Medio · 6,00 €</button><button class="px-3.5 py-1.5 rounded-full bg-[#DC2626] text-white font-label-md text-label-md font-semibold hover:bg-[#b91c1c] active:scale-95 transition-all" onclick="selectBocataSize('boc-29', 'entero'); addBocataToOrder('boc-29')" type="button">+ Entero · 7,50 €</button></div></div>
+</article>
+<article class="bocata-card bg-[#141414] border border-outline-variant rounded-DEFAULT p-4 space-y-3" data-id="boc-30" data-price-entero="7.50" data-price-medio="6.00" data-selected="">
+<div class="min-w-0"><h5 class="font-headline-sm text-headline-sm text-white">30. Lomo, queso, vegetal</h5></div>
+<div class="flex flex-wrap items-center justify-between gap-2"><div class="flex flex-wrap items-center gap-2"><button class="px-3.5 py-1.5 rounded-full bg-[#DC2626] text-white font-label-md text-label-md font-semibold hover:bg-[#b91c1c] active:scale-95 transition-all" onclick="selectBocataSize('boc-30', 'medio'); addBocataToOrder('boc-30')" type="button">+ Medio · 6,00 €</button><button class="px-3.5 py-1.5 rounded-full bg-[#DC2626] text-white font-label-md text-label-md font-semibold hover:bg-[#b91c1c] active:scale-95 transition-all" onclick="selectBocataSize('boc-30', 'entero'); addBocataToOrder('boc-30')" type="button">+ Entero · 7,50 €</button></div></div>
+</article>
+<article class="bocata-card bg-[#141414] border border-outline-variant rounded-DEFAULT p-4 space-y-3" data-id="boc-31" data-price-entero="7.50" data-price-medio="6.00" data-selected="">
+<div class="min-w-0"><h5 class="font-headline-sm text-headline-sm text-white">31. Jamón, berenjena, pimientos</h5></div>
+<div class="flex flex-wrap items-center justify-between gap-2"><div class="flex flex-wrap items-center gap-2"><button class="px-3.5 py-1.5 rounded-full bg-[#DC2626] text-white font-label-md text-label-md font-semibold hover:bg-[#b91c1c] active:scale-95 transition-all" onclick="selectBocataSize('boc-31', 'medio'); addBocataToOrder('boc-31')" type="button">+ Medio · 6,00 €</button><button class="px-3.5 py-1.5 rounded-full bg-[#DC2626] text-white font-label-md text-label-md font-semibold hover:bg-[#b91c1c] active:scale-95 transition-all" onclick="selectBocataSize('boc-31', 'entero'); addBocataToOrder('boc-31')" type="button">+ Entero · 7,50 €</button></div></div>
+</article>
+<article class="bocata-card bg-[#141414] border border-outline-variant rounded-DEFAULT p-4 space-y-3" data-id="boc-32" data-price-entero="7.00" data-price-medio="5.50" data-selected="">
+<div class="min-w-0"><h5 class="font-headline-sm text-headline-sm text-white">32. Jamón, tomate frito o natural</h5></div>
+<div class="flex flex-wrap items-center justify-between gap-2"><div class="flex flex-wrap items-center gap-2"><button class="px-3.5 py-1.5 rounded-full bg-[#DC2626] text-white font-label-md text-label-md font-semibold hover:bg-[#b91c1c] active:scale-95 transition-all" onclick="selectBocataSize('boc-32', 'medio'); addBocataToOrder('boc-32')" type="button">+ Medio · 5,50 €</button><button class="px-3.5 py-1.5 rounded-full bg-[#DC2626] text-white font-label-md text-label-md font-semibold hover:bg-[#b91c1c] active:scale-95 transition-all" onclick="selectBocataSize('boc-32', 'entero'); addBocataToOrder('boc-32')" type="button">+ Entero · 7,00 €</button></div></div>
+</article>
+<article class="bocata-card bg-[#141414] border border-outline-variant rounded-DEFAULT p-4 space-y-3" data-id="boc-33" data-price-entero="7.50" data-price-medio="6.00" data-selected="">
+<div class="min-w-0">
+<h5 class="font-headline-sm text-headline-sm text-white">33. Kamatxito</h5>
+<p class="font-body-sm text-body-sm text-[#EAEAE6] mt-1">Jamón frito, setas salteadas y pa amb tomaquet.</p>
+</div>
+<div class="flex flex-wrap items-center justify-between gap-2"><div class="flex flex-wrap items-center gap-2"><button class="px-3.5 py-1.5 rounded-full bg-[#DC2626] text-white font-label-md text-label-md font-semibold hover:bg-[#b91c1c] active:scale-95 transition-all" onclick="selectBocataSize('boc-33', 'medio'); addBocataToOrder('boc-33')" type="button">+ Medio · 6,00 €</button><button class="px-3.5 py-1.5 rounded-full bg-[#DC2626] text-white font-label-md text-label-md font-semibold hover:bg-[#b91c1c] active:scale-95 transition-all" onclick="selectBocataSize('boc-33', 'entero'); addBocataToOrder('boc-33')" type="button">+ Entero · 7,50 €</button></div></div>
+</article>
+<article class="bocata-card bg-[#141414] border border-outline-variant rounded-DEFAULT p-4 space-y-3" data-id="boc-34" data-price-entero="7.50" data-price-medio="6.00" data-selected="">
+<div class="min-w-0"><h5 class="font-headline-sm text-headline-sm text-white">34. Jamón, queso, pimientos</h5></div>
+<div class="flex flex-wrap items-center justify-between gap-2"><div class="flex flex-wrap items-center gap-2"><button class="px-3.5 py-1.5 rounded-full bg-[#DC2626] text-white font-label-md text-label-md font-semibold hover:bg-[#b91c1c] active:scale-95 transition-all" onclick="selectBocataSize('boc-34', 'medio'); addBocataToOrder('boc-34')" type="button">+ Medio · 6,00 €</button><button class="px-3.5 py-1.5 rounded-full bg-[#DC2626] text-white font-label-md text-label-md font-semibold hover:bg-[#b91c1c] active:scale-95 transition-all" onclick="selectBocataSize('boc-34', 'entero'); addBocataToOrder('boc-34')" type="button">+ Entero · 7,50 €</button></div></div>
+</article>
+<article class="bocata-card bg-[#141414] border border-outline-variant rounded-DEFAULT p-4 space-y-3" data-id="boc-35" data-price-entero="7.50" data-price-medio="6.00" data-selected="">
+<div class="min-w-0"><h5 class="font-headline-sm text-headline-sm text-white">35. Jamón, calabacín, ali-oli</h5></div>
+<div class="flex flex-wrap items-center justify-between gap-2"><div class="flex flex-wrap items-center gap-2"><button class="px-3.5 py-1.5 rounded-full bg-[#DC2626] text-white font-label-md text-label-md font-semibold hover:bg-[#b91c1c] active:scale-95 transition-all" onclick="selectBocataSize('boc-35', 'medio'); addBocataToOrder('boc-35')" type="button">+ Medio · 6,00 €</button><button class="px-3.5 py-1.5 rounded-full bg-[#DC2626] text-white font-label-md text-label-md font-semibold hover:bg-[#b91c1c] active:scale-95 transition-all" onclick="selectBocataSize('boc-35', 'entero'); addBocataToOrder('boc-35')" type="button">+ Entero · 7,50 €</button></div></div>
+</article>
+<article class="bocata-card bg-[#141414] border border-outline-variant rounded-DEFAULT p-4 space-y-3" data-id="boc-36" data-price-entero="7.00" data-price-medio="5.50" data-selected="">
+<div class="min-w-0"><h5 class="font-headline-sm text-headline-sm text-white">36. Beicon, queso</h5></div>
+<div class="flex flex-wrap items-center justify-between gap-2"><div class="flex flex-wrap items-center gap-2"><button class="px-3.5 py-1.5 rounded-full bg-[#DC2626] text-white font-label-md text-label-md font-semibold hover:bg-[#b91c1c] active:scale-95 transition-all" onclick="selectBocataSize('boc-36', 'medio'); addBocataToOrder('boc-36')" type="button">+ Medio · 5,50 €</button><button class="px-3.5 py-1.5 rounded-full bg-[#DC2626] text-white font-label-md text-label-md font-semibold hover:bg-[#b91c1c] active:scale-95 transition-all" onclick="selectBocataSize('boc-36', 'entero'); addBocataToOrder('boc-36')" type="button">+ Entero · 7,00 €</button></div></div>
+</article>
+<article class="bocata-card bg-[#141414] border border-outline-variant rounded-DEFAULT p-4 space-y-3" data-id="boc-37" data-price-entero="7.50" data-price-medio="6.00" data-selected="">
+<div class="min-w-0"><h5 class="font-headline-sm text-headline-sm text-white">37. Beicon, queso, pimientos</h5></div>
+<div class="flex flex-wrap items-center justify-between gap-2"><div class="flex flex-wrap items-center gap-2"><button class="px-3.5 py-1.5 rounded-full bg-[#DC2626] text-white font-label-md text-label-md font-semibold hover:bg-[#b91c1c] active:scale-95 transition-all" onclick="selectBocataSize('boc-37', 'medio'); addBocataToOrder('boc-37')" type="button">+ Medio · 6,00 €</button><button class="px-3.5 py-1.5 rounded-full bg-[#DC2626] text-white font-label-md text-label-md font-semibold hover:bg-[#b91c1c] active:scale-95 transition-all" onclick="selectBocataSize('boc-37', 'entero'); addBocataToOrder('boc-37')" type="button">+ Entero · 7,50 €</button></div></div>
+</article>
+<article class="bocata-card bg-[#141414] border border-outline-variant rounded-DEFAULT p-4 space-y-3" data-id="boc-38" data-price-entero="7.50" data-price-medio="6.00" data-selected="">
+<div class="min-w-0"><h5 class="font-headline-sm text-headline-sm text-white">38. Pechuga, ali-oli</h5></div>
+<div class="flex flex-wrap items-center justify-between gap-2"><div class="flex flex-wrap items-center gap-2"><button class="px-3.5 py-1.5 rounded-full bg-[#DC2626] text-white font-label-md text-label-md font-semibold hover:bg-[#b91c1c] active:scale-95 transition-all" onclick="selectBocataSize('boc-38', 'medio'); addBocataToOrder('boc-38')" type="button">+ Medio · 6,00 €</button><button class="px-3.5 py-1.5 rounded-full bg-[#DC2626] text-white font-label-md text-label-md font-semibold hover:bg-[#b91c1c] active:scale-95 transition-all" onclick="selectBocataSize('boc-38', 'entero'); addBocataToOrder('boc-38')" type="button">+ Entero · 7,50 €</button></div></div>
+</article>
+<article class="bocata-card bg-[#141414] border border-outline-variant rounded-DEFAULT p-4 space-y-3" data-id="boc-39" data-price-entero="7.50" data-price-medio="6.00" data-selected="">
+<div class="min-w-0"><h5 class="font-headline-sm text-headline-sm text-white">39. Pechuga, queso, pimientos</h5></div>
+<div class="flex flex-wrap items-center justify-between gap-2"><div class="flex flex-wrap items-center gap-2"><button class="px-3.5 py-1.5 rounded-full bg-[#DC2626] text-white font-label-md text-label-md font-semibold hover:bg-[#b91c1c] active:scale-95 transition-all" onclick="selectBocataSize('boc-39', 'medio'); addBocataToOrder('boc-39')" type="button">+ Medio · 6,00 €</button><button class="px-3.5 py-1.5 rounded-full bg-[#DC2626] text-white font-label-md text-label-md font-semibold hover:bg-[#b91c1c] active:scale-95 transition-all" onclick="selectBocataSize('boc-39', 'entero'); addBocataToOrder('boc-39')" type="button">+ Entero · 7,50 €</button></div></div>
+</article>
+<article class="bocata-card bg-[#141414] border border-outline-variant rounded-DEFAULT p-4 space-y-3" data-id="boc-40" data-price-entero="7.50" data-price-medio="6.00" data-selected="">
+<div class="min-w-0"><h5 class="font-headline-sm text-headline-sm text-white">40. Pechuga con vegetal</h5></div>
+<div class="flex flex-wrap items-center justify-between gap-2"><div class="flex flex-wrap items-center gap-2"><button class="px-3.5 py-1.5 rounded-full bg-[#DC2626] text-white font-label-md text-label-md font-semibold hover:bg-[#b91c1c] active:scale-95 transition-all" onclick="selectBocataSize('boc-40', 'medio'); addBocataToOrder('boc-40')" type="button">+ Medio · 6,00 €</button><button class="px-3.5 py-1.5 rounded-full bg-[#DC2626] text-white font-label-md text-label-md font-semibold hover:bg-[#b91c1c] active:scale-95 transition-all" onclick="selectBocataSize('boc-40', 'entero'); addBocataToOrder('boc-40')" type="button">+ Entero · 7,50 €</button></div></div>
+</article>
+<article class="bocata-card bg-[#141414] border border-outline-variant rounded-DEFAULT p-4 space-y-3" data-id="boc-41" data-price-entero="8.00" data-price-medio="6.50" data-selected="">
+<div class="min-w-0"><h5 class="font-headline-sm text-headline-sm text-white">41. Rabas con vegetal</h5></div>
+<div class="flex flex-wrap items-center justify-between gap-2"><div class="flex flex-wrap items-center gap-2"><button class="px-3.5 py-1.5 rounded-full bg-[#DC2626] text-white font-label-md text-label-md font-semibold hover:bg-[#b91c1c] active:scale-95 transition-all" onclick="selectBocataSize('boc-41', 'medio'); addBocataToOrder('boc-41')" type="button">+ Medio · 6,50 €</button><button class="px-3.5 py-1.5 rounded-full bg-[#DC2626] text-white font-label-md text-label-md font-semibold hover:bg-[#b91c1c] active:scale-95 transition-all" onclick="selectBocataSize('boc-41', 'entero'); addBocataToOrder('boc-41')" type="button">+ Entero · 8,00 €</button></div></div>
+</article>
+<article class="bocata-card bg-[#141414] border border-outline-variant rounded-DEFAULT p-4 space-y-3" data-id="boc-42" data-price-entero="8.00" data-price-medio="6.50" data-selected="">
+<div class="min-w-0">
+<h5 class="font-headline-sm text-headline-sm text-white">42. P'al futbol</h5>
+<p class="font-body-sm text-body-sm text-[#EAEAE6] mt-1">Pechuga con vegetal, jamón york y queso.</p>
+</div>
+<div class="flex flex-wrap items-center justify-between gap-2"><div class="flex flex-wrap items-center gap-2"><button class="px-3.5 py-1.5 rounded-full bg-[#DC2626] text-white font-label-md text-label-md font-semibold hover:bg-[#b91c1c] active:scale-95 transition-all" onclick="selectBocataSize('boc-42', 'medio'); addBocataToOrder('boc-42')" type="button">+ Medio · 6,50 €</button><button class="px-3.5 py-1.5 rounded-full bg-[#DC2626] text-white font-label-md text-label-md font-semibold hover:bg-[#b91c1c] active:scale-95 transition-all" onclick="selectBocataSize('boc-42', 'entero'); addBocataToOrder('boc-42')" type="button">+ Entero · 8,00 €</button></div></div>
+</article>
+<!-- 43: Sin opción de medio -->
+<article class="bocata-single-card bg-[#141414] border border-outline-variant rounded-DEFAULT p-4 flex items-center justify-between gap-4" data-id="boc-43" data-price="8.00">
+<div class="min-w-0 flex-1">
+<h5 class="font-headline-sm text-headline-sm text-white">43. Hamburguesa vegetal</h5>
+<p class="font-body-sm text-body-sm text-[#EAEAE6] mt-1">Hamburguesa de alcachofa, mahonesa, tomate y lechuga.</p>
+</div>
+<div class="shrink-0 flex flex-col items-end gap-2">
+<span class="single-price font-label-md text-label-md font-bold text-[#DC2626]">8,00 €</span>
+<button class="px-3.5 py-1.5 rounded-full bg-[#DC2626] text-white font-label-md text-label-md font-semibold hover:bg-[#b91c1c] active:scale-95 transition-all" onclick="addSingleBocata('boc-43')" type="button">+ Añadir</button>
+</div>
+</article>
+<article class="bocata-card bg-[#141414] border border-outline-variant rounded-DEFAULT p-4 space-y-3" data-id="boc-44" data-price-entero="8.00" data-price-medio="6.50" data-selected="">
+<div class="min-w-0"><h5 class="font-headline-sm text-headline-sm text-white">44. Solomillo, pimientos</h5></div>
+<div class="flex flex-wrap items-center justify-between gap-2"><div class="flex flex-wrap items-center gap-2"><button class="px-3.5 py-1.5 rounded-full bg-[#DC2626] text-white font-label-md text-label-md font-semibold hover:bg-[#b91c1c] active:scale-95 transition-all" onclick="selectBocataSize('boc-44', 'medio'); addBocataToOrder('boc-44')" type="button">+ Medio · 6,50 €</button><button class="px-3.5 py-1.5 rounded-full bg-[#DC2626] text-white font-label-md text-label-md font-semibold hover:bg-[#b91c1c] active:scale-95 transition-all" onclick="selectBocataSize('boc-44', 'entero'); addBocataToOrder('boc-44')" type="button">+ Entero · 8,00 €</button></div></div>
+</article>
+<!-- 45, 46, 47: Sin opción de medio -->
+<article class="bocata-single-card bg-[#141414] border border-outline-variant rounded-DEFAULT p-4 flex items-center justify-between gap-4" data-id="boc-45" data-price="9.00">
+<div class="min-w-0 flex-1"><h5 class="font-headline-sm text-headline-sm text-white">45. Hamburguesa «Mesón»</h5></div>
+<div class="shrink-0 flex flex-col items-end gap-2">
+<span class="single-price font-label-md text-label-md font-bold text-[#DC2626]">9,00 €</span>
+<button class="px-3.5 py-1.5 rounded-full bg-[#DC2626] text-white font-label-md text-label-md font-semibold hover:bg-[#b91c1c] active:scale-95 transition-all" onclick="addSingleBocata('boc-45')" type="button">+ Añadir</button>
+</div>
+</article>
+<article class="bocata-single-card bg-[#141414] border border-outline-variant rounded-DEFAULT p-4 flex items-center justify-between gap-4" data-id="boc-46" data-price="9.00">
+<div class="min-w-0 flex-1"><h5 class="font-headline-sm text-headline-sm text-white">46. Hamburguesa «Zaldiko»</h5></div>
+<div class="shrink-0 flex flex-col items-end gap-2">
+<span class="single-price font-label-md text-label-md font-bold text-[#DC2626]">9,00 €</span>
+<button class="px-3.5 py-1.5 rounded-full bg-[#DC2626] text-white font-label-md text-label-md font-semibold hover:bg-[#b91c1c] active:scale-95 transition-all" onclick="addSingleBocata('boc-46')" type="button">+ Añadir</button>
+</div>
+</article>
+<article class="bocata-single-card bg-[#141414] border border-outline-variant rounded-DEFAULT p-4 flex items-center justify-between gap-4" data-id="boc-47" data-price="9.50">
+<div class="min-w-0 flex-1"><h5 class="font-headline-sm text-headline-sm text-white">47. Hamburguesa «Txuletón»</h5></div>
+<div class="shrink-0 flex flex-col items-end gap-2">
+<span class="single-price font-label-md text-label-md font-bold text-[#DC2626]">9,50 €</span>
+<button class="px-3.5 py-1.5 rounded-full bg-[#DC2626] text-white font-label-md text-label-md font-semibold hover:bg-[#b91c1c] active:scale-95 transition-all" onclick="addSingleBocata('boc-47')" type="button">+ Añadir</button>
+</div>
+</article>
+<article class="bocata-card bg-[#141414] border border-outline-variant rounded-DEFAULT p-4 space-y-3" data-id="boc-48" data-price-entero="8.00" data-price-medio="6.50" data-selected="">
+<div class="min-w-0"><h5 class="font-headline-sm text-headline-sm text-white">48. Frankfurt, beicon, cebolla pochada</h5></div>
+<div class="flex flex-wrap items-center justify-between gap-2"><div class="flex flex-wrap items-center gap-2"><button class="px-3.5 py-1.5 rounded-full bg-[#DC2626] text-white font-label-md text-label-md font-semibold hover:bg-[#b91c1c] active:scale-95 transition-all" onclick="selectBocataSize('boc-48', 'medio'); addBocataToOrder('boc-48')" type="button">+ Medio · 6,50 €</button><button class="px-3.5 py-1.5 rounded-full bg-[#DC2626] text-white font-label-md text-label-md font-semibold hover:bg-[#b91c1c] active:scale-95 transition-all" onclick="selectBocataSize('boc-48', 'entero'); addBocataToOrder('boc-48')" type="button">+ Entero · 8,00 €</button></div></div>
+</article>
+</div>
+</section>
+<!-- Category 5: BOCATAS ESPECIALES -->
+<section class="scroll-mt-32 space-y-3" id="bocatas-especiales">
+<div class="flex items-baseline justify-between pb-2 border-b-2 border-[#DC2626]">
+<h3 class="font-headline-md text-headline-md text-white uppercase tracking-tight">Bocatas Especiales</h3>
+<span class="font-label-sm text-label-sm text-[#EAEAE6] uppercase">De la casa</span>
+</div>
+<div class="space-y-2.5">
+<article class="bocata-single-card bg-[#141414] border border-outline-variant rounded-DEFAULT p-4 flex items-center justify-between gap-4" data-id="esp-50" data-price="9.00">
+<div class="min-w-0 flex-1"><h4 class="font-headline-sm text-headline-sm text-white">50. Panceta curada con queso Idiazabal</h4></div>
+<div class="shrink-0 flex flex-col items-end gap-2">
+<span class="single-price font-label-md text-label-md font-bold text-[#DC2626]">9,00 €</span>
+<button class="px-3.5 py-1.5 rounded-full bg-[#DC2626] text-white font-label-md text-label-md font-semibold hover:bg-[#b91c1c] active:scale-95 transition-all" onclick="addSingleBocata('esp-50')" type="button">+ Añadir</button>
+</div>
+</article>
+<article class="bocata-single-card bg-[#141414] border border-outline-variant rounded-DEFAULT p-4 flex items-center justify-between gap-4" data-id="esp-51" data-price="9.00">
+<div class="min-w-0 flex-1"><h4 class="font-headline-sm text-headline-sm text-white">51. Tortilla de morcilla, piquillos y cebolla pochada</h4></div>
+<div class="shrink-0 flex flex-col items-end gap-2">
+<span class="single-price font-label-md text-label-md font-bold text-[#DC2626]">9,00 €</span>
+<button class="px-3.5 py-1.5 rounded-full bg-[#DC2626] text-white font-label-md text-label-md font-semibold hover:bg-[#b91c1c] active:scale-95 transition-all" onclick="addSingleBocata('esp-51')" type="button">+ Añadir</button>
+</div>
+</article>
+<article class="bocata-single-card bg-[#141414] border border-outline-variant rounded-DEFAULT p-4 flex items-center justify-between gap-4" data-id="esp-52" data-price="9.00">
+<div class="min-w-0 flex-1"><h4 class="font-headline-sm text-headline-sm text-white">52. Taquitos de pollo con salsa de curry, cebolla pochada y rúcula</h4></div>
+<div class="shrink-0 flex flex-col items-end gap-2">
+<span class="single-price font-label-md text-label-md font-bold text-[#DC2626]">9,00 €</span>
+<button class="px-3.5 py-1.5 rounded-full bg-[#DC2626] text-white font-label-md text-label-md font-semibold hover:bg-[#b91c1c] active:scale-95 transition-all" onclick="addSingleBocata('esp-52')" type="button">+ Añadir</button>
+</div>
+</article>
+<article class="bocata-single-card bg-[#141414] border border-outline-variant rounded-DEFAULT p-4 flex items-center justify-between gap-4" data-id="esp-53" data-price="9.00">
+<div class="min-w-0 flex-1"><h4 class="font-headline-sm text-headline-sm text-white">53. Salmón ahumado en cama de lechugas, vinagreta y queso philadelphia</h4></div>
+<div class="shrink-0 flex flex-col items-end gap-2">
+<span class="single-price font-label-md text-label-md font-bold text-[#DC2626]">9,00 €</span>
+<button class="px-3.5 py-1.5 rounded-full bg-[#DC2626] text-white font-label-md text-label-md font-semibold hover:bg-[#b91c1c] active:scale-95 transition-all" onclick="addSingleBocata('esp-53')" type="button">+ Añadir</button>
+</div>
+</article>
+<article class="bocata-single-card bg-[#141414] border border-outline-variant rounded-DEFAULT p-4 flex items-center justify-between gap-4" data-id="esp-54" data-price="9.00">
+<div class="min-w-0 flex-1"><h4 class="font-headline-sm text-headline-sm text-white">54. Lomo, queso, anchoa y pan tumaca</h4></div>
+<div class="shrink-0 flex flex-col items-end gap-2">
+<span class="single-price font-label-md text-label-md font-bold text-[#DC2626]">9,00 €</span>
+<button class="px-3.5 py-1.5 rounded-full bg-[#DC2626] text-white font-label-md text-label-md font-semibold hover:bg-[#b91c1c] active:scale-95 transition-all" onclick="addSingleBocata('esp-54')" type="button">+ Añadir</button>
+</div>
+</article>
+<article class="bocata-single-card bg-[#141414] border border-outline-variant rounded-DEFAULT p-4 flex items-center justify-between gap-4" data-id="esp-55" data-price="9.00">
+<div class="min-w-0 flex-1"><h4 class="font-headline-sm text-headline-sm text-white">55. Pulled pork, cebolla morada y salsa gaucha en pan brioche</h4></div>
+<div class="shrink-0 flex flex-col items-end gap-2">
+<span class="single-price font-label-md text-label-md font-bold text-[#DC2626]">9,00 €</span>
+<button class="px-3.5 py-1.5 rounded-full bg-[#DC2626] text-white font-label-md text-label-md font-semibold hover:bg-[#b91c1c] active:scale-95 transition-all" onclick="addSingleBocata('esp-55')" type="button">+ Añadir</button>
+</div>
+</article>
+<article class="bocata-single-card bg-[#141414] border border-outline-variant rounded-DEFAULT p-4 flex items-center justify-between gap-4" data-id="esp-56" data-price="9.00">
+<div class="min-w-0 flex-1"><h4 class="font-headline-sm text-headline-sm text-white">56. Hamburguesa alcachofa, jamón, queso cheddar, setas salteadas y mahonesa</h4></div>
+<div class="shrink-0 flex flex-col items-end gap-2">
+<span class="single-price font-label-md text-label-md font-bold text-[#DC2626]">9,00 €</span>
+<button class="px-3.5 py-1.5 rounded-full bg-[#DC2626] text-white font-label-md text-label-md font-semibold hover:bg-[#b91c1c] active:scale-95 transition-all" onclick="addSingleBocata('esp-56')" type="button">+ Añadir</button>
+</div>
+</article>
+</div>
+</section>
+<!-- Category 6: POSTRES -->
+<section class="scroll-mt-32 space-y-3" id="postres">
+<div class="flex items-baseline justify-between pb-2 border-b-2 border-[#DC2626]">
+<h3 class="font-headline-md text-headline-md text-white uppercase tracking-tight">Postres</h3>
+<span class="font-label-sm text-label-sm text-[#EAEAE6] uppercase">Consultar al camarero</span>
+</div>
+<div class="space-y-2.5">
+<article class="menu-item bg-[#141414] border border-outline-variant rounded-DEFAULT p-4 flex items-center justify-between gap-4" data-id="pos-queso" data-price="5.00" data-qty="0">
+<div class="min-w-0 flex-1"><h4 class="font-headline-sm text-headline-sm text-white">Tarta de queso</h4></div>
+<div class="shrink-0 flex flex-col items-end gap-2">
+<span class="font-label-md text-label-md font-bold text-[#DC2626]">5,00 €</span>
+<div class="action-slot"><button class="px-3.5 py-1.5 rounded-full bg-[#DC2626] text-white font-label-md text-label-md font-semibold hover:bg-[#b91c1c] active:scale-95 transition-all" onclick="updateQty('pos-queso', 1)" type="button">+ Añadir</button></div>
+</div>
+</article>
+<article class="menu-item bg-[#141414] border border-outline-variant rounded-DEFAULT p-4 flex items-center justify-between gap-4" data-id="pos-sacher" data-price="5.00" data-qty="0">
+<div class="min-w-0 flex-1"><h4 class="font-headline-sm text-headline-sm text-white">Tarta Sacher</h4></div>
+<div class="shrink-0 flex flex-col items-end gap-2">
+<span class="font-label-md text-label-md font-bold text-[#DC2626]">5,00 €</span>
+<div class="action-slot"><button class="px-3.5 py-1.5 rounded-full bg-[#DC2626] text-white font-label-md text-label-md font-semibold hover:bg-[#b91c1c] active:scale-95 transition-all" onclick="updateQty('pos-sacher', 1)" type="button">+ Añadir</button></div>
+</div>
+</article>
+<article class="menu-item bg-[#141414] border border-outline-variant rounded-DEFAULT p-4 flex items-center justify-between gap-4" data-id="pos-coulant" data-price="5.00" data-qty="0">
+<div class="min-w-0 flex-1"><h4 class="font-headline-sm text-headline-sm text-white">Coulant de chocolate con helado</h4></div>
+<div class="shrink-0 flex flex-col items-end gap-2">
+<span class="font-label-md text-label-md font-bold text-[#DC2626]">5,00 €</span>
+<div class="action-slot"><button class="px-3.5 py-1.5 rounded-full bg-[#DC2626] text-white font-label-md text-label-md font-semibold hover:bg-[#b91c1c] active:scale-95 transition-all" onclick="updateQty('pos-coulant', 1)" type="button">+ Añadir</button></div>
+</div>
+</article>
+</div>
+</section>
+<!-- Footer -->
+<footer class="pt-6 pb-8 border-t border-outline-variant/60 text-center">
+<p class="font-label-md text-label-md text-[#EAEAE6]">
+<span class="text-[#DC2626] font-bold">HORARIO DE COCINA:</span> Mediodía: Hasta 15:30h | Tarde: De domingo a miércoles hasta 22:00h · De jueves a sábados hasta 23:00h
+</p>
+</footer>
+</main>
+<!-- Fixed Floating Order Summary Bar -->
+<div class="fixed bottom-4 left-0 right-0 z-50 px-4 md:px-12 pointer-events-none">
+<div class="max-w-4xl mx-auto pointer-events-auto">
+<a class="w-full flex items-center justify-between gap-3 px-5 rounded-full bg-[#DC2626] text-white shadow-lg shadow-[#DC2626]/25 border border-white/15 hover:bg-[#b91c1c] active:scale-[0.99] transition-all duration-150 py-4" href="/es/pedido" id="order-bar">
+<div class="flex items-center gap-2.5 min-w-0">
+<span class="material-symbols-outlined text-[20px]" data-icon="shopping_bag">shopping_bag</span>
+<span class="font-label-md font-bold text-base" id="order-bar-text">Ver mi pedido (0 productos) · Total: 0,00 €</span>
+</div>
+<span class="material-symbols-outlined text-[20px] shrink-0" data-icon="arrow_forward">arrow_forward</span>
+</a>
+</div>
+</div>
+<script>
+    let bocataOrderQty = 0;
+    let bocataOrderTotal = 0;
+
+    function formatEuro(amount) {
+      return Number(amount).toFixed(2).replace('.', ',') + ' €';
+    }
+
+    function loadDynamicPrices() {
+      try {
+        const stored = localStorage.getItem('nabarreria_prices');
+        if (!stored) return;
+        const prices = JSON.parse(stored);
+
+        document.querySelectorAll('.bocata-card').forEach(card => {
+          const id = card.getAttribute('data-id');
+          if (prices[id]) {
+            if (prices[id].medio !== undefined) {
+              card.setAttribute('data-price-medio', prices[id].medio);
+              const medioBtn = card.querySelector('.size-pill[data-size="medio"]');
+              if (medioBtn) medioBtn.textContent = `Medio (1/2) · ${formatEuro(prices[id].medio)}`;
+            }
+            if (prices[id].entero !== undefined) {
+              card.setAttribute('data-price-entero', prices[id].entero);
+              const enteroBtn = card.querySelector('.size-pill[data-size="entero"]');
+              if (enteroBtn) enteroBtn.textContent = `Entero · ${formatEuro(prices[id].entero)}`;
+            }
+          }
+        });
+
+        document.querySelectorAll('.bocata-single-card').forEach(card => {
+          const id = card.getAttribute('data-id');
+          if (prices[id] !== undefined) {
+            const val = typeof prices[id] === 'object' ? (prices[id].entero ?? prices[id].price) : prices[id];
+            if (val !== undefined) {
+              card.setAttribute('data-price', val);
+              const priceEl = card.querySelector('.single-price');
+              if (priceEl) priceEl.textContent = formatEuro(val);
+            }
+          }
+        });
+      } catch (e) {
+        console.warn('Error leyendo nabarreria_prices de localStorage', e);
+      }
+    }
+
+    function selectBocataSize(id, size) {
+      const card = document.querySelector(`.bocata-card[data-id="${id}"]`);
+      if (!card) return;
+
+      card.setAttribute('data-selected', size);
+
+      card.querySelectorAll('.size-pill').forEach(btn => {
+        if (btn.getAttribute('data-size') === size) {
+          btn.className = 'size-pill px-3 py-1.5 rounded-full bg-[#DC2626] border border-[#DC2626] text-white font-label-md text-label-md active:scale-95 transition-all';
+        } else {
+          btn.className = 'size-pill px-3 py-1.5 rounded-full bg-[#1b1b1d] border border-white/10 text-white/80 font-label-md text-label-md hover:border-white/30 active:scale-95 transition-all';
+        }
+      });
+
+      const addBtn = card.querySelector('.add-bocata-btn');
+      if (addBtn) {
+        addBtn.className = 'add-bocata-btn shrink-0 px-3.5 py-1.5 rounded-full bg-[#DC2626] text-white font-label-md text-label-md font-semibold hover:bg-[#b91c1c] active:scale-95 transition-all';
+      }
+    }
+
+    function resetBocataSelection(id) {
+      const card = document.querySelector(`.bocata-card[data-id="${id}"]`);
+      if (!card) return;
+
+      card.setAttribute('data-selected', '');
+      card.querySelectorAll('.size-pill').forEach(btn => {
+        btn.className = 'size-pill px-3 py-1.5 rounded-full bg-[#1b1b1d] border border-white/10 text-white/80 font-label-md text-label-md hover:border-white/30 active:scale-95 transition-all';
+      });
+
+      const addBtn = card.querySelector('.add-bocata-btn');
+      if (addBtn) {
+        addBtn.className = 'add-bocata-btn shrink-0 px-3.5 py-1.5 rounded-full bg-[#1b1b1d] border border-white/10 text-white/50 font-label-md text-label-md font-semibold active:scale-95 transition-all';
+      }
+    }
+
+    function saveOrderToLocalStorage(itemKey, price, name) {
+      try {
+        const order = JSON.parse(localStorage.getItem('nabarreria_order') || '{}');
+        if (!order[itemKey]) {
+          order[itemKey] = { qty: 0, price: price, name: name || itemKey };
+        }
+        order[itemKey].qty += 1;
+        localStorage.setItem('nabarreria_order', JSON.stringify(order));
+      } catch (e) {
+        console.warn('Error guardando pedido en localStorage', e);
+      }
+    }
+
+    function addBocataToOrder(id) {
+      const card = document.querySelector(`.bocata-card[data-id="${id}"]`);
+      if (!card) return;
+
+      const selected = card.getAttribute('data-selected');
+      if (!selected) {
+        selectBocataSize(id, 'entero');
+        return;
+      }
+
+      const priceAttr = selected === 'medio' ? 'data-price-medio' : 'data-price-entero';
+      const price = parseFloat(card.getAttribute(priceAttr) || '0');
+      const titleEl = card.querySelector('h5');
+      const baseName = titleEl ? titleEl.textContent.trim() : id;
+      const sizeLabel = selected === 'medio' ? 'Medio' : 'Entero';
+
+      bocataOrderQty += 1;
+      bocataOrderTotal += price;
+      saveOrderToLocalStorage(`${id}-${selected}`, price, `${baseName} (${sizeLabel})`);
+
+      resetBocataSelection(id);
+      recalculateOrder();
+    }
+
+    function addSingleBocata(id) {
+      const card = document.querySelector(`.bocata-single-card[data-id="${id}"]`);
+      if (!card) return;
+
+      const price = parseFloat(card.getAttribute('data-price') || '0');
+      const titleEl = card.querySelector('h4, h5');
+      const name = titleEl ? titleEl.textContent.trim() : id;
+
+      bocataOrderQty += 1;
+      bocataOrderTotal += price;
+      saveOrderToLocalStorage(id, price, name);
+
+      recalculateOrder();
+    }
+
+    function updateQty(id, delta) {
+      const card = document.querySelector(`.menu-item[data-id="${id}"]`);
+      if (!card) return;
+
+      let qty = parseInt(card.getAttribute('data-qty') || '0', 10) + (delta || 1);
+      if (qty < 0) qty = 0;
+      card.setAttribute('data-qty', String(qty));
+
+      const price = parseFloat(card.getAttribute('data-price') || '0');
+      const titleEl = card.querySelector('h4, h5');
+      const name = titleEl ? titleEl.textContent.trim() : id;
+      saveOrderToLocalStorage(id, price, name);
+
+      recalculateOrder();
+    }
+
+    function recalculateOrder() {
+      const items = document.querySelectorAll('.menu-item');
+      let totalQty = bocataOrderQty;
+      let totalPrice = bocataOrderTotal;
+
+      items.forEach(item => {
+        const q = parseInt(item.getAttribute('data-qty') || '0', 10);
+        const p = parseFloat(item.getAttribute('data-price') || '0');
+        totalQty += q;
+        totalPrice += q * p;
+      });
+
+      const barText = document.getElementById('order-bar-text');
+      const label = totalQty === 1 ? 'producto' : 'productos';
+      barText.textContent = `Ver mi pedido (${totalQty} ${label}) · Total: ${formatEuro(totalPrice)}`;
+    }
+
+    document.addEventListener('DOMContentLoaded', loadDynamicPrices);
+  </script>
+
+
+
+
+</body></html>

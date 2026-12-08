@@ -1,0 +1,6 @@
+{
+  "name": "Mesón de la Nabarrería",
+  "description": "Carta digital bilingüe (Castellano / Euskera), gestor de pedidos y panel de administración en tiempo real con Firebase Firestore para el Mesón de la Nabarrería (Pamplona).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

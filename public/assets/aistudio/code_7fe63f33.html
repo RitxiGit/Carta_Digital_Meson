@@ -1,0 +1,1862 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Panel Admin · Mesón de la Nabarrería</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=Syne:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-container-highest": "#353437",
+            "on-tertiary-fixed-variant": "#653e00",
+            "surface-bright": "#39393b",
+            "on-secondary-container": "#ff9f95",
+            "tertiary": "#ffb95f",
+            "tertiary-container": "#a06500",
+            "primary-fixed": "#ffdad6",
+            "outline-variant": "#5c403c",
+            "inverse-surface": "#e5e1e4",
+            "on-primary-fixed-variant": "#93000b",
+            "on-tertiary-fixed": "#2a1700",
+            "tertiary-fixed-dim": "#ffb95f",
+            "secondary-container": "#921517",
+            "surface-container-lowest": "#0e0e10",
+            "surface-variant": "#353437",
+            "secondary-fixed": "#ffdad6",
+            "secondary-fixed-dim": "#ffb4ac",
+            "surface": "#131315",
+            "on-primary": "#690005",
+            "on-secondary-fixed-variant": "#8e1214",
+            "surface-container": "#201f21",
+            "tertiary-fixed": "#ffddb8",
+            "on-surface": "#e5e1e4",
+            "on-primary-container": "#fff6f5",
+            "surface-container-high": "#2a2a2c",
+            "primary-fixed-dim": "#ffb4ab",
+            "on-error": "#690005",
+            "background": "#131315",
+            "surface-tint": "#ffb4ab",
+            "surface-container-low": "#1b1b1d",
+            "on-tertiary": "#472a00",
+            "secondary": "#ffb4ac",
+            "on-secondary-fixed": "#410002",
+            "surface-dim": "#131315",
+            "inverse-on-surface": "#303032",
+            "on-background": "#e5e1e4",
+            "on-secondary": "#690007",
+            "outline": "#ac8884",
+            "on-error-container": "#ffdad6",
+            "error": "#ffb4ab",
+            "on-tertiary-container": "#fff7f1",
+            "on-primary-fixed": "#410002",
+            "primary": "#ffb4ab",
+            "primary-container": "#dc2626",
+            "inverse-primary": "#bf0715",
+            "error-container": "#93000a",
+            "on-surface-variant": "#e6bdb8"
+          },
+          "borderRadius": {
+            "DEFAULT": "1rem",
+            "lg": "2rem",
+            "xl": "3rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "gutter": "1rem",
+            "space-sm": "0.5rem",
+            "gutter-desktop": "1.5rem",
+            "space-md": "1rem",
+            "margin-tablet": "2rem",
+            "margin-desktop": "3rem",
+            "space-lg": "1.5rem",
+            "space-xs": "0.25rem",
+            "space-xl": "2.5rem",
+            "margin": "1rem"
+          },
+          "fontFamily": {
+            "body-md": ["Hanken Grotesk"],
+            "headline-lg": ["Syne"],
+            "body-sm": ["Hanken Grotesk"],
+            "label-sm": ["Space Grotesk"],
+            "label-md": ["Space Grotesk"],
+            "label-bilingual": ["Space Grotesk"],
+            "body-lg": ["Hanken Grotesk"],
+            "display-lg-mobile": ["Syne"],
+            "display-lg": ["Syne"],
+            "headline-md": ["Syne"],
+            "headline-sm": ["Syne"]
+          },
+          "fontSize": {
+            "body-md": ["15px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "headline-lg": ["32px", { "lineHeight": "38px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "body-sm": ["13px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "500" }],
+            "label-md": ["13px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "label-bilingual": ["11px", { "lineHeight": "14px", "letterSpacing": "0.08em", "fontWeight": "600" }],
+            "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+            "display-lg-mobile": ["34px", { "lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+            "display-lg": ["48px", { "lineHeight": "52px", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+            "headline-md": ["24px", { "lineHeight": "30px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "headline-sm": ["20px", { "lineHeight": "26px", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type="number"] {
+      -moz-appearance: textfield;
+    }
+    .product-row.dragging {
+      opacity: 0.45;
+      border-color: #dc2626;
+    }
+    .product-row > div:last-child > span:first-child {
+      cursor: pointer;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-surface-container-lowest text-on-surface font-body-md text-body-md min-h-screen pb-24 md:pb-12 selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopAppBar -->
+<header class="sticky top-0 z-40 bg-surface dark:bg-surface/95 backdrop-blur-md">
+<div class="flex justify-between items-center w-full px-4 md:px-12 max-w-7xl mx-auto h-16">
+<div class="flex items-center gap-3">
+<span class="w-2.5 h-2.5 rounded-full bg-primary-container"></span>
+<h1 class="font-headline-sm text-headline-sm font-bold text-on-surface dark:text-on-surface tracking-tight">
+          Panel Admin · Mesón de la Nabarrería
+        </h1>
+</div>
+<div class="flex items-center gap-4">
+<nav class="hidden md:flex items-center gap-2 mr-2">
+<a class="px-3 py-1.5 rounded-full font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all duration-150" href="#">
+            Menú / Menua
+          </a>
+<a class="px-3 py-1.5 rounded-full font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all duration-150" href="#">
+            Pedido / Eskaria
+          </a>
+<a class="px-3 py-1.5 rounded-full font-label-md text-label-md text-primary-container dark:text-primary font-bold bg-surface-container-high" href="#">
+            Admin
+          </a>
+</nav>
+<button class="flex items-center gap-2 px-4 py-2 rounded-full border border-outline-variant text-on-surface font-label-md text-label-md hover:border-primary-container hover:bg-primary-container/10 active:scale-95 transition-all duration-150" onclick="showToast('Sesión cerrada correctamente')" type="button">
+<span class="material-symbols-outlined text-[18px]">logout</span>
+<span>Cerrar sesión</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="max-w-7xl mx-auto px-4 md:px-12 pt-8 space-y-10">
+<!-- Top Section: Añadir nuevo producto -->
+<section aria-labelledby="add-product-heading" class="bg-surface-container-low rounded-DEFAULT border border-outline-variant/40 p-6 md:p-8">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
+<div>
+<span class="font-label-bilingual text-label-bilingual text-primary uppercase tracking-widest">GESTIÓN DE CARTA / KARTA KUDEAKETA</span>
+<h2 class="font-headline-md text-headline-md text-on-surface mt-1" id="add-product-heading">
+            Añadir nuevo producto
+          </h2>
+</div>
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm border border-outline-variant/30 self-start sm:self-auto">
+<span class="material-symbols-outlined text-[16px] text-primary-container">add_circle</span>
+          Alta rápida en carta
+        </span>
+</div>
+<form class="grid grid-cols-1 md:grid-cols-12 gap-5" id="add-product-form">
+<!-- Category Selector -->
+<div class="md:col-span-4">
+<label class="block font-label-md text-label-md text-on-surface-variant mb-2" for="product-category">
+            Categoría / Kategoria
+          </label>
+<select class="w-full bg-surface-container-lowest border border-outline-variant/60 rounded-DEFAULT px-4 py-3 text-on-surface font-body-md text-body-md focus:border-primary-container focus:ring-0 focus:outline-none transition-colors" id="product-category" required="">
+<option value="PINTXOS / PINTXOAK">PINTXOS / PINTXOAK</option>
+<option value="Bocatas Tortillas">Bocatas Tortillas</option>
+<option value="Bocatas Otros">Bocatas Otros</option>
+<option value="Bocatas Especiales">Bocatas Especiales</option>
+<option value="Fritos">Fritos</option>
+<option value="Raciones">Raciones</option>
+<option value="Ensaladas">Ensaladas</option>
+<option value="Postres">Postres</option>
+<option value="VINOS / ARDOAK">VINOS / ARDOAK</option>
+</select>
+</div>
+<!-- Toggle Medio Bocadillo (1/2) -->
+<div class="md:col-span-4 flex items-end pb-1">
+<label class="flex items-center gap-3 w-full bg-surface-container-lowest border border-outline-variant/60 rounded-DEFAULT px-4 py-3 cursor-pointer hover:border-primary-container/60 transition-colors select-none" for="has-half-option">
+<input class="w-4 h-4 rounded border-outline-variant bg-surface-container text-primary-container focus:ring-primary-container focus:ring-offset-0" id="has-half-option" type="checkbox"/>
+<span class="font-label-md text-label-md text-on-surface">Tiene opción de Medio Bocadillo (1/2)</span>
+</label>
+</div>
+<!-- Single Price (€) -->
+<div class="md:col-span-4" id="single-price-container">
+<label class="block font-label-md text-label-md text-on-surface-variant mb-2" for="product-price">
+            Precio (€)
+          </label>
+<div class="relative">
+<input class="w-full bg-surface-container-lowest border border-outline-variant/60 rounded-DEFAULT pl-4 pr-10 py-3 text-on-surface font-label-md text-label-md focus:border-primary-container focus:ring-0 focus:outline-none transition-colors" id="product-price" min="0" placeholder="4.50" required="" step="0.10" type="number"/>
+<span class="absolute right-4 top-1/2 -translate-y-1/2 text-on-surface-variant font-label-md text-label-md">€</span>
+</div>
+</div>
+<!-- Dual Price: Precio Entero (€) + Precio Medio 1/2 (€) -->
+<div class="md:col-span-4 hidden grid-cols-2 gap-3" id="dual-price-container">
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-2" for="product-price-full">
+              Precio Entero (€)
+            </label>
+<div class="relative">
+<input class="w-full bg-surface-container-lowest border border-outline-variant/60 rounded-DEFAULT pl-3 pr-8 py-3 text-on-surface font-label-md text-label-md focus:border-primary-container focus:ring-0 focus:outline-none transition-colors" id="product-price-full" min="0" placeholder="7.50" step="0.10" type="number"/>
+<span class="absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant font-label-md text-label-md">€</span>
+</div>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-2" for="product-price-half">
+              Precio Medio 1/2 (€)
+            </label>
+<div class="relative">
+<input class="w-full bg-surface-container-lowest border border-outline-variant/60 rounded-DEFAULT pl-3 pr-8 py-3 text-on-surface font-label-md text-label-md focus:border-primary-container focus:ring-0 focus:outline-none transition-colors" id="product-price-half" min="0" placeholder="5.50" step="0.10" type="number"/>
+<span class="absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant font-label-md text-label-md">€</span>
+</div>
+</div>
+</div>
+<!-- Nombre ES -->
+<div class="md:col-span-6">
+<label class="block font-label-md text-label-md text-on-surface-variant mb-2" for="product-name-es">
+            Nombre ES
+          </label>
+<input class="w-full bg-surface-container-lowest border border-outline-variant/60 rounded-DEFAULT px-4 py-3 text-on-surface font-body-md text-body-md focus:border-primary-container focus:ring-0 focus:outline-none transition-colors" id="product-name-es" placeholder="Ej. Gilda Clásica de la Casa" required="" type="text"/>
+</div>
+<!-- Nombre EU -->
+<div class="md:col-span-6">
+<label class="block font-label-md text-label-md text-on-surface-variant mb-2" for="product-name-eu">
+            Nombre EU
+          </label>
+<input class="w-full bg-surface-container-lowest border border-outline-variant/60 rounded-DEFAULT px-4 py-3 text-on-surface font-body-md text-body-md focus:border-primary-container focus:ring-0 focus:outline-none transition-colors" id="product-name-eu" placeholder="Adib. Etxeko Gilda Klasikoa" required="" type="text"/>
+</div>
+<!-- Descripción ES -->
+<div class="md:col-span-6">
+<label class="block font-label-md text-label-md text-on-surface-variant mb-2" for="product-desc-es">
+            Descripción ES
+          </label>
+<textarea class="w-full bg-surface-container-lowest border border-outline-variant/60 rounded-DEFAULT px-4 py-3 text-on-surface font-body-sm text-body-sm focus:border-primary-container focus:ring-0 focus:outline-none transition-colors resize-none" id="product-desc-es" placeholder="Anchoa del Cantábrico, guindilla de Ibarra y aceituna manzanilla." required="" rows="2"></textarea>
+</div>
+<!-- Descripción EU -->
+<div class="md:col-span-6">
+<label class="block font-label-md text-label-md text-on-surface-variant mb-2" for="product-desc-eu">
+            Descripción EU
+          </label>
+<textarea class="w-full bg-surface-container-lowest border border-outline-variant/60 rounded-DEFAULT px-4 py-3 text-on-surface font-body-sm text-body-sm focus:border-primary-container focus:ring-0 focus:outline-none transition-colors resize-none" id="product-desc-eu" placeholder="Kantauriko antxoa, Ibarrako pipermina eta manzanilla oliba." required="" rows="2"></textarea>
+</div>
+<!-- Submit Button -->
+<div class="md:col-span-12 flex justify-end pt-2">
+<button class="inline-flex items-center justify-center gap-2 px-7 py-3 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md font-bold hover:bg-secondary-container hover:shadow-[0_0_20px_rgba(220,38,38,0.25)] active:scale-95 transition-all duration-150" type="submit">
+<span class="material-symbols-outlined text-[18px]">add</span>
+<span>Añadir Producto</span>
+</button>
+</div>
+</form>
+</section>
+<!-- Bottom Section: Full list of current products -->
+<section aria-labelledby="products-list-heading" class="space-y-6">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div>
+<span class="font-label-bilingual text-label-bilingual text-primary uppercase tracking-widest">TARIFAS ACTUALES / EGUNGO TARIFAK</span>
+<h2 class="font-headline-md text-headline-md text-on-surface mt-1" id="products-list-heading">
+            Listado de Productos
+          </h2>
+</div>
+<!-- Category Filter Chips -->
+<div class="flex flex-wrap items-center gap-2" id="category-filters">
+<button class="filter-chip px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label-sm text-label-sm transition-all" data-filter="ALL" type="button">
+            Todos
+          </button>
+<button class="filter-chip px-3.5 py-1.5 rounded-full bg-surface-container text-on-surface-variant border border-outline-variant/40 hover:border-primary-container font-label-sm text-label-sm transition-all" data-filter="Bocatas Tortillas" type="button">
+            Bocatas Tortillas
+          </button>
+<button class="filter-chip px-3.5 py-1.5 rounded-full bg-surface-container text-on-surface-variant border border-outline-variant/40 hover:border-primary-container font-label-sm text-label-sm transition-all" data-filter="Bocatas Otros" type="button">
+            Bocatas Otros
+          </button>
+<button class="filter-chip px-3.5 py-1.5 rounded-full bg-surface-container text-on-surface-variant border border-outline-variant/40 hover:border-primary-container font-label-sm text-label-sm transition-all" data-filter="Bocatas Especiales" type="button">
+            Bocatas Especiales
+          </button>
+<button class="filter-chip px-3.5 py-1.5 rounded-full bg-surface-container text-on-surface-variant border border-outline-variant/40 hover:border-primary-container font-label-sm text-label-sm transition-all" data-filter="Ensaladas" type="button">
+            Ensaladas
+          </button>
+<button class="filter-chip px-3.5 py-1.5 rounded-full bg-surface-container text-on-surface-variant border border-outline-variant/40 hover:border-primary-container font-label-sm text-label-sm transition-all" data-filter="Fritos" type="button">
+            Fritos
+          </button>
+<button class="filter-chip px-3.5 py-1.5 rounded-full bg-surface-container text-on-surface-variant border border-outline-variant/40 hover:border-primary-container font-label-sm text-label-sm transition-all" data-filter="Raciones" type="button">
+            Raciones
+          </button>
+<button class="filter-chip px-3.5 py-1.5 rounded-full bg-surface-container text-on-surface-variant border border-outline-variant/40 hover:border-primary-container font-label-sm text-label-sm transition-all" data-filter="Postres" type="button">
+            Postres
+          </button>
+<button class="filter-chip px-3.5 py-1.5 rounded-full bg-surface-container text-on-surface-variant border border-outline-variant/40 hover:border-primary-container font-label-sm text-label-sm transition-all" data-filter="VINOS / ARDOAK" type="button">
+            VINOS / ARDOAK
+          </button>
+</div>
+</div>
+<!-- Product Rows Container -->
+<div class="space-y-2.5" id="product-list">
+<!-- Fritos -->
+<div class="category-separator flex items-center gap-3 pt-2 pb-1" data-category="Fritos">
+<h3 class="font-label-bilingual text-label-bilingual text-primary uppercase tracking-widest shrink-0">Fritos</h3>
+<div class="h-px flex-1 bg-outline-variant/40"></div>
+</div>
+<article class="product-row bg-surface-container-low rounded-DEFAULT border border-outline-variant/40 px-4 py-3 flex items-center justify-between gap-3 hover:border-outline-variant transition-colors" data-category="Fritos" draggable="true">
+<div class="flex items-center gap-3 min-w-0 flex-1">
+<span class="material-symbols-outlined text-on-surface-variant cursor-grab select-none shrink-0">drag_indicator</span>
+<h3 class="font-headline-sm text-body-md font-semibold text-on-surface truncate">Frito banakakoak</h3>
+</div>
+<div class="flex items-center gap-2.5 shrink-0">
+<span class="font-label-md text-label-md font-bold text-on-surface px-3 py-1.5 rounded-DEFAULT bg-surface-container-lowest border border-outline-variant/60">2,60 €/ud</span>
+<button class="inline-flex items-center justify-center p-2 rounded-full bg-primary-container text-on-primary-container hover:bg-secondary-container active:scale-95 transition-all duration-150" onclick="deleteProduct(this)" title="Eliminar" type="button"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+</div>
+</article>
+<article class="product-row bg-surface-container-low rounded-DEFAULT border border-outline-variant/40 px-4 py-3 flex items-center justify-between gap-3 hover:border-outline-variant transition-colors" data-category="Fritos" draggable="true">
+<div class="flex items-center gap-3 min-w-0 flex-1">
+<span class="material-symbols-outlined text-on-surface-variant cursor-grab select-none shrink-0">drag_indicator</span>
+<h3 class="font-headline-sm text-body-md font-semibold text-on-surface truncate">Mini frito nahasiak (8 uds)</h3>
+</div>
+<div class="flex items-center gap-2.5 shrink-0">
+<span class="font-label-md text-label-md font-bold text-on-surface px-3 py-1.5 rounded-DEFAULT bg-surface-container-lowest border border-outline-variant/60">7,50 €</span>
+<button class="inline-flex items-center justify-center p-2 rounded-full bg-primary-container text-on-primary-container hover:bg-secondary-container active:scale-95 transition-all duration-150" onclick="deleteProduct(this)" title="Eliminar" type="button"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+</div>
+</article>
+<article class="product-row bg-surface-container-low rounded-DEFAULT border border-outline-variant/40 px-4 py-3 flex items-center justify-between gap-3 hover:border-outline-variant transition-colors" data-category="Fritos" draggable="true">
+<div class="flex items-center gap-3 min-w-0 flex-1">
+<span class="material-symbols-outlined text-on-surface-variant cursor-grab select-none shrink-0">drag_indicator</span>
+<h3 class="font-headline-sm text-body-md font-semibold text-on-surface truncate">Rabas Ración</h3>
+</div>
+<div class="flex items-center gap-2.5 shrink-0">
+<span class="font-label-md text-label-md font-bold text-on-surface px-3 py-1.5 rounded-DEFAULT bg-surface-container-lowest border border-outline-variant/60">9,50 €</span>
+<button class="inline-flex items-center justify-center p-2 rounded-full bg-primary-container text-on-primary-container hover:bg-secondary-container active:scale-95 transition-all duration-150" onclick="deleteProduct(this)" title="Eliminar" type="button"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+</div>
+</article>
+<article class="product-row bg-surface-container-low rounded-DEFAULT border border-outline-variant/40 px-4 py-3 flex items-center justify-between gap-3 hover:border-outline-variant transition-colors" data-category="Fritos" draggable="true">
+<div class="flex items-center gap-3 min-w-0 flex-1">
+<span class="material-symbols-outlined text-on-surface-variant cursor-grab select-none shrink-0">drag_indicator</span>
+<h3 class="font-headline-sm text-body-md font-semibold text-on-surface truncate">Rabas 1/2 Ración</h3>
+</div>
+<div class="flex items-center gap-2.5 shrink-0">
+<span class="font-label-md text-label-md font-bold text-on-surface px-3 py-1.5 rounded-DEFAULT bg-surface-container-lowest border border-outline-variant/60">6,50 €</span>
+<button class="inline-flex items-center justify-center p-2 rounded-full bg-primary-container text-on-primary-container hover:bg-secondary-container active:scale-95 transition-all duration-150" onclick="deleteProduct(this)" title="Eliminar" type="button"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+</div>
+</article>
+<!-- Raciones -->
+<div class="category-separator flex items-center gap-3 pt-4 pb-1" data-category="Raciones">
+<h3 class="font-label-bilingual text-label-bilingual text-primary uppercase tracking-widest shrink-0">Raciones</h3>
+<div class="h-px flex-1 bg-outline-variant/40"></div>
+</div>
+<article class="product-row bg-surface-container-low rounded-DEFAULT border border-outline-variant/40 px-4 py-3 flex items-center justify-between gap-3 hover:border-outline-variant transition-colors" data-category="Raciones" draggable="true">
+<div class="flex items-center gap-3 min-w-0 flex-1">
+<span class="material-symbols-outlined text-on-surface-variant cursor-grab select-none shrink-0">drag_indicator</span>
+<h3 class="font-headline-sm text-body-md font-semibold text-on-surface truncate">Olivos</h3>
+</div>
+<div class="flex items-center gap-2.5 shrink-0">
+<span class="font-label-md text-label-md font-bold text-on-surface px-3 py-1.5 rounded-DEFAULT bg-surface-container-lowest border border-outline-variant/60">3,00 €</span>
+<button class="inline-flex items-center justify-center p-2 rounded-full bg-primary-container text-on-primary-container hover:bg-secondary-container active:scale-95 transition-all duration-150" onclick="deleteProduct(this)" title="Eliminar" type="button"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+</div>
+</article>
+<article class="product-row bg-surface-container-low rounded-DEFAULT border border-outline-variant/40 px-4 py-3 flex items-center justify-between gap-3 hover:border-outline-variant transition-colors" data-category="Raciones" draggable="true">
+<div class="flex items-center gap-3 min-w-0 flex-1">
+<span class="material-symbols-outlined text-on-surface-variant cursor-grab select-none shrink-0">drag_indicator</span>
+<h3 class="font-headline-sm text-body-md font-semibold text-on-surface truncate">Crujientes de pollo</h3>
+</div>
+<div class="flex items-center gap-2.5 shrink-0">
+<span class="font-label-md text-label-md font-bold text-on-surface px-3 py-1.5 rounded-DEFAULT bg-surface-container-lowest border border-outline-variant/60">7,50 €</span>
+<button class="inline-flex items-center justify-center p-2 rounded-full bg-primary-container text-on-primary-container hover:bg-secondary-container active:scale-95 transition-all duration-150" onclick="deleteProduct(this)" title="Eliminar" type="button"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+</div>
+</article>
+<article class="product-row bg-surface-container-low rounded-DEFAULT border border-outline-variant/40 px-4 py-3 flex items-center justify-between gap-3 hover:border-outline-variant transition-colors" data-category="Raciones" draggable="true">
+<div class="flex items-center gap-3 min-w-0 flex-1">
+<span class="material-symbols-outlined text-on-surface-variant cursor-grab select-none shrink-0">drag_indicator</span>
+<h3 class="font-headline-sm text-body-md font-semibold text-on-surface truncate">Patatas bravas</h3>
+</div>
+<div class="flex items-center gap-2.5 shrink-0">
+<span class="font-label-md text-label-md font-bold text-on-surface px-3 py-1.5 rounded-DEFAULT bg-surface-container-lowest border border-outline-variant/60">6,50 €</span>
+<button class="inline-flex items-center justify-center p-2 rounded-full bg-primary-container text-on-primary-container hover:bg-secondary-container active:scale-95 transition-all duration-150" onclick="deleteProduct(this)" title="Eliminar" type="button"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+</div>
+</article>
+<article class="product-row bg-surface-container-low rounded-DEFAULT border border-outline-variant/40 px-4 py-3 flex items-center justify-between gap-3 hover:border-outline-variant transition-colors" data-category="Raciones" draggable="true">
+<div class="flex items-center gap-3 min-w-0 flex-1">
+<span class="material-symbols-outlined text-on-surface-variant cursor-grab select-none shrink-0">drag_indicator</span>
+<h3 class="font-headline-sm text-body-md font-semibold text-on-surface truncate">1/2 Patatas bravas</h3>
+</div>
+<div class="flex items-center gap-2.5 shrink-0">
+<span class="font-label-md text-label-md font-bold text-on-surface px-3 py-1.5 rounded-DEFAULT bg-surface-container-lowest border border-outline-variant/60">5,00 €</span>
+<button class="inline-flex items-center justify-center p-2 rounded-full bg-primary-container text-on-primary-container hover:bg-secondary-container active:scale-95 transition-all duration-150" onclick="deleteProduct(this)" title="Eliminar" type="button"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+</div>
+</article>
+<article class="product-row bg-surface-container-low rounded-DEFAULT border border-outline-variant/40 px-4 py-3 flex items-center justify-between gap-3 hover:border-outline-variant transition-colors" data-category="Raciones" draggable="true">
+<div class="flex items-center gap-3 min-w-0 flex-1">
+<span class="material-symbols-outlined text-on-surface-variant cursor-grab select-none shrink-0">drag_indicator</span>
+<h3 class="font-headline-sm text-body-md font-semibold text-on-surface truncate">Queso Idiazabal Ahumado</h3>
+</div>
+<div class="flex items-center gap-2.5 shrink-0">
+<span class="font-label-md text-label-md font-bold text-on-surface px-3 py-1.5 rounded-DEFAULT bg-surface-container-lowest border border-outline-variant/60">8,00 €</span>
+<button class="inline-flex items-center justify-center p-2 rounded-full bg-primary-container text-on-primary-container hover:bg-secondary-container active:scale-95 transition-all duration-150" onclick="deleteProduct(this)" title="Eliminar" type="button"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+</div>
+</article>
+<article class="product-row bg-surface-container-low rounded-DEFAULT border border-outline-variant/40 px-4 py-3 flex items-center justify-between gap-3 hover:border-outline-variant transition-colors" data-category="Raciones" draggable="true">
+<div class="flex items-center gap-3 min-w-0 flex-1">
+<span class="material-symbols-outlined text-on-surface-variant cursor-grab select-none shrink-0">drag_indicator</span>
+<h3 class="font-headline-sm text-body-md font-semibold text-on-surface truncate">Chorizo al Vino Blanco</h3>
+</div>
+<div class="flex items-center gap-2.5 shrink-0">
+<span class="font-label-md text-label-md font-bold text-on-surface px-3 py-1.5 rounded-DEFAULT bg-surface-container-lowest border border-outline-variant/60">7,50 €</span>
+<button class="inline-flex items-center justify-center p-2 rounded-full bg-primary-container text-on-primary-container hover:bg-secondary-container active:scale-95 transition-all duration-150" onclick="deleteProduct(this)" title="Eliminar" type="button"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+</div>
+</article>
+<article class="product-row bg-surface-container-low rounded-DEFAULT border border-outline-variant/40 px-4 py-3 flex items-center justify-between gap-3 hover:border-outline-variant transition-colors" data-category="Raciones" draggable="true">
+<div class="flex items-center gap-3 min-w-0 flex-1">
+<span class="material-symbols-outlined text-on-surface-variant cursor-grab select-none shrink-0">drag_indicator</span>
+<h3 class="font-headline-sm text-body-md font-semibold text-on-surface truncate">Cazuelita de Txistorra</h3>
+</div>
+<div class="flex items-center gap-2.5 shrink-0">
+<span class="font-label-md text-label-md font-bold text-on-surface px-3 py-1.5 rounded-DEFAULT bg-surface-container-lowest border border-outline-variant/60">7,50 €</span>
+<button class="inline-flex items-center justify-center p-2 rounded-full bg-primary-container text-on-primary-container hover:bg-secondary-container active:scale-95 transition-all duration-150" onclick="deleteProduct(this)" title="Eliminar" type="button"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+</div>
+</article>
+<article class="product-row bg-surface-container-low rounded-DEFAULT border border-outline-variant/40 px-4 py-3 flex items-center justify-between gap-3 hover:border-outline-variant transition-colors" data-category="Raciones" draggable="true">
+<div class="flex items-center gap-3 min-w-0 flex-1">
+<span class="material-symbols-outlined text-on-surface-variant cursor-grab select-none shrink-0">drag_indicator</span>
+<h3 class="font-headline-sm text-body-md font-semibold text-on-surface truncate">Cazuelita de Ajoarriero</h3>
+</div>
+<div class="flex items-center gap-2.5 shrink-0">
+<span class="font-label-md text-label-md font-bold text-on-surface px-3 py-1.5 rounded-DEFAULT bg-surface-container-lowest border border-outline-variant/60">8,50 €</span>
+<button class="inline-flex items-center justify-center p-2 rounded-full bg-primary-container text-on-primary-container hover:bg-secondary-container active:scale-95 transition-all duration-150" onclick="deleteProduct(this)" title="Eliminar" type="button"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+</div>
+</article>
+<article class="product-row bg-surface-container-low rounded-DEFAULT border border-outline-variant/40 px-4 py-3 flex items-center justify-between gap-3 hover:border-outline-variant transition-colors" data-category="Raciones" draggable="true">
+<div class="flex items-center gap-3 min-w-0 flex-1">
+<span class="material-symbols-outlined text-on-surface-variant cursor-grab select-none shrink-0">drag_indicator</span>
+<h3 class="font-headline-sm text-body-md font-semibold text-on-surface truncate">Cazuelita de Ajoarriero + Huevo</h3>
+</div>
+<div class="flex items-center gap-2.5 shrink-0">
+<span class="font-label-md text-label-md font-bold text-on-surface px-3 py-1.5 rounded-DEFAULT bg-surface-container-lowest border border-outline-variant/60">10,00 €</span>
+<button class="inline-flex items-center justify-center p-2 rounded-full bg-primary-container text-on-primary-container hover:bg-secondary-container active:scale-95 transition-all duration-150" onclick="deleteProduct(this)" title="Eliminar" type="button"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+</div>
+</article>
+<!-- Ensaladas -->
+<div class="category-separator flex items-center gap-3 pt-4 pb-1" data-category="Ensaladas">
+<h3 class="font-label-bilingual text-label-bilingual text-primary uppercase tracking-widest shrink-0">Ensaladas</h3>
+<div class="h-px flex-1 bg-outline-variant/40"></div>
+</div>
+<article class="product-row bg-surface-container-low rounded-DEFAULT border border-outline-variant/40 px-4 py-3 flex items-center justify-between gap-3 hover:border-outline-variant transition-colors" data-category="Ensaladas" draggable="true">
+<div class="flex items-center gap-3 min-w-0 flex-1">
+<span class="material-symbols-outlined text-on-surface-variant cursor-grab select-none shrink-0">drag_indicator</span>
+<h3 class="font-headline-sm text-body-md font-semibold text-on-surface truncate">Mixta</h3>
+</div>
+<div class="flex items-center gap-2.5 shrink-0">
+<span class="font-label-md text-label-md font-bold text-on-surface px-3 py-1.5 rounded-DEFAULT bg-surface-container-lowest border border-outline-variant/60">8,00 €</span>
+<button class="inline-flex items-center justify-center p-2 rounded-full bg-primary-container text-on-primary-container hover:bg-secondary-container active:scale-95 transition-all duration-150" onclick="deleteProduct(this)" title="Eliminar" type="button"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+</div>
+</article>
+<article class="product-row bg-surface-container-low rounded-DEFAULT border border-outline-variant/40 px-4 py-3 flex items-center justify-between gap-3 hover:border-outline-variant transition-colors" data-category="Ensaladas" draggable="true">
+<div class="flex items-center gap-3 min-w-0 flex-1">
+<span class="material-symbols-outlined text-on-surface-variant cursor-grab select-none shrink-0">drag_indicator</span>
+<h3 class="font-headline-sm text-body-md font-semibold text-on-surface truncate">Vegetariana</h3>
+</div>
+<div class="flex items-center gap-2.5 shrink-0">
+<span class="font-label-md text-label-md font-bold text-on-surface px-3 py-1.5 rounded-DEFAULT bg-surface-container-lowest border border-outline-variant/60">9,00 €</span>
+<button class="inline-flex items-center justify-center p-2 rounded-full bg-primary-container text-on-primary-container hover:bg-secondary-container active:scale-95 transition-all duration-150" onclick="deleteProduct(this)" title="Eliminar" type="button"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+</div>
+</article>
+<article class="product-row bg-surface-container-low rounded-DEFAULT border border-outline-variant/40 px-4 py-3 flex items-center justify-between gap-3 hover:border-outline-variant transition-colors" data-category="Ensaladas" draggable="true">
+<div class="flex items-center gap-3 min-w-0 flex-1">
+<span class="material-symbols-outlined text-on-surface-variant cursor-grab select-none shrink-0">drag_indicator</span>
+<h3 class="font-headline-sm text-body-md font-semibold text-on-surface truncate">Pasta</h3>
+</div>
+<div class="flex items-center gap-2.5 shrink-0">
+<span class="font-label-md text-label-md font-bold text-on-surface px-3 py-1.5 rounded-DEFAULT bg-surface-container-lowest border border-outline-variant/60">9,50 €</span>
+<button class="inline-flex items-center justify-center p-2 rounded-full bg-primary-container text-on-primary-container hover:bg-secondary-container active:scale-95 transition-all duration-150" onclick="deleteProduct(this)" title="Eliminar" type="button"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+</div>
+</article>
+<article class="product-row bg-surface-container-low rounded-DEFAULT border border-outline-variant/40 px-4 py-3 flex items-center justify-between gap-3 hover:border-outline-variant transition-colors" data-category="Ensaladas" draggable="true">
+<div class="flex items-center gap-3 min-w-0 flex-1">
+<span class="material-symbols-outlined text-on-surface-variant cursor-grab select-none shrink-0">drag_indicator</span>
+<h3 class="font-headline-sm text-body-md font-semibold text-on-surface truncate">César Mesón</h3>
+</div>
+<div class="flex items-center gap-2.5 shrink-0">
+<span class="font-label-md text-label-md font-bold text-on-surface px-3 py-1.5 rounded-DEFAULT bg-surface-container-lowest border border-outline-variant/60">10,00 €</span>
+<button class="inline-flex items-center justify-center p-2 rounded-full bg-primary-container text-on-primary-container hover:bg-secondary-container active:scale-95 transition-all duration-150" onclick="deleteProduct(this)" title="Eliminar" type="button"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+</div>
+</article>
+<!-- Bocatas Tortillas (01-22) -->
+<div class="category-separator flex items-center gap-3 pt-4 pb-1" data-category="Bocatas Tortillas">
+<h3 class="font-label-bilingual text-label-bilingual text-primary uppercase tracking-widest shrink-0">Bocatas Tortillas</h3>
+<div class="h-px flex-1 bg-outline-variant/40"></div>
+</div>
+<article class="product-row bg-surface-container-low rounded-DEFAULT border border-outline-variant/40 px-4 py-3 flex items-center justify-between gap-3 hover:border-outline-variant transition-colors" data-category="Bocatas Tortillas" data-has-half="true" draggable="true">
+<div class="flex items-center gap-3 min-w-0 flex-1">
+<span class="material-symbols-outlined text-on-surface-variant cursor-grab select-none shrink-0">drag_indicator</span>
+<h3 class="font-headline-sm text-body-md font-semibold text-on-surface truncate">01. Jamón</h3>
+</div>
+<div class="flex items-center gap-1.5 shrink-0">
+<div class="flex flex-col items-center">
+<span class="text-[10px] font-label-sm text-on-surface-variant leading-none mb-0.5">Entero</span>
+<input aria-label="Precio Entero" class="dual-price-input w-16 font-label-sm text-label-sm font-bold text-on-surface px-2 py-1 rounded-DEFAULT bg-surface-container-lowest border border-outline-variant/60 focus:border-primary-container focus:outline-none text-center" min="0" step="0.10" type="number" value="7.00"/>
+</div>
+<div class="flex flex-col items-center">
+<span class="text-[10px] font-label-sm text-on-surface-variant leading-none mb-0.5">1/2</span>
+<input aria-label="Precio 1/2" class="dual-price-input w-16 font-label-sm text-label-sm font-bold text-on-surface px-2 py-1 rounded-DEFAULT bg-surface-container-lowest border border-outline-variant/60 focus:border-primary-container focus:outline-none text-center" min="0" step="0.10" type="number" value="5.00"/>
+</div>
+<button class="inline-flex items-center justify-center p-1.5 rounded-full bg-surface-container text-on-surface-variant hover:text-primary hover:bg-surface-container-high active:scale-95 transition-all duration-150" onclick="saveDualPrices(this)" title="Guardar precios" type="button"><span class="material-symbols-outlined text-[16px]">edit</span></button>
+<button class="inline-flex items-center justify-center p-2 rounded-full bg-primary-container text-on-primary-container hover:bg-secondary-container active:scale-95 transition-all duration-150" onclick="deleteProduct(this)" title="Eliminar" type="button"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+</div>
+</article>
+<article class="product-row bg-surface-container-low rounded-DEFAULT border border-outline-variant/40 px-4 py-3 flex items-center justify-between gap-3 hover:border-outline-variant transition-colors" data-category="Bocatas Tortillas" data-has-half="true" draggable="true">
+<div class="flex items-center gap-3 min-w-0 flex-1">
+<span class="material-symbols-outlined text-on-surface-variant cursor-grab select-none shrink-0">drag_indicator</span>
+<h3 class="font-headline-sm text-body-md font-semibold text-on-surface truncate">02. Jamón y queso</h3>
+</div>
+<div class="flex items-center gap-1.5 shrink-0">
+<div class="flex flex-col items-center">
+<span class="text-[10px] font-label-sm text-on-surface-variant leading-none mb-0.5">Entero</span>
+<input aria-label="Precio Entero" class="dual-price-input w-16 font-label-sm text-label-sm font-bold text-on-surface px-2 py-1 rounded-DEFAULT bg-surface-container-lowest border border-outline-variant/60 focus:border-primary-container focus:outline-none text-center" min="0" step="0.10" type="number" value="7.50"/>
+</div>
+<div class="flex flex-col items-center">
+<span class="text-[10px] font-label-sm text-on-surface-variant leading-none mb-0.5">1/2</span>
+<input aria-label="Precio 1/2" class="dual-price-input w-16 font-label-sm text-label-sm font-bold text-on-surface px-2 py-1 rounded-DEFAULT bg-surface-container-lowest border border-outline-variant/60 focus:border-primary-container focus:outline-none text-center" min="0" step="0.10" type="number" value="5.50"/>
+</div>
+<button class="inline-flex items-center justify-center p-1.5 rounded-full bg-surface-container text-on-surface-variant hover:text-primary hover:bg-surface-container-high active:scale-95 transition-all duration-150" onclick="saveDualPrices(this)" title="Guardar precios" type="button"><span class="material-symbols-outlined text-[16px]">edit</span></button>
+<button class="inline-flex items-center justify-center p-2 rounded-full bg-primary-container text-on-primary-container hover:bg-secondary-container active:scale-95 transition-all duration-150" onclick="deleteProduct(this)" title="Eliminar" type="button"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+</div>
+</article>
+<article class="product-row bg-surface-container-low rounded-DEFAULT border border-outline-variant/40 px-4 py-3 flex items-center justify-between gap-3 hover:border-outline-variant transition-colors" data-category="Bocatas Tortillas" data-has-half="true" draggable="true">
+<div class="flex items-center gap-3 min-w-0 flex-1">
+<span class="material-symbols-outlined text-on-surface-variant cursor-grab select-none shrink-0">drag_indicator</span>
+<h3 class="font-headline-sm text-body-md font-semibold text-on-surface truncate">03. Jamón York</h3>
+</div>
+<div class="flex items-center gap-1.5 shrink-0">
+<div class="flex flex-col items-center">
+<span class="text-[10px] font-label-sm text-on-surface-variant leading-none mb-0.5">Entero</span>
+<input aria-label="Precio Entero" class="dual-price-input w-16 font-label-sm text-label-sm font-bold text-on-surface px-2 py-1 rounded-DEFAULT bg-surface-container-lowest border border-outline-variant/60 focus:border-primary-container focus:outline-none text-center" min="0" step="0.10" type="number" value="7.00"/>
+</div>
+<div class="flex flex-col items-center">
+<span class="text-[10px] font-label-sm text-on-surface-variant leading-none mb-0.5">1/2</span>
+<input aria-label="Precio 1/2" class="dual-price-input w-16 font-label-sm text-label-sm font-bold text-on-surface px-2 py-1 rounded-DEFAULT bg-surface-container-lowest border border-outline-variant/60 focus:border-primary-container focus:outline-none text-center" min="0" step="0.10" type="number" value="5.00"/>
+</div>
+<button class="inline-flex items-center justify-center p-1.5 rounded-full bg-surface-container text-on-surface-variant hover:text-primary hover:bg-surface-container-high active:scale-95 transition-all duration-150" onclick="saveDualPrices(this)" title="Guardar precios" type="button"><span class="material-symbols-outlined text-[16px]">edit</span></button>
+<button class="inline-flex items-center justify-center p-2 rounded-full bg-primary-container text-on-primary-container hover:bg-secondary-container active:scale-95 transition-all duration-150" onclick="deleteProduct(this)" title="Eliminar" type="button"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+</div>
+</article>
+<article class="product-row bg-surface-container-low rounded-DEFAULT border border-outline-variant/40 px-4 py-3 flex items-center justify-between gap-3 hover:border-outline-variant transition-colors" data-category="Bocatas Tortillas" data-has-half="true" draggable="true">
+<div class="flex items-center gap-3 min-w-0 flex-1">
+<span class="material-symbols-outlined text-on-surface-variant cursor-grab select-none shrink-0">drag_indicator</span>
+<h3 class="font-headline-sm text-body-md font-semibold text-on-surface truncate">04. Queso</h3>
+</div>
+<div class="flex items-center gap-1.5 shrink-0">
+<div class="flex flex-col items-center">
+<span class="text-[10px] font-label-sm text-on-surface-variant leading-none mb-0.5">Entero</span>
+<input aria-label="Precio Entero" class="dual-price-input w-16 font-label-sm text-label-sm font-bold text-on-surface px-2 py-1 rounded-DEFAULT bg-surface-container-lowest border border-outline-variant/60 focus:border-primary-container focus:outline-none text-center" min="0" step="0.10" type="number" value="7.00"/>
+</div>
+<div class="flex flex-col items-center">
+<span class="text-[10px] font-label-sm text-on-surface-variant leading-none mb-0.5">1/2</span>
+<input aria-label="Precio 1/2" class="dual-price-input w-16 font-label-sm text-label-sm font-bold text-on-surface px-2 py-1 rounded-DEFAULT bg-surface-container-lowest border border-outline-variant/60 focus:border-primary-container focus:outline-none text-center" min="0" step="0.10" type="number" value="5.00"/>
+</div>
+<button class="inline-flex items-center justify-center p-1.5 rounded-full bg-surface-container text-on-surface-variant hover:text-primary hover:bg-surface-container-high active:scale-95 transition-all duration-150" onclick="saveDualPrices(this)" title="Guardar precios" type="button"><span class="material-symbols-outlined text-[16px]">edit</span></button>
+<button class="inline-flex items-center justify-center p-2 rounded-full bg-primary-container text-on-primary-container hover:bg-secondary-container active:scale-95 transition-all duration-150" onclick="deleteProduct(this)" title="Eliminar" type="button"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+</div>
+</article>
+<article class="product-row bg-surface-container-low rounded-DEFAULT border border-outline-variant/40 px-4 py-3 flex items-center justify-between gap-3 hover:border-outline-variant transition-colors" data-category="Bocatas Tortillas" data-has-half="true" draggable="true">
+<div class="flex items-center gap-3 min-w-0 flex-1">
+<span class="material-symbols-outlined text-on-surface-variant cursor-grab select-none shrink-0">drag_indicator</span>
+<h3 class="font-headline-sm text-body-md font-semibold text-on-surface truncate">05. Queso Roquefort</h3>
+</div>
+<div class="flex items-center gap-1.5 shrink-0">
+<div class="flex flex-col items-center">
+<span class="text-[10px] font-label-sm text-on-surface-variant leading-none mb-0.5">Entero</span>
+<input aria-label="Precio Entero" class="dual-price-input w-16 font-label-sm text-label-sm font-bold text-on-surface px-2 py-1 rounded-DEFAULT bg-surface-container-lowest border border-outline-variant/60 focus:border-primary-container focus:outline-none text-center" min="0" step="0.10" type="number" value="7.50"/>
+</div>
+<div class="flex flex-col items-center">
+<span class="text-[10px] font-label-sm text-on-surface-variant leading-none mb-0.5">1/2</span>
+<input aria-label="Precio 1/2" class="dual-price-input w-16 font-label-sm text-label-sm font-bold text-on-surface px-2 py-1 rounded-DEFAULT bg-surface-container-lowest border border-outline-variant/60 focus:border-primary-container focus:outline-none text-center" min="0" step="0.10" type="number" value="5.50"/>
+</div>
+<button class="inline-flex items-center justify-center p-1.5 rounded-full bg-surface-container text-on-surface-variant hover:text-primary hover:bg-surface-container-high active:scale-95 transition-all duration-150" onclick="saveDualPrices(this)" title="Guardar precios" type="button"><span class="material-symbols-outlined text-[16px]">edit</span></button>
+<button class="inline-flex items-center justify-center p-2 rounded-full bg-primary-container text-on-primary-container hover:bg-secondary-container active:scale-95 transition-all duration-150" onclick="deleteProduct(this)" title="Eliminar" type="button"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+</div>
+</article>
+<article class="product-row bg-surface-container-low rounded-DEFAULT border border-outline-variant/40 px-4 py-3 flex items-center justify-between gap-3 hover:border-outline-variant transition-colors" data-category="Bocatas Tortillas" data-has-half="true" draggable="true">
+<div class="flex items-center gap-3 min-w-0 flex-1">
+<span class="material-symbols-outlined text-on-surface-variant cursor-grab select-none shrink-0">drag_indicator</span>
+<h3 class="font-headline-sm text-body-md font-semibold text-on-surface truncate">06. Mendizale</h3>
+</div>
+<div class="flex items-center gap-1.5 shrink-0">
+<div class="flex flex-col items-center">
+<span class="text-[10px] font-label-sm text-on-surface-variant leading-none mb-0.5">Entero</span>
+<input aria-label="Precio Entero" class="dual-price-input w-16 font-label-sm text-label-sm font-bold text-on-surface px-2 py-1 rounded-DEFAULT bg-surface-container-lowest border border-outline-variant/60 focus:border-primary-container focus:outline-none text-center" min="0" step="0.10" type="number" value="7.50"/>
+</div>
+<div class="flex flex-col items-center">
+<span class="text-[10px] font-label-sm text-on-surface-variant leading-none mb-0.5">1/2</span>
+<input aria-label="Precio 1/2" class="dual-price-input w-16 font-label-sm text-label-sm font-bold text-on-surface px-2 py-1 rounded-DEFAULT bg-surface-container-lowest border border-outline-variant/60 focus:border-primary-container focus:outline-none text-center" min="0" step="0.10" type="number" value="5.50"/>
+</div>
+<button class="inline-flex items-center justify-center p-1.5 rounded-full bg-surface-container text-on-surface-variant hover:text-primary hover:bg-surface-container-high active:scale-95 transition-all duration-150" onclick="saveDualPrices(this)" title="Guardar precios" type="button"><span class="material-symbols-outlined text-[16px]">edit</span></button>
+<button class="inline-flex items-center justify-center p-2 rounded-full bg-primary-container text-on-primary-container hover:bg-secondary-container active:scale-95 transition-all duration-150" onclick="deleteProduct(this)" title="Eliminar" type="button"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+</div>
+</article>
+<article class="product-row bg-surface-container-low rounded-DEFAULT border border-outline-variant/40 px-4 py-3 flex items-center justify-between gap-3 hover:border-outline-variant transition-colors" data-category="Bocatas Tortillas" data-has-half="true" draggable="true">
+<div class="flex items-center gap-3 min-w-0 flex-1">
+<span class="material-symbols-outlined text-on-surface-variant cursor-grab select-none shrink-0">drag_indicator</span>
+<h3 class="font-headline-sm text-body-md font-semibold text-on-surface truncate">07. Atún y cebolla</h3>
+</div>
+<div class="flex items-center gap-1.5 shrink-0">
+<div class="flex flex-col items-center">
+<span class="text-[10px] font-label-sm text-on-surface-variant leading-none mb-0.5">Entero</span>
+<input aria-label="Precio Entero" class="dual-price-input w-16 font-label-sm text-label-sm font-bold text-on-surface px-2 py-1 rounded-DEFAULT bg-surface-container-lowest border border-outline-variant/60 focus:border-primary-container focus:outline-none text-center" min="0" step="0.10" type="number" value="7.50"/>
+</div>
+<div class="flex flex-col items-center">
+<span class="text-[10px] font-label-sm text-on-surface-variant leading-none mb-0.5">1/2</span>
+<input aria-label="Precio 1/2" class="dual-price-input w-16 font-label-sm text-label-sm font-bold text-on-surface px-2 py-1 rounded-DEFAULT bg-surface-container-lowest border border-outline-variant/60 focus:border-primary-container focus:outline-none text-center" min="0" step="0.10" type="number" value="5.50"/>
+</div>
+<button class="inline-flex items-center justify-center p-1.5 rounded-full bg-surface-container text-on-surface-variant hover:text-primary hover:bg-surface-container-high active:scale-95 transition-all duration-150" onclick="saveDualPrices(this)" title="Guardar precios" type="button"><span class="material-symbols-outlined text-[16px]">edit</span></button>
+<button class="inline-flex items-center justify-center p-2 rounded-full bg-primary-container text-on-primary-container hover:bg-secondary-container active:scale-95 transition-all duration-150" onclick="deleteProduct(this)" title="Eliminar" type="button"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+</div>
+</article>
+<article class="product-row bg-surface-container-low rounded-DEFAULT border border-outline-variant/40 px-4 py-3 flex items-center justify-between gap-3 hover:border-outline-variant transition-colors" data-category="Bocatas Tortillas" data-has-half="true" draggable="true">
+<div class="flex items-center gap-3 min-w-0 flex-1">
+<span class="material-symbols-outlined text-on-surface-variant cursor-grab select-none shrink-0">drag_indicator</span>
+<h3 class="font-headline-sm text-body-md font-semibold text-on-surface truncate">08. Espárragos, atún</h3>
+</div>
+<div class="flex items-center gap-1.5 shrink-0">
+<div class="flex flex-col items-center">
+<span class="text-[10px] font-label-sm text-on-surface-variant leading-none mb-0.5">Entero</span>
+<input aria-label="Precio Entero" class="dual-price-input w-16 font-label-sm text-label-sm font-bold text-on-surface px-2 py-1 rounded-DEFAULT bg-surface-container-lowest border border-outline-variant/60 focus:border-primary-container focus:outline-none text-center" min="0" step="0.10" type="number" value="7.50"/>
+</div>
+<div class="flex flex-col items-center">
+<span class="text-[10px] font-label-sm text-on-surface-variant leading-none mb-0.5">1/2</span>
+<input aria-label="Precio 1/2" class="dual-price-input w-16 font-label-sm text-label-sm font-bold text-on-surface px-2 py-1 rounded-DEFAULT bg-surface-container-lowest border border-outline-variant/60 focus:border-primary-container focus:outline-none text-center" min="0" step="0.10" type="number" value="5.50"/>
+</div>
+<button class="inline-flex items-center justify-center p-1.5 rounded-full bg-surface-container text-on-surface-variant hover:text-primary hover:bg-surface-container-high active:scale-95 transition-all duration-150" onclick="saveDualPrices(this)" title="Guardar precios" type="button"><span class="material-symbols-outlined text-[16px]">edit</span></button>
+<button class="inline-flex items-center justify-center p-2 rounded-full bg-primary-container text-on-primary-container hover:bg-secondary-container active:scale-95 transition-all duration-150" onclick="deleteProduct(this)" title="Eliminar" type="button"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+</div>
+</article>
+<article class="product-row bg-surface-container-low rounded-DEFAULT border border-outline-variant/40 px-4 py-3 flex items-center justify-between gap-3 hover:border-outline-variant transition-colors" data-category="Bocatas Tortillas" data-has-half="true" draggable="true">
+<div class="flex items-center gap-3 min-w-0 flex-1">
+<span class="material-symbols-outlined text-on-surface-variant cursor-grab select-none shrink-0">drag_indicator</span>
+<h3 class="font-headline-sm text-body-md font-semibold text-on-surface truncate">09. Gambas y gulas</h3>
+</div>
+<div class="flex items-center gap-1.5 shrink-0">
+<div class="flex flex-col items-center">
+<span class="text-[10px] font-label-sm text-on-surface-variant leading-none mb-0.5">Entero</span>
+<input aria-label="Precio Entero" class="dual-price-input w-16 font-label-sm text-label-sm font-bold text-on-surface px-2 py-1 rounded-DEFAULT bg-surface-container-lowest border border-outline-variant/60 focus:border-primary-container focus:outline-none text-center" min="0" step="0.10" type="number" value="7.50"/>
+</div>
+<div class="flex flex-col items-center">
+<span class="text-[10px] font-label-sm text-on-surface-variant leading-none mb-0.5">1/2</span>
+<input aria-label="Precio 1/2" class="dual-price-input w-16 font-label-sm text-label-sm font-bold text-on-surface px-2 py-1 rounded-DEFAULT bg-surface-container-lowest border border-outline-variant/60 focus:border-primary-container focus:outline-none text-center" min="0" step="0.10" type="number" value="5.50"/>
+</div>
+<button class="inline-flex items-center justify-center p-1.5 rounded-full bg-surface-container text-on-surface-variant hover:text-primary hover:bg-surface-container-high active:scale-95 transition-all duration-150" onclick="saveDualPrices(this)" title="Guardar precios" type="button"><span class="material-symbols-outlined text-[16px]">edit</span></button>
+<button class="inline-flex items-center justify-center p-2 rounded-full bg-primary-container text-on-primary-container hover:bg-secondary-container active:scale-95 transition-all duration-150" onclick="deleteProduct(this)" title="Eliminar" type="button"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+</div>
+</article>
+<article class="product-row bg-surface-container-low rounded-DEFAULT border border-outline-variant/40 px-4 py-3 flex items-center justify-between gap-3 hover:border-outline-variant transition-colors" data-category="Bocatas Tortillas" data-has-half="true" draggable="true">
+<div class="flex items-center gap-3 min-w-0 flex-1">
+<span class="material-symbols-outlined text-on-surface-variant cursor-grab select-none shrink-0">drag_indicator</span>
+<h3 class="font-headline-sm text-body-md font-semibold text-on-surface truncate">10. Espinacas y queso</h3>
+</div>
+<div class="flex items-center gap-1.5 shrink-0">
+<div class="flex flex-col items-center">
+<span class="text-[10px] font-label-sm text-on-surface-variant leading-none mb-0.5">Entero</span>
+<input aria-label="Precio Entero" class="dual-price-input w-16 font-label-sm text-label-sm font-bold text-on-surface px-2 py-1 rounded-DEFAULT bg-surface-container-lowest border border-outline-variant/60 focus:border-primary-container focus:outline-none text-center" min="0" step="0.10" type="number" value="7.50"/>
+</div>
+<div class="flex flex-col items-center">
+<span class="text-[10px] font-label-sm text-on-surface-variant leading-none mb-0.5">1/2</span>
+<input aria-label="Precio 1/2" class="dual-price-input w-16 font-label-sm text-label-sm font-bold text-on-surface px-2 py-1 rounded-DEFAULT bg-surface-container-lowest border border-outline-variant/60 focus:border-primary-container focus:outline-none text-center" min="0" step="0.10" type="number" value="5.50"/>
+</div>
+<button class="inline-flex items-center justify-center p-1.5 rounded-full bg-surface-container text-on-surface-variant hover:text-primary hover:bg-surface-container-high active:scale-95 transition-all duration-150" onclick="saveDualPrices(this)" title="Guardar precios" type="button"><span class="material-symbols-outlined text-[16px]">edit</span></button>
+<button class="inline-flex items-center justify-center p-2 rounded-full bg-primary-container text-on-primary-container hover:bg-secondary-container active:scale-95 transition-all duration-150" onclick="deleteProduct(this)" title="Eliminar" type="button"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+</div>
+</article>
+<article class="product-row bg-surface-container-low rounded-DEFAULT border border-outline-variant/40 px-4 py-3 flex items-center justify-between gap-3 hover:border-outline-variant transition-colors" data-category="Bocatas Tortillas" data-has-half="true" draggable="true">
+<div class="flex items-center gap-3 min-w-0 flex-1">
+<span class="material-symbols-outlined text-on-surface-variant cursor-grab select-none shrink-0">drag_indicator</span>
+<h3 class="font-headline-sm text-body-md font-semibold text-on-surface truncate">11. Espinacas, gambas, vegetal</h3>
+</div>
+<div class="flex items-center gap-1.5 shrink-0">
+<div class="flex flex-col items-center">
+<span class="text-[10px] font-label-sm text-on-surface-variant leading-none mb-0.5">Entero</span>
+<input aria-label="Precio Entero" class="dual-price-input w-16 font-label-sm text-label-sm font-bold text-on-surface px-2 py-1 rounded-DEFAULT bg-surface-container-lowest border border-outline-variant/60 focus:border-primary-container focus:outline-none text-center" min="0" step="0.10" type="number" value="7.50"/>
+</div>
+<div class="flex flex-col items-center">
+<span class="text-[10px] font-label-sm text-on-surface-variant leading-none mb-0.5">1/2</span>
+<input aria-label="Precio 1/2" class="dual-price-input w-16 font-label-sm text-label-sm font-bold text-on-surface px-2 py-1 rounded-DEFAULT bg-surface-container-lowest border border-outline-variant/60 focus:border-primary-container focus:outline-none text-center" min="0" step="0.10" type="number" value="5.50"/>
+</div>
+<button class="inline-flex items-center justify-center p-1.5 rounded-full bg-surface-container text-on-surface-variant hover:text-primary hover:bg-surface-container-high active:scale-95 transition-all duration-150" onclick="saveDualPrices(this)" title="Guardar precios" type="button"><span class="material-symbols-outlined text-[16px]">edit</span></button>
+<button class="inline-flex items-center justify-center p-2 rounded-full bg-primary-container text-on-primary-container hover:bg-secondary-container active:scale-95 transition-all duration-150" onclick="deleteProduct(this)" title="Eliminar" type="button"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+</div>
+</article>
+<article class="product-row bg-surface-container-low rounded-DEFAULT border border-outline-variant/40 px-4 py-3 flex items-center justify-between gap-3 hover:border-outline-variant transition-colors" data-category="Bocatas Tortillas" data-has-half="true" draggable="true">
+<div class="flex items-center gap-3 min-w-0 flex-1">
+<span class="material-symbols-outlined text-on-surface-variant cursor-grab select-none shrink-0">drag_indicator</span>
+<h3 class="font-headline-sm text-body-md font-semibold text-on-surface truncate">12. Gambas y brotes de ajos</h3>
+</div>
+<div class="flex items-center gap-1.5 shrink-0">
+<div class="flex flex-col items-center">
+<span class="text-[10px] font-label-sm text-on-surface-variant leading-none mb-0.5">Entero</span>
+<input aria-label="Precio Entero" class="dual-price-input w-16 font-label-sm text-label-sm font-bold text-on-surface px-2 py-1 rounded-DEFAULT bg-surface-container-lowest border border-outline-variant/60 focus:border-primary-container focus:outline-none text-center" min="0" step="0.10" type="number" value="7.50"/>
+</div>
+<div class="flex flex-col items-center">
+<span class="text-[10px] font-label-sm text-on-surface-variant leading-none mb-0.5">1/2</span>
+<input aria-label="Precio 1/2" class="dual-price-input w-16 font-label-sm text-label-sm font-bold text-on-surface px-2 py-1 rounded-DEFAULT bg-surface-container-lowest border border-outline-variant/60 focus:border-primary-container focus:outline-none text-center" min="0" step="0.10" type="number" value="5.50"/>
+</div>
+<button class="inline-flex items-center justify-center p-1.5 rounded-full bg-surface-container text-on-surface-variant hover:text-primary hover:bg-surface-container-high active:scale-95 transition-all duration-150" onclick="saveDualPrices(this)" title="Guardar precios" type="button"><span class="material-symbols-outlined text-[16px]">edit</span></button>
+<button class="inline-flex items-center justify-center p-2 rounded-full bg-primary-container text-on-primary-container hover:bg-secondary-container active:scale-95 transition-all duration-150" onclick="deleteProduct(this)" title="Eliminar" type="button"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+</div>
+</article>
+<article class="product-row bg-surface-container-low rounded-DEFAULT border border-outline-variant/40 px-4 py-3 flex items-center justify-between gap-3 hover:border-outline-variant transition-colors" data-category="Bocatas Tortillas" data-has-half="true" draggable="true">
+<div class="flex items-center gap-3 min-w-0 flex-1">
+<span class="material-symbols-outlined text-on-surface-variant cursor-grab select-none shrink-0">drag_indicator</span>
+<h3 class="font-headline-sm text-body-md font-semibold text-on-surface truncate">13. Gambas y vegetal</h3>
+</div>
+<div class="flex items-center gap-1.5 shrink-0">
+<div class="flex flex-col items-center">
+<span class="text-[10px] font-label-sm text-on-surface-variant leading-none mb-0.5">Entero</span>
+<input aria-label="Precio Entero" class="dual-price-input w-16 font-label-sm text-label-sm font-bold text-on-surface px-2 py-1 rounded-DEFAULT bg-surface-container-lowest border border-outline-variant/60 focus:border-primary-container focus:outline-none text-center" min="0" step="0.10" type="number" value="7.50"/>
+</div>
+<div class="flex flex-col items-center">
+<span class="text-[10px] font-label-sm text-on-surface-variant leading-none mb-0.5">1/2</span>
+<input aria-label="Precio 1/2" class="dual-price-input w-16 font-label-sm text-label-sm font-bold text-on-surface px-2 py-1 rounded-DEFAULT bg-surface-container-lowest border border-outline-variant/60 focus:border-primary-container focus:outline-none text-center" min="0" step="0.10" type="number" value="5.50"/>
+</div>
+<button class="inline-flex items-center justify-center p-1.5 rounded-full bg-surface-container text-on-surface-variant hover:text-primary hover:bg-surface-container-high active:scale-95 transition-all duration-150" onclick="saveDualPrices(this)" title="Guardar precios" type="button"><span class="material-symbols-outlined text-[16px]">edit</span></button>
+<button class="inline-flex items-center justify-center p-2 rounded-full bg-primary-container text-on-primary-container hover:bg-secondary-container active:scale-95 transition-all duration-150" onclick="deleteProduct(this)" title="Eliminar" type="button"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+</div>
+</article>
+<article class="product-row bg-surface-container-low rounded-DEFAULT border border-outline-variant/40 px-4 py-3 flex items-center justify-between gap-3 hover:border-outline-variant transition-colors" data-category="Bocatas Tortillas" data-has-half="true" draggable="true">
+<div class="flex items-center gap-3 min-w-0 flex-1">
+<span class="material-symbols-outlined text-on-surface-variant cursor-grab select-none shrink-0">drag_indicator</span>
+<h3 class="font-headline-sm text-body-md font-semibold text-on-surface truncate">14. Calabacín, cebolla y queso</h3>
+</div>
+<div class="flex items-center gap-1.5 shrink-0">
+<div class="flex flex-col items-center">
+<span class="text-[10px] font-label-sm text-on-surface-variant leading-none mb-0.5">Entero</span>
+<input aria-label="Precio Entero" class="dual-price-input w-16 font-label-sm text-label-sm font-bold text-on-surface px-2 py-1 rounded-DEFAULT bg-surface-container-lowest border border-outline-variant/60 focus:border-primary-container focus:outline-none text-center" min="0" step="0.10" type="number" value="7.50"/>
+</div>
+<div class="flex flex-col items-center">
+<span class="text-[10px] font-label-sm text-on-surface-variant leading-none mb-0.5">1/2</span>
+<input aria-label="Precio 1/2" class="dual-price-input w-16 font-label-sm text-label-sm font-bold text-on-surface px-2 py-1 rounded-DEFAULT bg-surface-container-lowest border border-outline-variant/60 focus:border-primary-container focus:outline-none text-center" min="0" step="0.10" type="number" value="5.50"/>
+</div>
+<button class="inline-flex items-center justify-center p-1.5 rounded-full bg-surface-container text-on-surface-variant hover:text-primary hover:bg-surface-container-high active:scale-95 transition-all duration-150" onclick="saveDualPrices(this)" title="Guardar precios" type="button"><span class="material-symbols-outlined text-[16px]">edit</span></button>
+<button class="inline-flex items-center justify-center p-2 rounded-full bg-primary-container text-on-primary-container hover:bg-secondary-container active:scale-95 transition-all duration-150" onclick="deleteProduct(this)" title="Eliminar" type="button"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+</div>
+</article>
+<article class="product-row bg-surface-container-low rounded-DEFAULT border border-outline-variant/40 px-4 py-3 flex items-center justify-between gap-3 hover:border-outline-variant transition-colors" data-category="Bocatas Tortillas" data-has-half="true" draggable="true">
+<div class="flex items-center gap-3 min-w-0 flex-1">
+<span class="material-symbols-outlined text-on-surface-variant cursor-grab select-none shrink-0">drag_indicator</span>
+<h3 class="font-headline-sm text-body-md font-semibold text-on-surface truncate">15. Patata con loncha de jamón serrano</h3>
+</div>
+<div class="flex items-center gap-1.5 shrink-0">
+<div class="flex flex-col items-center">
+<span class="text-[10px] font-label-sm text-on-surface-variant leading-none mb-0.5">Entero</span>
+<input aria-label="Precio Entero" class="dual-price-input w-16 font-label-sm text-label-sm font-bold text-on-surface px-2 py-1 rounded-DEFAULT bg-surface-container-lowest border border-outline-variant/60 focus:border-primary-container focus:outline-none text-center" min="0" step="0.10" type="number" value="7.50"/>
+</div>
+<div class="flex flex-col items-center">
+<span class="text-[10px] font-label-sm text-on-surface-variant leading-none mb-0.5">1/2</span>
+<input aria-label="Precio 1/2" class="dual-price-input w-16 font-label-sm text-label-sm font-bold text-on-surface px-2 py-1 rounded-DEFAULT bg-surface-container-lowest border border-outline-variant/60 focus:border-primary-container focus:outline-none text-center" min="0" step="0.10" type="number" value="5.50"/>
+</div>
+<button class="inline-flex items-center justify-center p-1.5 rounded-full bg-surface-container text-on-surface-variant hover:text-primary hover:bg-surface-container-high active:scale-95 transition-all duration-150" onclick="saveDualPrices(this)" title="Guardar precios" type="button"><span class="material-symbols-outlined text-[16px]">edit</span></button>
+<button class="inline-flex items-center justify-center p-2 rounded-full bg-primary-container text-on-primary-container hover:bg-secondary-container active:scale-95 transition-all duration-150" onclick="deleteProduct(this)" title="Eliminar" type="button"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+</div>
+</article>
+<article class="product-row bg-surface-container-low rounded-DEFAULT border border-outline-variant/40 px-4 py-3 flex items-center justify-between gap-3 hover:border-outline-variant transition-colors" data-category="Bocatas Tortillas" data-has-half="true" draggable="true">
+<div class="flex items-center gap-3 min-w-0 flex-1">
+<span class="material-symbols-outlined text-on-surface-variant cursor-grab select-none shrink-0">drag_indicator</span>
+<h3 class="font-headline-sm text-body-md font-semibold text-on-surface truncate">16. Patata con txaka</h3>
+</div>
+<div class="flex items-center gap-1.5 shrink-0">
+<div class="flex flex-col items-center">
+<span class="text-[10px] font-label-sm text-on-surface-variant leading-none mb-0.5">Entero</span>
+<input aria-label="Precio Entero" class="dual-price-input w-16 font-label-sm text-label-sm font-bold text-on-surface px-2 py-1 rounded-DEFAULT bg-surface-container-lowest border border-outline-variant/60 focus:border-primary-container focus:outline-none text-center" min="0" step="0.10" type="number" value="7.50"/>
+</div>
+<div class="flex flex-col items-center">
+<span class="text-[10px] font-label-sm text-on-surface-variant leading-none mb-0.5">1/2</span>
+<input aria-label="Precio 1/2" class="dual-price-input w-16 font-label-sm text-label-sm font-bold text-on-surface px-2 py-1 rounded-DEFAULT bg-surface-container-lowest border border-outline-variant/60 focus:border-primary-container focus:outline-none text-center" min="0" step="0.10" type="number" value="5.50"/>
+</div>
+<button class="inline-flex items-center justify-center p-1.5 rounded-full bg-surface-container text-on-surface-variant hover:text-primary hover:bg-surface-container-high active:scale-95 transition-all duration-150" onclick="saveDualPrices(this)" title="Guardar precios" type="button"><span class="material-symbols-outlined text-[16px]">edit</span></button>
+<button class="inline-flex items-center justify-center p-2 rounded-full bg-primary-container text-on-primary-container hover:bg-secondary-container active:scale-95 transition-all duration-150" onclick="deleteProduct(this)" title="Eliminar" type="button"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+</div>
+</article>
+<article class="product-row bg-surface-container-low rounded-DEFAULT border border-outline-variant/40 px-4 py-3 flex items-center justify-between gap-3 hover:border-outline-variant transition-colors" data-category="Bocatas Tortillas" data-has-half="true" draggable="true">
+<div class="flex items-center gap-3 min-w-0 flex-1">
+<span class="material-symbols-outlined text-on-surface-variant cursor-grab select-none shrink-0">drag_indicator</span>
+<h3 class="font-headline-sm text-body-md font-semibold text-on-surface truncate">17. Setas con jamón</h3>
+</div>
+<div class="flex items-center gap-1.5 shrink-0">
+<div class="flex flex-col items-center">
+<span class="text-[10px] font-label-sm text-on-surface-variant leading-none mb-0.5">Entero</span>
+<input aria-label="Precio Entero" class="dual-price-input w-16 font-label-sm text-label-sm font-bold text-on-surface px-2 py-1 rounded-DEFAULT bg-surface-container-lowest border border-outline-variant/60 focus:border-primary-container focus:outline-none text-center" min="0" step="0.10" type="number" value="7.50"/>
+</div>
+<div class="flex flex-col items-center">
+<span class="text-[10px] font-label-sm text-on-surface-variant leading-none mb-0.5">1/2</span>
+<input aria-label="Precio 1/2" class="dual-price-input w-16 font-label-sm text-label-sm font-bold text-on-surface px-2 py-1 rounded-DEFAULT bg-surface-container-lowest border border-outline-variant/60 focus:border-primary-container focus:outline-none text-center" min="0" step="0.10" type="number" value="5.50"/>
+</div>
+<button class="inline-flex items-center justify-center p-1.5 rounded-full bg-surface-container text-on-surface-variant hover:text-primary hover:bg-surface-container-high active:scale-95 transition-all duration-150" onclick="saveDualPrices(this)" title="Guardar precios" type="button"><span class="material-symbols-outlined text-[16px]">edit</span></button>
+<button class="inline-flex items-center justify-center p-2 rounded-full bg-primary-container text-on-primary-container hover:bg-secondary-container active:scale-95 transition-all duration-150" onclick="deleteProduct(this)" title="Eliminar" type="button"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+</div>
+</article>
+<article class="product-row bg-surface-container-low rounded-DEFAULT border border-outline-variant/40 px-4 py-3 flex items-center justify-between gap-3 hover:border-outline-variant transition-colors" data-category="Bocatas Tortillas" data-has-half="true" draggable="true">
+<div class="flex items-center gap-3 min-w-0 flex-1">
+<span class="material-symbols-outlined text-on-surface-variant cursor-grab select-none shrink-0">drag_indicator</span>
+<h3 class="font-headline-sm text-body-md font-semibold text-on-surface truncate">19. Cebolla y queso</h3>
+</div>
+<div class="flex items-center gap-1.5 shrink-0">
+<div class="flex flex-col items-center">
+<span class="text-[10px] font-label-sm text-on-surface-variant leading-none mb-0.5">Entero</span>
+<input aria-label="Precio Entero" class="dual-price-input w-16 font-label-sm text-label-sm font-bold text-on-surface px-2 py-1 rounded-DEFAULT bg-surface-container-lowest border border-outline-variant/60 focus:border-primary-container focus:outline-none text-center" min="0" step="0.10" type="number" value="7.50"/>
+</div>
+<div class="flex flex-col items-center">
+<span class="text-[10px] font-label-sm text-on-surface-variant leading-none mb-0.5">1/2</span>
+<input aria-label="Precio 1/2" class="dual-price-input w-16 font-label-sm text-label-sm font-bold text-on-surface px-2 py-1 rounded-DEFAULT bg-surface-container-lowest border border-outline-variant/60 focus:border-primary-container focus:outline-none text-center" min="0" step="0.10" type="number" value="5.50"/>
+</div>
+<button class="inline-flex items-center justify-center p-1.5 rounded-full bg-surface-container text-on-surface-variant hover:text-primary hover:bg-surface-container-high active:scale-95 transition-all duration-150" onclick="saveDualPrices(this)" title="Guardar precios" type="button"><span class="material-symbols-outlined text-[16px]">edit</span></button>
+<button class="inline-flex items-center justify-center p-2 rounded-full bg-primary-container text-on-primary-container hover:bg-secondary-container active:scale-95 transition-all duration-150" onclick="deleteProduct(this)" title="Eliminar" type="button"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+</div>
+</article>
+<article class="product-row bg-surface-container-low rounded-DEFAULT border border-outline-variant/40 px-4 py-3 flex items-center justify-between gap-3 hover:border-outline-variant transition-colors" data-category="Bocatas Tortillas" data-has-half="true" draggable="true">
+<div class="flex items-center gap-3 min-w-0 flex-1">
+<span class="material-symbols-outlined text-on-surface-variant cursor-grab select-none shrink-0">drag_indicator</span>
+<h3 class="font-headline-sm text-body-md font-semibold text-on-surface truncate">20. Tortilla ajoarriero</h3>
+</div>
+<div class="flex items-center gap-1.5 shrink-0">
+<div class="flex flex-col items-center">
+<span class="text-[10px] font-label-sm text-on-surface-variant leading-none mb-0.5">Entero</span>
+<input aria-label="Precio Entero" class="dual-price-input w-16 font-label-sm text-label-sm font-bold text-on-surface px-2 py-1 rounded-DEFAULT bg-surface-container-lowest border border-outline-variant/60 focus:border-primary-container focus:outline-none text-center" min="0" step="0.10" type="number" value="7.50"/>
+</div>
+<div class="flex flex-col items-center">
+<span class="text-[10px] font-label-sm text-on-surface-variant leading-none mb-0.5">1/2</span>
+<input aria-label="Precio 1/2" class="dual-price-input w-16 font-label-sm text-label-sm font-bold text-on-surface px-2 py-1 rounded-DEFAULT bg-surface-container-lowest border border-outline-variant/60 focus:border-primary-container focus:outline-none text-center" min="0" step="0.10" type="number" value="5.50"/>
+</div>
+<button class="inline-flex items-center justify-center p-1.5 rounded-full bg-surface-container text-on-surface-variant hover:text-primary hover:bg-surface-container-high active:scale-95 transition-all duration-150" onclick="saveDualPrices(this)" title="Guardar precios" type="button"><span class="material-symbols-outlined text-[16px]">edit</span></button>
+<button class="inline-flex items-center justify-center p-2 rounded-full bg-primary-container text-on-primary-container hover:bg-secondary-container active:scale-95 transition-all duration-150" onclick="deleteProduct(this)" title="Eliminar" type="button"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+</div>
+</article>
+<article class="product-row bg-surface-container-low rounded-DEFAULT border border-outline-variant/40 px-4 py-3 flex items-center justify-between gap-3 hover:border-outline-variant transition-colors" data-category="Bocatas Tortillas" data-has-half="true" draggable="true">
+<div class="flex items-center gap-3 min-w-0 flex-1">
+<span class="material-symbols-outlined text-on-surface-variant cursor-grab select-none shrink-0">drag_indicator</span>
+<h3 class="font-headline-sm text-body-md font-semibold text-on-surface truncate">21. Txistorra</h3>
+</div>
+<div class="flex items-center gap-1.5 shrink-0">
+<div class="flex flex-col items-center">
+<span class="text-[10px] font-label-sm text-on-surface-variant leading-none mb-0.5">Entero</span>
+<input aria-label="Precio Entero" class="dual-price-input w-16 font-label-sm text-label-sm font-bold text-on-surface px-2 py-1 rounded-DEFAULT bg-surface-container-lowest border border-outline-variant/60 focus:border-primary-container focus:outline-none text-center" min="0" step="0.10" type="number" value="7.50"/>
+</div>
+<div class="flex flex-col items-center">
+<span class="text-[10px] font-label-sm text-on-surface-variant leading-none mb-0.5">1/2</span>
+<input aria-label="Precio 1/2" class="dual-price-input w-16 font-label-sm text-label-sm font-bold text-on-surface px-2 py-1 rounded-DEFAULT bg-surface-container-lowest border border-outline-variant/60 focus:border-primary-container focus:outline-none text-center" min="0" step="0.10" type="number" value="5.50"/>
+</div>
+<button class="inline-flex items-center justify-center p-1.5 rounded-full bg-surface-container text-on-surface-variant hover:text-primary hover:bg-surface-container-high active:scale-95 transition-all duration-150" onclick="saveDualPrices(this)" title="Guardar precios" type="button"><span class="material-symbols-outlined text-[16px]">edit</span></button>
+<button class="inline-flex items-center justify-center p-2 rounded-full bg-primary-container text-on-primary-container hover:bg-secondary-container active:scale-95 transition-all duration-150" onclick="deleteProduct(this)" title="Eliminar" type="button"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+</div>
+</article>
+<article class="product-row bg-surface-container-low rounded-DEFAULT border border-outline-variant/40 px-4 py-3 flex items-center justify-between gap-3 hover:border-outline-variant transition-colors" data-category="Bocatas Tortillas" data-has-half="true" draggable="true">
+<div class="flex items-center gap-3 min-w-0 flex-1">
+<span class="material-symbols-outlined text-on-surface-variant cursor-grab select-none shrink-0">drag_indicator</span>
+<h3 class="font-headline-sm text-body-md font-semibold text-on-surface truncate">22. Francesa con vegetal</h3>
+</div>
+<div class="flex items-center gap-1.5 shrink-0">
+<div class="flex flex-col items-center">
+<span class="text-[10px] font-label-sm text-on-surface-variant leading-none mb-0.5">Entero</span>
+<input aria-label="Precio Entero" class="dual-price-input w-16 font-label-sm text-label-sm font-bold text-on-surface px-2 py-1 rounded-DEFAULT bg-surface-container-lowest border border-outline-variant/60 focus:border-primary-container focus:outline-none text-center" min="0" step="0.10" type="number" value="7.50"/>
+</div>
+<div class="flex flex-col items-center">
+<span class="text-[10px] font-label-sm text-on-surface-variant leading-none mb-0.5">1/2</span>
+<input aria-label="Precio 1/2" class="dual-price-input w-16 font-label-sm text-label-sm font-bold text-on-surface px-2 py-1 rounded-DEFAULT bg-surface-container-lowest border border-outline-variant/60 focus:border-primary-container focus:outline-none text-center" min="0" step="0.10" type="number" value="5.50"/>
+</div>
+<button class="inline-flex items-center justify-center p-1.5 rounded-full bg-surface-container text-on-surface-variant hover:text-primary hover:bg-surface-container-high active:scale-95 transition-all duration-150" onclick="saveDualPrices(this)" title="Guardar precios" type="button"><span class="material-symbols-outlined text-[16px]">edit</span></button>
+<button class="inline-flex items-center justify-center p-2 rounded-full bg-primary-container text-on-primary-container hover:bg-secondary-container active:scale-95 transition-all duration-150" onclick="deleteProduct(this)" title="Eliminar" type="button"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+</div>
+</article>
+<!-- Bocatas Otros (23-48) -->
+<div class="category-separator flex items-center gap-3 pt-4 pb-1" data-category="Bocatas Otros">
+<h3 class="font-label-bilingual text-label-bilingual text-primary uppercase tracking-widest shrink-0">Bocatas Otros</h3>
+<div class="h-px flex-1 bg-outline-variant/40"></div>
+</div>
+<article class="product-row bg-surface-container-low rounded-DEFAULT border border-outline-variant/40 px-4 py-3 flex items-center justify-between gap-3 hover:border-outline-variant transition-colors" data-category="Bocatas Otros" data-has-half="true" draggable="true">
+<div class="flex items-center gap-3 min-w-0 flex-1">
+<span class="material-symbols-outlined text-on-surface-variant cursor-grab select-none shrink-0">drag_indicator</span>
+<h3 class="font-headline-sm text-body-md font-semibold text-on-surface truncate">23. Ajoarriero</h3>
+</div>
+<div class="flex items-center gap-1.5 shrink-0">
+<div class="flex flex-col items-center">
+<span class="text-[10px] font-label-sm text-on-surface-variant leading-none mb-0.5">Entero</span>
+<input aria-label="Precio Entero" class="dual-price-input w-16 font-label-sm text-label-sm font-bold text-on-surface px-2 py-1 rounded-DEFAULT bg-surface-container-lowest border border-outline-variant/60 focus:border-primary-container focus:outline-none text-center" min="0" step="0.10" type="number" value="8.00"/>
+</div>
+<div class="flex flex-col items-center">
+<span class="text-[10px] font-label-sm text-on-surface-variant leading-none mb-0.5">1/2</span>
+<input aria-label="Precio 1/2" class="dual-price-input w-16 font-label-sm text-label-sm font-bold text-on-surface px-2 py-1 rounded-DEFAULT bg-surface-container-lowest border border-outline-variant/60 focus:border-primary-container focus:outline-none text-center" min="0" step="0.10" type="number" value="6.00"/>
+</div>
+<button class="inline-flex items-center justify-center p-1.5 rounded-full bg-surface-container text-on-surface-variant hover:text-primary hover:bg-surface-container-high active:scale-95 transition-all duration-150" onclick="saveDualPrices(this)" title="Guardar precios" type="button"><span class="material-symbols-outlined text-[16px]">edit</span></button>
+<button class="inline-flex items-center justify-center p-2 rounded-full bg-primary-container text-on-primary-container hover:bg-secondary-container active:scale-95 transition-all duration-150" onclick="deleteProduct(this)" title="Eliminar" type="button"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+</div>
+</article>
+<article class="product-row bg-surface-container-low rounded-DEFAULT border border-outline-variant/40 px-4 py-3 flex items-center justify-between gap-3 hover:border-outline-variant transition-colors" data-category="Bocatas Otros" data-has-half="true" draggable="true">
+<div class="flex items-center gap-3 min-w-0 flex-1">
+<span class="material-symbols-outlined text-on-surface-variant cursor-grab select-none shrink-0">drag_indicator</span>
+<h3 class="font-headline-sm text-body-md font-semibold text-on-surface truncate">24. Txistorra</h3>
+</div>
+<div class="flex items-center gap-1.5 shrink-0">
+<div class="flex flex-col items-center">
+<span class="text-[10px] font-label-sm text-on-surface-variant leading-none mb-0.5">Entero</span>
+<input aria-label="Precio Entero" class="dual-price-input w-16 font-label-sm text-label-sm font-bold text-on-surface px-2 py-1 rounded-DEFAULT bg-surface-container-lowest border border-outline-variant/60 focus:border-primary-container focus:outline-none text-center" min="0" step="0.10" type="number" value="7.00"/>
+</div>
+<div class="flex flex-col items-center">
+<span class="text-[10px] font-label-sm text-on-surface-variant leading-none mb-0.5">1/2</span>
+<input aria-label="Precio 1/2" class="dual-price-input w-16 font-label-sm text-label-sm font-bold text-on-surface px-2 py-1 rounded-DEFAULT bg-surface-container-lowest border border-outline-variant/60 focus:border-primary-container focus:outline-none text-center" min="0" step="0.10" type="number" value="5.00"/>
+</div>
+<button class="inline-flex items-center justify-center p-1.5 rounded-full bg-surface-container text-on-surface-variant hover:text-primary hover:bg-surface-container-high active:scale-95 transition-all duration-150" onclick="saveDualPrices(this)" title="Guardar precios" type="button"><span class="material-symbols-outlined text-[16px]">edit</span></button>
+<button class="inline-flex items-center justify-center p-2 rounded-full bg-primary-container text-on-primary-container hover:bg-secondary-container active:scale-95 transition-all duration-150" onclick="deleteProduct(this)" title="Eliminar" type="button"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+</div>
+</article>
+<article class="product-row bg-surface-container-low rounded-DEFAULT border border-outline-variant/40 px-4 py-3 flex items-center justify-between gap-3 hover:border-outline-variant transition-colors" data-category="Bocatas Otros" data-has-half="true" draggable="true">
+<div class="flex items-center gap-3 min-w-0 flex-1">
+<span class="material-symbols-outlined text-on-surface-variant cursor-grab select-none shrink-0">drag_indicator</span>
+<h3 class="font-headline-sm text-body-md font-semibold text-on-surface truncate">25. Vegetal</h3>
+</div>
+<div class="flex items-center gap-1.5 shrink-0">
+<div class="flex flex-col items-center">
+<span class="text-[10px] font-label-sm text-on-surface-variant leading-none mb-0.5">Entero</span>
+<input aria-label="Precio Entero" class="dual-price-input w-16 font-label-sm text-label-sm font-bold text-on-surface px-2 py-1 rounded-DEFAULT bg-surface-container-lowest border border-outline-variant/60 focus:border-primary-container focus:outline-none text-center" min="0" step="0.10" type="number" value="7.50"/>
+</div>
+<div class="flex flex-col items-center">
+<span class="text-[10px] font-label-sm text-on-surface-variant leading-none mb-0.5">1/2</span>
+<input aria-label="Precio 1/2" class="dual-price-input w-16 font-label-sm text-label-sm font-bold text-on-surface px-2 py-1 rounded-DEFAULT bg-surface-container-lowest border border-outline-variant/60 focus:border-primary-container focus:outline-none text-center" min="0" step="0.10" type="number" value="5.50"/>
+</div>
+<button class="inline-flex items-center justify-center p-1.5 rounded-full bg-surface-container text-on-surface-variant hover:text-primary hover:bg-surface-container-high active:scale-95 transition-all duration-150" onclick="saveDualPrices(this)" title="Guardar precios" type="button"><span class="material-symbols-outlined text-[16px]">edit</span></button>
+<button class="inline-flex items-center justify-center p-2 rounded-full bg-primary-container text-on-primary-container hover:bg-secondary-container active:scale-95 transition-all duration-150" onclick="deleteProduct(this)" title="Eliminar" type="button"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+</div>
+</article>
+<article class="product-row bg-surface-container-low rounded-DEFAULT border border-outline-variant/40 px-4 py-3 flex items-center justify-between gap-3 hover:border-outline-variant transition-colors" data-category="Bocatas Otros" data-has-half="true" draggable="true">
+<div class="flex items-center gap-3 min-w-0 flex-1">
+<span class="material-symbols-outlined text-on-surface-variant cursor-grab select-none shrink-0">drag_indicator</span>
+<h3 class="font-headline-sm text-body-md font-semibold text-on-surface truncate">26. Lomo, beicon, j. york, alioli</h3>
+</div>
+<div class="flex items-center gap-1.5 shrink-0">
+<div class="flex flex-col items-center">
+<span class="text-[10px] font-label-sm text-on-surface-variant leading-none mb-0.5">Entero</span>
+<input aria-label="Precio Entero" class="dual-price-input w-16 font-label-sm text-label-sm font-bold text-on-surface px-2 py-1 rounded-DEFAULT bg-surface-container-lowest border border-outline-variant/60 focus:border-primary-container focus:outline-none text-center" min="0" step="0.10" type="number" value="8.00"/>
+</div>
+<div class="flex flex-col items-center">
+<span class="text-[10px] font-label-sm text-on-surface-variant leading-none mb-0.5">1/2</span>
+<input aria-label="Precio 1/2" class="dual-price-input w-16 font-label-sm text-label-sm font-bold text-on-surface px-2 py-1 rounded-DEFAULT bg-surface-container-lowest border border-outline-variant/60 focus:border-primary-container focus:outline-none text-center" min="0" step="0.10" type="number" value="6.00"/>
+</div>
+<button class="inline-flex items-center justify-center p-1.5 rounded-full bg-surface-container text-on-surface-variant hover:text-primary hover:bg-surface-container-high active:scale-95 transition-all duration-150" onclick="saveDualPrices(this)" title="Guardar precios" type="button"><span class="material-symbols-outlined text-[16px]">edit</span></button>
+<button class="inline-flex items-center justify-center p-2 rounded-full bg-primary-container text-on-primary-container hover:bg-secondary-container active:scale-95 transition-all duration-150" onclick="deleteProduct(this)" title="Eliminar" type="button"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+</div>
+</article>
+<article class="product-row bg-surface-container-low rounded-DEFAULT border border-outline-variant/40 px-4 py-3 flex items-center justify-between gap-3 hover:border-outline-variant transition-colors" data-category="Bocatas Otros" data-has-half="true" draggable="true">
+<div class="flex items-center gap-3 min-w-0 flex-1">
+<span class="material-symbols-outlined text-on-surface-variant cursor-grab select-none shrink-0">drag_indicator</span>
+<h3 class="font-headline-sm text-body-md font-semibold text-on-surface truncate">27. Lomo con queso</h3>
+</div>
+<div class="flex items-center gap-1.5 shrink-0">
+<div class="flex flex-col items-center">
+<span class="text-[10px] font-label-sm text-on-surface-variant leading-none mb-0.5">Entero</span>
+<input aria-label="Precio Entero" class="dual-price-input w-16 font-label-sm text-label-sm font-bold text-on-surface px-2 py-1 rounded-DEFAULT bg-surface-container-lowest border border-outline-variant/60 focus:border-primary-container focus:outline-none text-center" min="0" step="0.10" type="number" value="7.00"/>
+</div>
+<div class="flex flex-col items-center">
+<span class="text-[10px] font-label-sm text-on-surface-variant leading-none mb-0.5">1/2</span>
+<input aria-label="Precio 1/2" class="dual-price-input w-16 font-label-sm text-label-sm font-bold text-on-surface px-2 py-1 rounded-DEFAULT bg-surface-container-lowest border border-outline-variant/60 focus:border-primary-container focus:outline-none text-center" min="0" step="0.10" type="number" value="5.00"/>
+</div>
+<button class="inline-flex items-center justify-center p-1.5 rounded-full bg-surface-container text-on-surface-variant hover:text-primary hover:bg-surface-container-high active:scale-95 transition-all duration-150" onclick="saveDualPrices(this)" title="Guardar precios" type="button"><span class="material-symbols-outlined text-[16px]">edit</span></button>
+<button class="inline-flex items-center justify-center p-2 rounded-full bg-primary-container text-on-primary-container hover:bg-secondary-container active:scale-95 transition-all duration-150" onclick="deleteProduct(this)" title="Eliminar" type="button"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+</div>
+</article>
+<article class="product-row bg-surface-container-low rounded-DEFAULT border border-outline-variant/40 px-4 py-3 flex items-center justify-between gap-3 hover:border-outline-variant transition-colors" data-category="Bocatas Otros" data-has-half="true" draggable="true">
+<div class="flex items-center gap-3 min-w-0 flex-1">
+<span class="material-symbols-outlined text-on-surface-variant cursor-grab select-none shrink-0">drag_indicator</span>
+<h3 class="font-headline-sm text-body-md font-semibold text-on-surface truncate">28. Lomo con pimientos rojos</h3>
+</div>
+<div class="flex items-center gap-1.5 shrink-0">
+<div class="flex flex-col items-center">
+<span class="text-[10px] font-label-sm text-on-surface-variant leading-none mb-0.5">Entero</span>
+<input aria-label="Precio Entero" class="dual-price-input w-16 font-label-sm text-label-sm font-bold text-on-surface px-2 py-1 rounded-DEFAULT bg-surface-container-lowest border border-outline-variant/60 focus:border-primary-container focus:outline-none text-center" min="0" step="0.10" type="number" value="7.00"/>
+</div>
+<div class="flex flex-col items-center">
+<span class="text-[10px] font-label-sm text-on-surface-variant leading-none mb-0.5">1/2</span>
+<input aria-label="Precio 1/2" class="dual-price-input w-16 font-label-sm text-label-sm font-bold text-on-surface px-2 py-1 rounded-DEFAULT bg-surface-container-lowest border border-outline-variant/60 focus:border-primary-container focus:outline-none text-center" min="0" step="0.10" type="number" value="5.00"/>
+</div>
+<button class="inline-flex items-center justify-center p-1.5 rounded-full bg-surface-container text-on-surface-variant hover:text-primary hover:bg-surface-container-high active:scale-95 transition-all duration-150" onclick="saveDualPrices(this)" title="Guardar precios" type="button"><span class="material-symbols-outlined text-[16px]">edit</span></button>
+<button class="inline-flex items-center justify-center p-2 rounded-full bg-primary-container text-on-primary-container hover:bg-secondary-container active:scale-95 transition-all duration-150" onclick="deleteProduct(this)" title="Eliminar" type="button"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+</div>
+</article>
+<article class="product-row bg-surface-container-low rounded-DEFAULT border border-outline-variant/40 px-4 py-3 flex items-center justify-between gap-3 hover:border-outline-variant transition-colors" data-category="Bocatas Otros" data-has-half="true" draggable="true">
+<div class="flex items-center gap-3 min-w-0 flex-1">
+<span class="material-symbols-outlined text-on-surface-variant cursor-grab select-none shrink-0">drag_indicator</span>
+<h3 class="font-headline-sm text-body-md font-semibold text-on-surface truncate">29. Lomo, queso, pimientos</h3>
+</div>
+<div class="flex items-center gap-1.5 shrink-0">
+<div class="flex flex-col items-center">
+<span class="text-[10px] font-label-sm text-on-surface-variant leading-none mb-0.5">Entero</span>
+<input aria-label="Precio Entero" class="dual-price-input w-16 font-label-sm text-label-sm font-bold text-on-surface px-2 py-1 rounded-DEFAULT bg-surface-container-lowest border border-outline-variant/60 focus:border-primary-container focus:outline-none text-center" min="0" step="0.10" type="number" value="7.50"/>
+</div>
+<div class="flex flex-col items-center">
+<span class="text-[10px] font-label-sm text-on-surface-variant leading-none mb-0.5">1/2</span>
+<input aria-label="Precio 1/2" class="dual-price-input w-16 font-label-sm text-label-sm font-bold text-on-surface px-2 py-1 rounded-DEFAULT bg-surface-container-lowest border border-outline-variant/60 focus:border-primary-container focus:outline-none text-center" min="0" step="0.10" type="number" value="5.50"/>
+</div>
+<button class="inline-flex items-center justify-center p-1.5 rounded-full bg-surface-container text-on-surface-variant hover:text-primary hover:bg-surface-container-high active:scale-95 transition-all duration-150" onclick="saveDualPrices(this)" title="Guardar precios" type="button"><span class="material-symbols-outlined text-[16px]">edit</span></button>
+<button class="inline-flex items-center justify-center p-2 rounded-full bg-primary-container text-on-primary-container hover:bg-secondary-container active:scale-95 transition-all duration-150" onclick="deleteProduct(this)" title="Eliminar" type="button"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+</div>
+</article>
+<article class="product-row bg-surface-container-low rounded-DEFAULT border border-outline-variant/40 px-4 py-3 flex items-center justify-between gap-3 hover:border-outline-variant transition-colors" data-category="Bocatas Otros" data-has-half="true" draggable="true">
+<div class="flex items-center gap-3 min-w-0 flex-1">
+<span class="material-symbols-outlined text-on-surface-variant cursor-grab select-none shrink-0">drag_indicator</span>
+<h3 class="font-headline-sm text-body-md font-semibold text-on-surface truncate">30. Lomo, queso, vegetal</h3>
+</div>
+<div class="flex items-center gap-1.5 shrink-0">
+<div class="flex flex-col items-center">
+<span class="text-[10px] font-label-sm text-on-surface-variant leading-none mb-0.5">Entero</span>
+<input aria-label="Precio Entero" class="dual-price-input w-16 font-label-sm text-label-sm font-bold text-on-surface px-2 py-1 rounded-DEFAULT bg-surface-container-lowest border border-outline-variant/60 focus:border-primary-container focus:outline-none text-center" min="0" step="0.10" type="number" value="7.50"/>
+</div>
+<div class="flex flex-col items-center">
+<span class="text-[10px] font-label-sm text-on-surface-variant leading-none mb-0.5">1/2</span>
+<input aria-label="Precio 1/2" class="dual-price-input w-16 font-label-sm text-label-sm font-bold text-on-surface px-2 py-1 rounded-DEFAULT bg-surface-container-lowest border border-outline-variant/60 focus:border-primary-container focus:outline-none text-center" min="0" step="0.10" type="number" value="5.50"/>
+</div>
+<button class="inline-flex items-center justify-center p-1.5 rounded-full bg-surface-container text-on-surface-variant hover:text-primary hover:bg-surface-container-high active:scale-95 transition-all duration-150" onclick="saveDualPrices(this)" title="Guardar precios" type="button"><span class="material-symbols-outlined text-[16px]">edit</span></button>
+<button class="inline-flex items-center justify-center p-2 rounded-full bg-primary-container text-on-primary-container hover:bg-secondary-container active:scale-95 transition-all duration-150" onclick="deleteProduct(this)" title="Eliminar" type="button"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+</div>
+</article>
+<article class="product-row bg-surface-container-low rounded-DEFAULT border border-outline-variant/40 px-4 py-3 flex items-center justify-between gap-3 hover:border-outline-variant transition-colors" data-category="Bocatas Otros" data-has-half="true" draggable="true">
+<div class="flex items-center gap-3 min-w-0 flex-1">
+<span class="material-symbols-outlined text-on-surface-variant cursor-grab select-none shrink-0">drag_indicator</span>
+<h3 class="font-headline-sm text-body-md font-semibold text-on-surface truncate">31. Jamón, berenjena, pimientos</h3>
+</div>
+<div class="flex items-center gap-1.5 shrink-0">
+<div class="flex flex-col items-center">
+<span class="text-[10px] font-label-sm text-on-surface-variant leading-none mb-0.5">Entero</span>
+<input aria-label="Precio Entero" class="dual-price-input w-16 font-label-sm text-label-sm font-bold text-on-surface px-2 py-1 rounded-DEFAULT bg-surface-container-lowest border border-outline-variant/60 focus:border-primary-container focus:outline-none text-center" min="0" step="0.10" type="number" value="7.50"/>
+</div>
+<div class="flex flex-col items-center">
+<span class="text-[10px] font-label-sm text-on-surface-variant leading-none mb-0.5">1/2</span>
+<input aria-label="Precio 1/2" class="dual-price-input w-16 font-label-sm text-label-sm font-bold text-on-surface px-2 py-1 rounded-DEFAULT bg-surface-container-lowest border border-outline-variant/60 focus:border-primary-container focus:outline-none text-center" min="0" step="0.10" type="number" value="5.50"/>
+</div>
+<button class="inline-flex items-center justify-center p-1.5 rounded-full bg-surface-container text-on-surface-variant hover:text-primary hover:bg-surface-container-high active:scale-95 transition-all duration-150" onclick="saveDualPrices(this)" title="Guardar precios" type="button"><span class="material-symbols-outlined text-[16px]">edit</span></button>
+<button class="inline-flex items-center justify-center p-2 rounded-full bg-primary-container text-on-primary-container hover:bg-secondary-container active:scale-95 transition-all duration-150" onclick="deleteProduct(this)" title="Eliminar" type="button"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+</div>
+</article>
+<article class="product-row bg-surface-container-low rounded-DEFAULT border border-outline-variant/40 px-4 py-3 flex items-center justify-between gap-3 hover:border-outline-variant transition-colors" data-category="Bocatas Otros" data-has-half="true" draggable="true">
+<div class="flex items-center gap-3 min-w-0 flex-1">
+<span class="material-symbols-outlined text-on-surface-variant cursor-grab select-none shrink-0">drag_indicator</span>
+<h3 class="font-headline-sm text-body-md font-semibold text-on-surface truncate">32. Jamón, tomate frito o natural</h3>
+</div>
+<div class="flex items-center gap-1.5 shrink-0">
+<div class="flex flex-col items-center">
+<span class="text-[10px] font-label-sm text-on-surface-variant leading-none mb-0.5">Entero</span>
+<input aria-label="Precio Entero" class="dual-price-input w-16 font-label-sm text-label-sm font-bold text-on-surface px-2 py-1 rounded-DEFAULT bg-surface-container-lowest border border-outline-variant/60 focus:border-primary-container focus:outline-none text-center" min="0" step="0.10" type="number" value="7.00"/>
+</div>
+<div class="flex flex-col items-center">
+<span class="text-[10px] font-label-sm text-on-surface-variant leading-none mb-0.5">1/2</span>
+<input aria-label="Precio 1/2" class="dual-price-input w-16 font-label-sm text-label-sm font-bold text-on-surface px-2 py-1 rounded-DEFAULT bg-surface-container-lowest border border-outline-variant/60 focus:border-primary-container focus:outline-none text-center" min="0" step="0.10" type="number" value="5.00"/>
+</div>
+<button class="inline-flex items-center justify-center p-1.5 rounded-full bg-surface-container text-on-surface-variant hover:text-primary hover:bg-surface-container-high active:scale-95 transition-all duration-150" onclick="saveDualPrices(this)" title="Guardar precios" type="button"><span class="material-symbols-outlined text-[16px]">edit</span></button>
+<button class="inline-flex items-center justify-center p-2 rounded-full bg-primary-container text-on-primary-container hover:bg-secondary-container active:scale-95 transition-all duration-150" onclick="deleteProduct(this)" title="Eliminar" type="button"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+</div>
+</article>
+<article class="product-row bg-surface-container-low rounded-DEFAULT border border-outline-variant/40 px-4 py-3 flex items-center justify-between gap-3 hover:border-outline-variant transition-colors" data-category="Bocatas Otros" data-has-half="true" draggable="true">
+<div class="flex items-center gap-3 min-w-0 flex-1">
+<span class="material-symbols-outlined text-on-surface-variant cursor-grab select-none shrink-0">drag_indicator</span>
+<h3 class="font-headline-sm text-body-md font-semibold text-on-surface truncate">33. Kamatxita</h3>
+</div>
+<div class="flex items-center gap-1.5 shrink-0">
+<div class="flex flex-col items-center">
+<span class="text-[10px] font-label-sm text-on-surface-variant leading-none mb-0.5">Entero</span>
+<input aria-label="Precio Entero" class="dual-price-input w-16 font-label-sm text-label-sm font-bold text-on-surface px-2 py-1 rounded-DEFAULT bg-surface-container-lowest border border-outline-variant/60 focus:border-primary-container focus:outline-none text-center" min="0" step="0.10" type="number" value="7.50"/>
+</div>
+<div class="flex flex-col items-center">
+<span class="text-[10px] font-label-sm text-on-surface-variant leading-none mb-0.5">1/2</span>
+<input aria-label="Precio 1/2" class="dual-price-input w-16 font-label-sm text-label-sm font-bold text-on-surface px-2 py-1 rounded-DEFAULT bg-surface-container-lowest border border-outline-variant/60 focus:border-primary-container focus:outline-none text-center" min="0" step="0.10" type="number" value="5.50"/>
+</div>
+<button class="inline-flex items-center justify-center p-1.5 rounded-full bg-surface-container text-on-surface-variant hover:text-primary hover:bg-surface-container-high active:scale-95 transition-all duration-150" onclick="saveDualPrices(this)" title="Guardar precios" type="button"><span class="material-symbols-outlined text-[16px]">edit</span></button>
+<button class="inline-flex items-center justify-center p-2 rounded-full bg-primary-container text-on-primary-container hover:bg-secondary-container active:scale-95 transition-all duration-150" onclick="deleteProduct(this)" title="Eliminar" type="button"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+</div>
+</article>
+<article class="product-row bg-surface-container-low rounded-DEFAULT border border-outline-variant/40 px-4 py-3 flex items-center justify-between gap-3 hover:border-outline-variant transition-colors" data-category="Bocatas Otros" data-has-half="true" draggable="true">
+<div class="flex items-center gap-3 min-w-0 flex-1">
+<span class="material-symbols-outlined text-on-surface-variant cursor-grab select-none shrink-0">drag_indicator</span>
+<h3 class="font-headline-sm text-body-md font-semibold text-on-surface truncate">34. Jamón, queso, pimientos</h3>
+</div>
+<div class="flex items-center gap-1.5 shrink-0">
+<div class="flex flex-col items-center">
+<span class="text-[10px] font-label-sm text-on-surface-variant leading-none mb-0.5">Entero</span>
+<input aria-label="Precio Entero" class="dual-price-input w-16 font-label-sm text-label-sm font-bold text-on-surface px-2 py-1 rounded-DEFAULT bg-surface-container-lowest border border-outline-variant/60 focus:border-primary-container focus:outline-none text-center" min="0" step="0.10" type="number" value="7.50"/>
+</div>
+<div class="flex flex-col items-center">
+<span class="text-[10px] font-label-sm text-on-surface-variant leading-none mb-0.5">1/2</span>
+<input aria-label="Precio 1/2" class="dual-price-input w-16 font-label-sm text-label-sm font-bold text-on-surface px-2 py-1 rounded-DEFAULT bg-surface-container-lowest border border-outline-variant/60 focus:border-primary-container focus:outline-none text-center" min="0" step="0.10" type="number" value="5.50"/>
+</div>
+<button class="inline-flex items-center justify-center p-1.5 rounded-full bg-surface-container text-on-surface-variant hover:text-primary hover:bg-surface-container-high active:scale-95 transition-all duration-150" onclick="saveDualPrices(this)" title="Guardar precios" type="button"><span class="material-symbols-outlined text-[16px]">edit</span></button>
+<button class="inline-flex items-center justify-center p-2 rounded-full bg-primary-container text-on-primary-container hover:bg-secondary-container active:scale-95 transition-all duration-150" onclick="deleteProduct(this)" title="Eliminar" type="button"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+</div>
+</article>
+<article class="product-row bg-surface-container-low rounded-DEFAULT border border-outline-variant/40 px-4 py-3 flex items-center justify-between gap-3 hover:border-outline-variant transition-colors" data-category="Bocatas Otros" data-has-half="true" draggable="true">
+<div class="flex items-center gap-3 min-w-0 flex-1">
+<span class="material-symbols-outlined text-on-surface-variant cursor-grab select-none shrink-0">drag_indicator</span>
+<h3 class="font-headline-sm text-body-md font-semibold text-on-surface truncate">35. Jamón, calabacín, ali-oli</h3>
+</div>
+<div class="flex items-center gap-1.5 shrink-0">
+<div class="flex flex-col items-center">
+<span class="text-[10px] font-label-sm text-on-surface-variant leading-none mb-0.5">Entero</span>
+<input aria-label="Precio Entero" class="dual-price-input w-16 font-label-sm text-label-sm font-bold text-on-surface px-2 py-1 rounded-DEFAULT bg-surface-container-lowest border border-outline-variant/60 focus:border-primary-container focus:outline-none text-center" min="0" step="0.10" type="number" value="7.50"/>
+</div>
+<div class="flex flex-col items-center">
+<span class="text-[10px] font-label-sm text-on-surface-variant leading-none mb-0.5">1/2</span>
+<input aria-label="Precio 1/2" class="dual-price-input w-16 font-label-sm text-label-sm font-bold text-on-surface px-2 py-1 rounded-DEFAULT bg-surface-container-lowest border border-outline-variant/60 focus:border-primary-container focus:outline-none text-center" min="0" step="0.10" type="number" value="5.50"/>
+</div>
+<button class="inline-flex items-center justify-center p-1.5 rounded-full bg-surface-container text-on-surface-variant hover:text-primary hover:bg-surface-container-high active:scale-95 transition-all duration-150" onclick="saveDualPrices(this)" title="Guardar precios" type="button"><span class="material-symbols-outlined text-[16px]">edit</span></button>
+<button class="inline-flex items-center justify-center p-2 rounded-full bg-primary-container text-on-primary-container hover:bg-secondary-container active:scale-95 transition-all duration-150" onclick="deleteProduct(this)" title="Eliminar" type="button"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+</div>
+</article>
+<article class="product-row bg-surface-container-low rounded-DEFAULT border border-outline-variant/40 px-4 py-3 flex items-center justify-between gap-3 hover:border-outline-variant transition-colors" data-category="Bocatas Otros" data-has-half="true" draggable="true">
+<div class="flex items-center gap-3 min-w-0 flex-1">
+<span class="material-symbols-outlined text-on-surface-variant cursor-grab select-none shrink-0">drag_indicator</span>
+<h3 class="font-headline-sm text-body-md font-semibold text-on-surface truncate">36. Beicon, queso</h3>
+</div>
+<div class="flex items-center gap-1.5 shrink-0">
+<div class="flex flex-col items-center">
+<span class="text-[10px] font-label-sm text-on-surface-variant leading-none mb-0.5">Entero</span>
+<input aria-label="Precio Entero" class="dual-price-input w-16 font-label-sm text-label-sm font-bold text-on-surface px-2 py-1 rounded-DEFAULT bg-surface-container-lowest border border-outline-variant/60 focus:border-primary-container focus:outline-none text-center" min="0" step="0.10" type="number" value="7.50"/>
+</div>
+<div class="flex flex-col items-center">
+<span class="text-[10px] font-label-sm text-on-surface-variant leading-none mb-0.5">1/2</span>
+<input aria-label="Precio 1/2" class="dual-price-input w-16 font-label-sm text-label-sm font-bold text-on-surface px-2 py-1 rounded-DEFAULT bg-surface-container-lowest border border-outline-variant/60 focus:border-primary-container focus:outline-none text-center" min="0" step="0.10" type="number" value="5.50"/>
+</div>
+<button class="inline-flex items-center justify-center p-1.5 rounded-full bg-surface-container text-on-surface-variant hover:text-primary hover:bg-surface-container-high active:scale-95 transition-all duration-150" onclick="saveDualPrices(this)" title="Guardar precios" type="button"><span class="material-symbols-outlined text-[16px]">edit</span></button>
+<button class="inline-flex items-center justify-center p-2 rounded-full bg-primary-container text-on-primary-container hover:bg-secondary-container active:scale-95 transition-all duration-150" onclick="deleteProduct(this)" title="Eliminar" type="button"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+</div>
+</article>
+<article class="product-row bg-surface-container-low rounded-DEFAULT border border-outline-variant/40 px-4 py-3 flex items-center justify-between gap-3 hover:border-outline-variant transition-colors" data-category="Bocatas Otros" data-has-half="true" draggable="true">
+<div class="flex items-center gap-3 min-w-0 flex-1">
+<span class="material-symbols-outlined text-on-surface-variant cursor-grab select-none shrink-0">drag_indicator</span>
+<h3 class="font-headline-sm text-body-md font-semibold text-on-surface truncate">37. Beicon, queso, pimientos</h3>
+</div>
+<div class="flex items-center gap-1.5 shrink-0">
+<div class="flex flex-col items-center">
+<span class="text-[10px] font-label-sm text-on-surface-variant leading-none mb-0.5">Entero</span>
+<input aria-label="Precio Entero" class="dual-price-input w-16 font-label-sm text-label-sm font-bold text-on-surface px-2 py-1 rounded-DEFAULT bg-surface-container-lowest border border-outline-variant/60 focus:border-primary-container focus:outline-none text-center" min="0" step="0.10" type="number" value="7.50"/>
+</div>
+<div class="flex flex-col items-center">
+<span class="text-[10px] font-label-sm text-on-surface-variant leading-none mb-0.5">1/2</span>
+<input aria-label="Precio 1/2" class="dual-price-input w-16 font-label-sm text-label-sm font-bold text-on-surface px-2 py-1 rounded-DEFAULT bg-surface-container-lowest border border-outline-variant/60 focus:border-primary-container focus:outline-none text-center" min="0" step="0.10" type="number" value="5.50"/>
+</div>
+<button class="inline-flex items-center justify-center p-1.5 rounded-full bg-surface-container text-on-surface-variant hover:text-primary hover:bg-surface-container-high active:scale-95 transition-all duration-150" onclick="saveDualPrices(this)" title="Guardar precios" type="button"><span class="material-symbols-outlined text-[16px]">edit</span></button>
+<button class="inline-flex items-center justify-center p-2 rounded-full bg-primary-container text-on-primary-container hover:bg-secondary-container active:scale-95 transition-all duration-150" onclick="deleteProduct(this)" title="Eliminar" type="button"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+</div>
+</article>
+<article class="product-row bg-surface-container-low rounded-DEFAULT border border-outline-variant/40 px-4 py-3 flex items-center justify-between gap-3 hover:border-outline-variant transition-colors" data-category="Bocatas Otros" data-has-half="true" draggable="true">
+<div class="flex items-center gap-3 min-w-0 flex-1">
+<span class="material-symbols-outlined text-on-surface-variant cursor-grab select-none shrink-0">drag_indicator</span>
+<h3 class="font-headline-sm text-body-md font-semibold text-on-surface truncate">38. Pechuga, ali-oli</h3>
+</div>
+<div class="flex items-center gap-1.5 shrink-0">
+<div class="flex flex-col items-center">
+<span class="text-[10px] font-label-sm text-on-surface-variant leading-none mb-0.5">Entero</span>
+<input aria-label="Precio Entero" class="dual-price-input w-16 font-label-sm text-label-sm font-bold text-on-surface px-2 py-1 rounded-DEFAULT bg-surface-container-lowest border border-outline-variant/60 focus:border-primary-container focus:outline-none text-center" min="0" step="0.10" type="number" value="7.50"/>
+</div>
+<div class="flex flex-col items-center">
+<span class="text-[10px] font-label-sm text-on-surface-variant leading-none mb-0.5">1/2</span>
+<input aria-label="Precio 1/2" class="dual-price-input w-16 font-label-sm text-label-sm font-bold text-on-surface px-2 py-1 rounded-DEFAULT bg-surface-container-lowest border border-outline-variant/60 focus:border-primary-container focus:outline-none text-center" min="0" step="0.10" type="number" value="5.50"/>
+</div>
+<button class="inline-flex items-center justify-center p-1.5 rounded-full bg-surface-container text-on-surface-variant hover:text-primary hover:bg-surface-container-high active:scale-95 transition-all duration-150" onclick="saveDualPrices(this)" title="Guardar precios" type="button"><span class="material-symbols-outlined text-[16px]">edit</span></button>
+<button class="inline-flex items-center justify-center p-2 rounded-full bg-primary-container text-on-primary-container hover:bg-secondary-container active:scale-95 transition-all duration-150" onclick="deleteProduct(this)" title="Eliminar" type="button"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+</div>
+</article>
+<article class="product-row bg-surface-container-low rounded-DEFAULT border border-outline-variant/40 px-4 py-3 flex items-center justify-between gap-3 hover:border-outline-variant transition-colors" data-category="Bocatas Otros" data-has-half="true" draggable="true">
+<div class="flex items-center gap-3 min-w-0 flex-1">
+<span class="material-symbols-outlined text-on-surface-variant cursor-grab select-none shrink-0">drag_indicator</span>
+<h3 class="font-headline-sm text-body-md font-semibold text-on-surface truncate">39. Pechuga, queso, pimientos</h3>
+</div>
+<div class="flex items-center gap-1.5 shrink-0">
+<div class="flex flex-col items-center">
+<span class="text-[10px] font-label-sm text-on-surface-variant leading-none mb-0.5">Entero</span>
+<input aria-label="Precio Entero" class="dual-price-input w-16 font-label-sm text-label-sm font-bold text-on-surface px-2 py-1 rounded-DEFAULT bg-surface-container-lowest border border-outline-variant/60 focus:border-primary-container focus:outline-none text-center" min="0" step="0.10" type="number" value="7.50"/>
+</div>
+<div class="flex flex-col items-center">
+<span class="text-[10px] font-label-sm text-on-surface-variant leading-none mb-0.5">1/2</span>
+<input aria-label="Precio 1/2" class="dual-price-input w-16 font-label-sm text-label-sm font-bold text-on-surface px-2 py-1 rounded-DEFAULT bg-surface-container-lowest border border-outline-variant/60 focus:border-primary-container focus:outline-none text-center" min="0" step="0.10" type="number" value="5.50"/>
+</div>
+<button class="inline-flex items-center justify-center p-1.5 rounded-full bg-surface-container text-on-surface-variant hover:text-primary hover:bg-surface-container-high active:scale-95 transition-all duration-150" onclick="saveDualPrices(this)" title="Guardar precios" type="button"><span class="material-symbols-outlined text-[16px]">edit</span></button>
+<button class="inline-flex items-center justify-center p-2 rounded-full bg-primary-container text-on-primary-container hover:bg-secondary-container active:scale-95 transition-all duration-150" onclick="deleteProduct(this)" title="Eliminar" type="button"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+</div>
+</article>
+<article class="product-row bg-surface-container-low rounded-DEFAULT border border-outline-variant/40 px-4 py-3 flex items-center justify-between gap-3 hover:border-outline-variant transition-colors" data-category="Bocatas Otros" data-has-half="true" draggable="true">
+<div class="flex items-center gap-3 min-w-0 flex-1">
+<span class="material-symbols-outlined text-on-surface-variant cursor-grab select-none shrink-0">drag_indicator</span>
+<h3 class="font-headline-sm text-body-md font-semibold text-on-surface truncate">40. Pechuga con vegetal</h3>
+</div>
+<div class="flex items-center gap-1.5 shrink-0">
+<div class="flex flex-col items-center">
+<span class="text-[10px] font-label-sm text-on-surface-variant leading-none mb-0.5">Entero</span>
+<input aria-label="Precio Entero" class="dual-price-input w-16 font-label-sm text-label-sm font-bold text-on-surface px-2 py-1 rounded-DEFAULT bg-surface-container-lowest border border-outline-variant/60 focus:border-primary-container focus:outline-none text-center" min="0" step="0.10" type="number" value="7.50"/>
+</div>
+<div class="flex flex-col items-center">
+<span class="text-[10px] font-label-sm text-on-surface-variant leading-none mb-0.5">1/2</span>
+<input aria-label="Precio 1/2" class="dual-price-input w-16 font-label-sm text-label-sm font-bold text-on-surface px-2 py-1 rounded-DEFAULT bg-surface-container-lowest border border-outline-variant/60 focus:border-primary-container focus:outline-none text-center" min="0" step="0.10" type="number" value="5.50"/>
+</div>
+<button class="inline-flex items-center justify-center p-1.5 rounded-full bg-surface-container text-on-surface-variant hover:text-primary hover:bg-surface-container-high active:scale-95 transition-all duration-150" onclick="saveDualPrices(this)" title="Guardar precios" type="button"><span class="material-symbols-outlined text-[16px]">edit</span></button>
+<button class="inline-flex items-center justify-center p-2 rounded-full bg-primary-container text-on-primary-container hover:bg-secondary-container active:scale-95 transition-all duration-150" onclick="deleteProduct(this)" title="Eliminar" type="button"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+</div>
+</article>
+<article class="product-row bg-surface-container-low rounded-DEFAULT border border-outline-variant/40 px-4 py-3 flex items-center justify-between gap-3 hover:border-outline-variant transition-colors" data-category="Bocatas Otros" data-has-half="true" draggable="true">
+<div class="flex items-center gap-3 min-w-0 flex-1">
+<span class="material-symbols-outlined text-on-surface-variant cursor-grab select-none shrink-0">drag_indicator</span>
+<h3 class="font-headline-sm text-body-md font-semibold text-on-surface truncate">41. Rabas con vegetal</h3>
+</div>
+<div class="flex items-center gap-1.5 shrink-0">
+<div class="flex flex-col items-center">
+<span class="text-[10px] font-label-sm text-on-surface-variant leading-none mb-0.5">Entero</span>
+<input aria-label="Precio Entero" class="dual-price-input w-16 font-label-sm text-label-sm font-bold text-on-surface px-2 py-1 rounded-DEFAULT bg-surface-container-lowest border border-outline-variant/60 focus:border-primary-container focus:outline-none text-center" min="0" step="0.10" type="number" value="8.00"/>
+</div>
+<div class="flex flex-col items-center">
+<span class="text-[10px] font-label-sm text-on-surface-variant leading-none mb-0.5">1/2</span>
+<input aria-label="Precio 1/2" class="dual-price-input w-16 font-label-sm text-label-sm font-bold text-on-surface px-2 py-1 rounded-DEFAULT bg-surface-container-lowest border border-outline-variant/60 focus:border-primary-container focus:outline-none text-center" min="0" step="0.10" type="number" value="6.00"/>
+</div>
+<button class="inline-flex items-center justify-center p-1.5 rounded-full bg-surface-container text-on-surface-variant hover:text-primary hover:bg-surface-container-high active:scale-95 transition-all duration-150" onclick="saveDualPrices(this)" title="Guardar precios" type="button"><span class="material-symbols-outlined text-[16px]">edit</span></button>
+<button class="inline-flex items-center justify-center p-2 rounded-full bg-primary-container text-on-primary-container hover:bg-secondary-container active:scale-95 transition-all duration-150" onclick="deleteProduct(this)" title="Eliminar" type="button"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+</div>
+</article>
+<article class="product-row bg-surface-container-low rounded-DEFAULT border border-outline-variant/40 px-4 py-3 flex items-center justify-between gap-3 hover:border-outline-variant transition-colors" data-category="Bocatas Otros" data-has-half="true" draggable="true">
+<div class="flex items-center gap-3 min-w-0 flex-1">
+<span class="material-symbols-outlined text-on-surface-variant cursor-grab select-none shrink-0">drag_indicator</span>
+<h3 class="font-headline-sm text-body-md font-semibold text-on-surface truncate">42. P'al futbol</h3>
+</div>
+<div class="flex items-center gap-1.5 shrink-0">
+<div class="flex flex-col items-center">
+<span class="text-[10px] font-label-sm text-on-surface-variant leading-none mb-0.5">Entero</span>
+<input aria-label="Precio Entero" class="dual-price-input w-16 font-label-sm text-label-sm font-bold text-on-surface px-2 py-1 rounded-DEFAULT bg-surface-container-lowest border border-outline-variant/60 focus:border-primary-container focus:outline-none text-center" min="0" step="0.10" type="number" value="8.00"/>
+</div>
+<div class="flex flex-col items-center">
+<span class="text-[10px] font-label-sm text-on-surface-variant leading-none mb-0.5">1/2</span>
+<input aria-label="Precio 1/2" class="dual-price-input w-16 font-label-sm text-label-sm font-bold text-on-surface px-2 py-1 rounded-DEFAULT bg-surface-container-lowest border border-outline-variant/60 focus:border-primary-container focus:outline-none text-center" min="0" step="0.10" type="number" value="6.00"/>
+</div>
+<button class="inline-flex items-center justify-center p-1.5 rounded-full bg-surface-container text-on-surface-variant hover:text-primary hover:bg-surface-container-high active:scale-95 transition-all duration-150" onclick="saveDualPrices(this)" title="Guardar precios" type="button"><span class="material-symbols-outlined text-[16px]">edit</span></button>
+<button class="inline-flex items-center justify-center p-2 rounded-full bg-primary-container text-on-primary-container hover:bg-secondary-container active:scale-95 transition-all duration-150" onclick="deleteProduct(this)" title="Eliminar" type="button"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+</div>
+</article>
+<article class="product-row bg-surface-container-low rounded-DEFAULT border border-outline-variant/40 px-4 py-3 flex items-center justify-between gap-3 hover:border-outline-variant transition-colors" data-category="Bocatas Otros" draggable="true">
+<div class="flex items-center gap-3 min-w-0 flex-1">
+<span class="material-symbols-outlined text-on-surface-variant cursor-grab select-none shrink-0">drag_indicator</span>
+<h3 class="font-headline-sm text-body-md font-semibold text-on-surface truncate">43. Hamburguesa vegetal</h3>
+</div>
+<div class="flex items-center gap-2.5 shrink-0">
+<span class="font-label-md text-label-md font-bold text-on-surface px-3 py-1.5 rounded-DEFAULT bg-surface-container-lowest border border-outline-variant/60">8,00 €</span>
+<button class="inline-flex items-center justify-center p-2 rounded-full bg-primary-container text-on-primary-container hover:bg-secondary-container active:scale-95 transition-all duration-150" onclick="deleteProduct(this)" title="Eliminar" type="button"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+</div>
+</article>
+<article class="product-row bg-surface-container-low rounded-DEFAULT border border-outline-variant/40 px-4 py-3 flex items-center justify-between gap-3 hover:border-outline-variant transition-colors" data-category="Bocatas Otros" data-has-half="true" draggable="true">
+<div class="flex items-center gap-3 min-w-0 flex-1">
+<span class="material-symbols-outlined text-on-surface-variant cursor-grab select-none shrink-0">drag_indicator</span>
+<h3 class="font-headline-sm text-body-md font-semibold text-on-surface truncate">44. Solomillo, pimientos</h3>
+</div>
+<div class="flex items-center gap-1.5 shrink-0">
+<div class="flex flex-col items-center">
+<span class="text-[10px] font-label-sm text-on-surface-variant leading-none mb-0.5">Entero</span>
+<input aria-label="Precio Entero" class="dual-price-input w-16 font-label-sm text-label-sm font-bold text-on-surface px-2 py-1 rounded-DEFAULT bg-surface-container-lowest border border-outline-variant/60 focus:border-primary-container focus:outline-none text-center" min="0" step="0.10" type="number" value="8.00"/>
+</div>
+<div class="flex flex-col items-center">
+<span class="text-[10px] font-label-sm text-on-surface-variant leading-none mb-0.5">1/2</span>
+<input aria-label="Precio 1/2" class="dual-price-input w-16 font-label-sm text-label-sm font-bold text-on-surface px-2 py-1 rounded-DEFAULT bg-surface-container-lowest border border-outline-variant/60 focus:border-primary-container focus:outline-none text-center" min="0" step="0.10" type="number" value="6.00"/>
+</div>
+<button class="inline-flex items-center justify-center p-1.5 rounded-full bg-surface-container text-on-surface-variant hover:text-primary hover:bg-surface-container-high active:scale-95 transition-all duration-150" onclick="saveDualPrices(this)" title="Guardar precios" type="button"><span class="material-symbols-outlined text-[16px]">edit</span></button>
+<button class="inline-flex items-center justify-center p-2 rounded-full bg-primary-container text-on-primary-container hover:bg-secondary-container active:scale-95 transition-all duration-150" onclick="deleteProduct(this)" title="Eliminar" type="button"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+</div>
+</article>
+<article class="product-row bg-surface-container-low rounded-DEFAULT border border-outline-variant/40 px-4 py-3 flex items-center justify-between gap-3 hover:border-outline-variant transition-colors" data-category="Bocatas Otros" draggable="true">
+<div class="flex items-center gap-3 min-w-0 flex-1">
+<span class="material-symbols-outlined text-on-surface-variant cursor-grab select-none shrink-0">drag_indicator</span>
+<h3 class="font-headline-sm text-body-md font-semibold text-on-surface truncate">45. Hamburguesa «Mesón»</h3>
+</div>
+<div class="flex items-center gap-2.5 shrink-0">
+<span class="font-label-md text-label-md font-bold text-on-surface px-3 py-1.5 rounded-DEFAULT bg-surface-container-lowest border border-outline-variant/60">9,00 €</span>
+<button class="inline-flex items-center justify-center p-2 rounded-full bg-primary-container text-on-primary-container hover:bg-secondary-container active:scale-95 transition-all duration-150" onclick="deleteProduct(this)" title="Eliminar" type="button"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+</div>
+</article>
+<article class="product-row bg-surface-container-low rounded-DEFAULT border border-outline-variant/40 px-4 py-3 flex items-center justify-between gap-3 hover:border-outline-variant transition-colors" data-category="Bocatas Otros" draggable="true">
+<div class="flex items-center gap-3 min-w-0 flex-1">
+<span class="material-symbols-outlined text-on-surface-variant cursor-grab select-none shrink-0">drag_indicator</span>
+<h3 class="font-headline-sm text-body-md font-semibold text-on-surface truncate">46. Hamburguesa «Zaldiko»</h3>
+</div>
+<div class="flex items-center gap-2.5 shrink-0">
+<span class="font-label-md text-label-md font-bold text-on-surface px-3 py-1.5 rounded-DEFAULT bg-surface-container-lowest border border-outline-variant/60">9,00 €</span>
+<button class="inline-flex items-center justify-center p-2 rounded-full bg-primary-container text-on-primary-container hover:bg-secondary-container active:scale-95 transition-all duration-150" onclick="deleteProduct(this)" title="Eliminar" type="button"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+</div>
+</article>
+<article class="product-row bg-surface-container-low rounded-DEFAULT border border-outline-variant/40 px-4 py-3 flex items-center justify-between gap-3 hover:border-outline-variant transition-colors" data-category="Bocatas Otros" draggable="true">
+<div class="flex items-center gap-3 min-w-0 flex-1">
+<span class="material-symbols-outlined text-on-surface-variant cursor-grab select-none shrink-0">drag_indicator</span>
+<h3 class="font-headline-sm text-body-md font-semibold text-on-surface truncate">47. Hamburguesa «Txuletón»</h3>
+</div>
+<div class="flex items-center gap-2.5 shrink-0">
+<span class="font-label-md text-label-md font-bold text-on-surface px-3 py-1.5 rounded-DEFAULT bg-surface-container-lowest border border-outline-variant/60">9,00 €</span>
+<button class="inline-flex items-center justify-center p-2 rounded-full bg-primary-container text-on-primary-container hover:bg-secondary-container active:scale-95 transition-all duration-150" onclick="deleteProduct(this)" title="Eliminar" type="button"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+</div>
+</article>
+<article class="product-row bg-surface-container-low rounded-DEFAULT border border-outline-variant/40 px-4 py-3 flex items-center justify-between gap-3 hover:border-outline-variant transition-colors" data-category="Bocatas Otros" data-has-half="true" draggable="true">
+<div class="flex items-center gap-3 min-w-0 flex-1">
+<span class="material-symbols-outlined text-on-surface-variant cursor-grab select-none shrink-0">drag_indicator</span>
+<h3 class="font-headline-sm text-body-md font-semibold text-on-surface truncate">48. Frankfurt, beicon, cebolla pochada</h3>
+</div>
+<div class="flex items-center gap-1.5 shrink-0">
+<div class="flex flex-col items-center">
+<span class="text-[10px] font-label-sm text-on-surface-variant leading-none mb-0.5">Entero</span>
+<input aria-label="Precio Entero" class="dual-price-input w-16 font-label-sm text-label-sm font-bold text-on-surface px-2 py-1 rounded-DEFAULT bg-surface-container-lowest border border-outline-variant/60 focus:border-primary-container focus:outline-none text-center" min="0" step="0.10" type="number" value="8.00"/>
+</div>
+<div class="flex flex-col items-center">
+<span class="text-[10px] font-label-sm text-on-surface-variant leading-none mb-0.5">1/2</span>
+<input aria-label="Precio 1/2" class="dual-price-input w-16 font-label-sm text-label-sm font-bold text-on-surface px-2 py-1 rounded-DEFAULT bg-surface-container-lowest border border-outline-variant/60 focus:border-primary-container focus:outline-none text-center" min="0" step="0.10" type="number" value="6.00"/>
+</div>
+<button class="inline-flex items-center justify-center p-1.5 rounded-full bg-surface-container text-on-surface-variant hover:text-primary hover:bg-surface-container-high active:scale-95 transition-all duration-150" onclick="saveDualPrices(this)" title="Guardar precios" type="button"><span class="material-symbols-outlined text-[16px]">edit</span></button>
+<button class="inline-flex items-center justify-center p-2 rounded-full bg-primary-container text-on-primary-container hover:bg-secondary-container active:scale-95 transition-all duration-150" onclick="deleteProduct(this)" title="Eliminar" type="button"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+</div>
+</article>
+<!-- Bocatas Especiales (50-56) -->
+<div class="category-separator flex items-center gap-3 pt-4 pb-1" data-category="Bocatas Especiales">
+<h3 class="font-label-bilingual text-label-bilingual text-primary uppercase tracking-widest shrink-0">Bocatas Especiales</h3>
+<div class="h-px flex-1 bg-outline-variant/40"></div>
+</div>
+<article class="product-row bg-surface-container-low rounded-DEFAULT border border-outline-variant/40 px-4 py-3 flex items-center justify-between gap-3 hover:border-outline-variant transition-colors" data-category="Bocatas Especiales" draggable="true">
+<div class="flex items-center gap-3 min-w-0 flex-1">
+<span class="material-symbols-outlined text-on-surface-variant cursor-grab select-none shrink-0">drag_indicator</span>
+<h3 class="font-headline-sm text-body-md font-semibold text-on-surface truncate">50. Panceta curada con queso Idiazabal</h3>
+</div>
+<div class="flex items-center gap-2.5 shrink-0">
+<span class="font-label-md text-label-md font-bold text-on-surface px-3 py-1.5 rounded-DEFAULT bg-surface-container-lowest border border-outline-variant/60">9,00 €</span>
+<button class="inline-flex items-center justify-center p-2 rounded-full bg-primary-container text-on-primary-container hover:bg-secondary-container active:scale-95 transition-all duration-150" onclick="deleteProduct(this)" title="Eliminar" type="button"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+</div>
+</article>
+<article class="product-row bg-surface-container-low rounded-DEFAULT border border-outline-variant/40 px-4 py-3 flex items-center justify-between gap-3 hover:border-outline-variant transition-colors" data-category="Bocatas Especiales" draggable="true">
+<div class="flex items-center gap-3 min-w-0 flex-1">
+<span class="material-symbols-outlined text-on-surface-variant cursor-grab select-none shrink-0">drag_indicator</span>
+<h3 class="font-headline-sm text-body-md font-semibold text-on-surface truncate">51. Tortilla de morcilla, piquillos y cebolla pochada</h3>
+</div>
+<div class="flex items-center gap-2.5 shrink-0">
+<span class="font-label-md text-label-md font-bold text-on-surface px-3 py-1.5 rounded-DEFAULT bg-surface-container-lowest border border-outline-variant/60">9,00 €</span>
+<button class="inline-flex items-center justify-center p-2 rounded-full bg-primary-container text-on-primary-container hover:bg-secondary-container active:scale-95 transition-all duration-150" onclick="deleteProduct(this)" title="Eliminar" type="button"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+</div>
+</article>
+<article class="product-row bg-surface-container-low rounded-DEFAULT border border-outline-variant/40 px-4 py-3 flex items-center justify-between gap-3 hover:border-outline-variant transition-colors" data-category="Bocatas Especiales" draggable="true">
+<div class="flex items-center gap-3 min-w-0 flex-1">
+<span class="material-symbols-outlined text-on-surface-variant cursor-grab select-none shrink-0">drag_indicator</span>
+<h3 class="font-headline-sm text-body-md font-semibold text-on-surface truncate">52. Taquitos de pollo con salsa de curry, cebolla pochada y rúcula</h3>
+</div>
+<div class="flex items-center gap-2.5 shrink-0">
+<span class="font-label-md text-label-md font-bold text-on-surface px-3 py-1.5 rounded-DEFAULT bg-surface-container-lowest border border-outline-variant/60">9,00 €</span>
+<button class="inline-flex items-center justify-center p-2 rounded-full bg-primary-container text-on-primary-container hover:bg-secondary-container active:scale-95 transition-all duration-150" onclick="deleteProduct(this)" title="Eliminar" type="button"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+</div>
+</article>
+<article class="product-row bg-surface-container-low rounded-DEFAULT border border-outline-variant/40 px-4 py-3 flex items-center justify-between gap-3 hover:border-outline-variant transition-colors" data-category="Bocatas Especiales" draggable="true">
+<div class="flex items-center gap-3 min-w-0 flex-1">
+<span class="material-symbols-outlined text-on-surface-variant cursor-grab select-none shrink-0">drag_indicator</span>
+<h3 class="font-headline-sm text-body-md font-semibold text-on-surface truncate">53. Salmón ahumado en cama de lechugas, vinagreta y queso philadelphia</h3>
+</div>
+<div class="flex items-center gap-2.5 shrink-0">
+<span class="font-label-md text-label-md font-bold text-on-surface px-3 py-1.5 rounded-DEFAULT bg-surface-container-lowest border border-outline-variant/60">9,00 €</span>
+<button class="inline-flex items-center justify-center p-2 rounded-full bg-primary-container text-on-primary-container hover:bg-secondary-container active:scale-95 transition-all duration-150" onclick="deleteProduct(this)" title="Eliminar" type="button"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+</div>
+</article>
+<article class="product-row bg-surface-container-low rounded-DEFAULT border border-outline-variant/40 px-4 py-3 flex items-center justify-between gap-3 hover:border-outline-variant transition-colors" data-category="Bocatas Especiales" draggable="true">
+<div class="flex items-center gap-3 min-w-0 flex-1">
+<span class="material-symbols-outlined text-on-surface-variant cursor-grab select-none shrink-0">drag_indicator</span>
+<h3 class="font-headline-sm text-body-md font-semibold text-on-surface truncate">54. Lomo, queso, anchoa y pan tumaca</h3>
+</div>
+<div class="flex items-center gap-2.5 shrink-0">
+<span class="font-label-md text-label-md font-bold text-on-surface px-3 py-1.5 rounded-DEFAULT bg-surface-container-lowest border border-outline-variant/60">9,00 €</span>
+<button class="inline-flex items-center justify-center p-2 rounded-full bg-primary-container text-on-primary-container hover:bg-secondary-container active:scale-95 transition-all duration-150" onclick="deleteProduct(this)" title="Eliminar" type="button"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+</div>
+</article>
+<article class="product-row bg-surface-container-low rounded-DEFAULT border border-outline-variant/40 px-4 py-3 flex items-center justify-between gap-3 hover:border-outline-variant transition-colors" data-category="Bocatas Especiales" draggable="true">
+<div class="flex items-center gap-3 min-w-0 flex-1">
+<span class="material-symbols-outlined text-on-surface-variant cursor-grab select-none shrink-0">drag_indicator</span>
+<h3 class="font-headline-sm text-body-md font-semibold text-on-surface truncate">55. Pulled pork, cebolla morada y salsa gaucha en pan brioche</h3>
+</div>
+<div class="flex items-center gap-2.5 shrink-0">
+<span class="font-label-md text-label-md font-bold text-on-surface px-3 py-1.5 rounded-DEFAULT bg-surface-container-lowest border border-outline-variant/60">9,00 €</span>
+<button class="inline-flex items-center justify-center p-2 rounded-full bg-primary-container text-on-primary-container hover:bg-secondary-container active:scale-95 transition-all duration-150" onclick="deleteProduct(this)" title="Eliminar" type="button"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+</div>
+</article>
+<article class="product-row bg-surface-container-low rounded-DEFAULT border border-outline-variant/40 px-4 py-3 flex items-center justify-between gap-3 hover:border-outline-variant transition-colors" data-category="Bocatas Especiales" draggable="true">
+<div class="flex items-center gap-3 min-w-0 flex-1">
+<span class="material-symbols-outlined text-on-surface-variant cursor-grab select-none shrink-0">drag_indicator</span>
+<h3 class="font-headline-sm text-body-md font-semibold text-on-surface truncate">56. Hamburguesa alcachofa, jamón, queso cheddar, setas salteadas y mahonesa</h3>
+</div>
+<div class="flex items-center gap-2.5 shrink-0">
+<span class="font-label-md text-label-md font-bold text-on-surface px-3 py-1.5 rounded-DEFAULT bg-surface-container-lowest border border-outline-variant/60">9,00 €</span>
+<button class="inline-flex items-center justify-center p-2 rounded-full bg-primary-container text-on-primary-container hover:bg-secondary-container active:scale-95 transition-all duration-150" onclick="deleteProduct(this)" title="Eliminar" type="button"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+</div>
+</article>
+<!-- Postres -->
+<div class="category-separator flex items-center gap-3 pt-4 pb-1" data-category="Postres">
+<h3 class="font-label-bilingual text-label-bilingual text-primary uppercase tracking-widest shrink-0">Postres</h3>
+<div class="h-px flex-1 bg-outline-variant/40"></div>
+</div>
+<article class="product-row bg-surface-container-low rounded-DEFAULT border border-outline-variant/40 px-4 py-3 flex items-center justify-between gap-3 hover:border-outline-variant transition-colors" data-category="Postres" draggable="true">
+<div class="flex items-center gap-3 min-w-0 flex-1">
+<span class="material-symbols-outlined text-on-surface-variant cursor-grab select-none shrink-0">drag_indicator</span>
+<h3 class="font-headline-sm text-body-md font-semibold text-on-surface truncate">Tarta de queso</h3>
+</div>
+<div class="flex items-center gap-2.5 shrink-0">
+<span class="font-label-md text-label-md font-bold text-on-surface px-3 py-1.5 rounded-DEFAULT bg-surface-container-lowest border border-outline-variant/60">5,00 €</span>
+<button class="inline-flex items-center justify-center p-2 rounded-full bg-primary-container text-on-primary-container hover:bg-secondary-container active:scale-95 transition-all duration-150" onclick="deleteProduct(this)" title="Eliminar" type="button"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+</div>
+</article>
+<article class="product-row bg-surface-container-low rounded-DEFAULT border border-outline-variant/40 px-4 py-3 flex items-center justify-between gap-3 hover:border-outline-variant transition-colors" data-category="Postres" draggable="true">
+<div class="flex items-center gap-3 min-w-0 flex-1">
+<span class="material-symbols-outlined text-on-surface-variant cursor-grab select-none shrink-0">drag_indicator</span>
+<h3 class="font-headline-sm text-body-md font-semibold text-on-surface truncate">Tarta Sacher</h3>
+</div>
+<div class="flex items-center gap-2.5 shrink-0">
+<span class="font-label-md text-label-md font-bold text-on-surface px-3 py-1.5 rounded-DEFAULT bg-surface-container-lowest border border-outline-variant/60">5,00 €</span>
+<button class="inline-flex items-center justify-center p-2 rounded-full bg-primary-container text-on-primary-container hover:bg-secondary-container active:scale-95 transition-all duration-150" onclick="deleteProduct(this)" title="Eliminar" type="button"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+</div>
+</article>
+<article class="product-row bg-surface-container-low rounded-DEFAULT border border-outline-variant/40 px-4 py-3 flex items-center justify-between gap-3 hover:border-outline-variant transition-colors" data-category="Postres" draggable="true">
+<div class="flex items-center gap-3 min-w-0 flex-1">
+<span class="material-symbols-outlined text-on-surface-variant cursor-grab select-none shrink-0">drag_indicator</span>
+<h3 class="font-headline-sm text-body-md font-semibold text-on-surface truncate">Coulant de chocolate con helado</h3>
+</div>
+<div class="flex items-center gap-2.5 shrink-0">
+<span class="font-label-md text-label-md font-bold text-on-surface px-3 py-1.5 rounded-DEFAULT bg-surface-container-lowest border border-outline-variant/60">5,00 €</span>
+<button class="inline-flex items-center justify-center p-2 rounded-full bg-primary-container text-on-primary-container hover:bg-secondary-container active:scale-95 transition-all duration-150" onclick="deleteProduct(this)" title="Eliminar" type="button"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+</div>
+</article>
+<!-- Carta de Vinos -->
+<div class="category-separator flex items-center gap-3 pt-4 pb-1" data-category="VINOS / ARDOAK">
+<h3 class="font-label-bilingual text-label-bilingual text-primary uppercase tracking-widest shrink-0">VINOS / ARDOAK</h3>
+<div class="h-px flex-1 bg-outline-variant/40"></div>
+</div>
+<article class="product-row bg-surface-container-low rounded-DEFAULT border border-outline-variant/40 px-4 py-3 flex items-center justify-between gap-3 hover:border-outline-variant transition-colors" data-category="VINOS / ARDOAK" draggable="true">
+<div class="flex items-center gap-3 min-w-0 flex-1">
+<span class="material-symbols-outlined text-on-surface-variant cursor-grab select-none shrink-0">drag_indicator</span>
+<h3 class="font-headline-sm text-body-md font-semibold text-on-surface truncate">Vino Tinto Crianza D.O. Navarra</h3>
+</div>
+<div class="flex items-center gap-2.5 shrink-0">
+<span class="font-label-md text-label-md font-bold text-on-surface px-3 py-1.5 rounded-DEFAULT bg-surface-container-lowest border border-outline-variant/60">3,50 €</span>
+<button class="inline-flex items-center justify-center p-2 rounded-full bg-primary-container text-on-primary-container hover:bg-secondary-container active:scale-95 transition-all duration-150" onclick="deleteProduct(this)" title="Eliminar" type="button"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+</div>
+</article>
+<article class="product-row bg-surface-container-low rounded-DEFAULT border border-outline-variant/40 px-4 py-3 flex items-center justify-between gap-3 hover:border-outline-variant transition-colors" data-category="VINOS / ARDOAK" draggable="true">
+<div class="flex items-center gap-3 min-w-0 flex-1">
+<span class="material-symbols-outlined text-on-surface-variant cursor-grab select-none shrink-0">drag_indicator</span>
+<h3 class="font-headline-sm text-body-md font-semibold text-on-surface truncate">Vino Rosado D.O. Navarra</h3>
+</div>
+<div class="flex items-center gap-2.5 shrink-0">
+<span class="font-label-md text-label-md font-bold text-on-surface px-3 py-1.5 rounded-DEFAULT bg-surface-container-lowest border border-outline-variant/60">3,00 €</span>
+<button class="inline-flex items-center justify-center p-2 rounded-full bg-primary-container text-on-primary-container hover:bg-secondary-container active:scale-95 transition-all duration-150" onclick="deleteProduct(this)" title="Eliminar" type="button"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+</div>
+</article>
+<article class="product-row bg-surface-container-low rounded-DEFAULT border border-outline-variant/40 px-4 py-3 flex items-center justify-between gap-3 hover:border-outline-variant transition-colors" data-category="VINOS / ARDOAK" draggable="true">
+<div class="flex items-center gap-3 min-w-0 flex-1">
+<span class="material-symbols-outlined text-on-surface-variant cursor-grab select-none shrink-0">drag_indicator</span>
+<h3 class="font-headline-sm text-body-md font-semibold text-on-surface truncate">Vino Blanco D.O. Navarra</h3>
+</div>
+<div class="flex items-center gap-2.5 shrink-0">
+<span class="font-label-md text-label-md font-bold text-on-surface px-3 py-1.5 rounded-DEFAULT bg-surface-container-lowest border border-outline-variant/60">3,00 €</span>
+<button class="inline-flex items-center justify-center p-2 rounded-full bg-primary-container text-on-primary-container hover:bg-secondary-container active:scale-95 transition-all duration-150" onclick="deleteProduct(this)" title="Eliminar" type="button"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+</div>
+</article>
+<article class="product-row bg-surface-container-low rounded-DEFAULT border border-outline-variant/40 px-4 py-3 flex items-center justify-between gap-3 hover:border-outline-variant transition-colors" data-category="VINOS / ARDOAK" draggable="true">
+<div class="flex items-center gap-3 min-w-0 flex-1">
+<span class="material-symbols-outlined text-on-surface-variant cursor-grab select-none shrink-0">drag_indicator</span>
+<h3 class="font-headline-sm text-body-md font-semibold text-on-surface truncate">Txakoli de Getaria</h3>
+</div>
+<div class="flex items-center gap-2.5 shrink-0">
+<span class="font-label-md text-label-md font-bold text-on-surface px-3 py-1.5 rounded-DEFAULT bg-surface-container-lowest border border-outline-variant/60">3,50 €</span>
+<button class="inline-flex items-center justify-center p-2 rounded-full bg-primary-container text-on-primary-container hover:bg-secondary-container active:scale-95 transition-all duration-150" onclick="deleteProduct(this)" title="Eliminar" type="button"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+</div>
+</article>
+</div>
+</section>
+</main>
+<!-- Toast Notification -->
+<div class="fixed bottom-20 md:bottom-8 right-4 md:right-8 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-full bg-surface-container-high border border-primary-container/60 text-on-surface font-label-md text-label-md shadow-lg" id="toast">
+<span class="material-symbols-outlined text-primary-container text-[18px]">check_circle</span>
+<span id="toast-message">Actualizado</span>
+</div>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-2 bg-surface-container dark:bg-surface-container">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-4 py-1.5 hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-all duration-150" href="#">
+<span class="material-symbols-outlined">restaurant_menu</span>
+<span class="font-label-sm text-label-sm mt-0.5">Menú / Menua</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-4 py-1.5 hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-all duration-150" href="#">
+<span class="material-symbols-outlined">shopping_bag</span>
+<span class="font-label-sm text-label-sm mt-0.5">Pedido / Eskaria</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container dark:bg-primary-container text-on-primary-container dark:text-on-primary-container rounded-full px-4 py-1.5 active:scale-95 transition-all duration-150" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">settings</span>
+<span class="font-label-sm text-label-sm mt-0.5">Admin</span>
+</a>
+</nav>
+<script>
+    const STORAGE_KEY = 'nabarreria_prices';
+
+    function syncPricesToLocalStorage() {
+      const pricesMap = {};
+      document.querySelectorAll('#product-list .product-row').forEach(row => {
+        const nameEl = row.querySelector('h3');
+        if (!nameEl) return;
+        const name = nameEl.textContent.trim();
+        const category = row.getAttribute('data-category') || '';
+        const hasHalf = row.getAttribute('data-has-half') === 'true';
+
+        if (hasHalf) {
+          const inputs = row.querySelectorAll('.dual-price-input');
+          if (inputs.length >= 2) {
+            const fullVal = parseFloat(inputs[0].value);
+            const halfVal = parseFloat(inputs[1].value);
+            pricesMap[name] = {
+              category,
+              hasHalf: true,
+              full: isNaN(fullVal) ? 0 : parseFloat(fullVal.toFixed(2)),
+              half: isNaN(halfVal) ? 0 : parseFloat(halfVal.toFixed(2))
+            };
+          }
+        } else {
+          const priceSpan = row.querySelector('div:last-child > span:first-child');
+          const inlineInput = row.querySelector('.inline-price-input');
+          let rawVal = 0;
+          if (inlineInput) {
+            rawVal = parseFloat(inlineInput.value.replace(',', '.'));
+          } else if (priceSpan) {
+            const match = priceSpan.textContent.trim().replace(',', '.').match(/[\d.]+/);
+            rawVal = match ? parseFloat(match[0]) : 0;
+          }
+          pricesMap[name] = {
+            category,
+            hasHalf: false,
+            price: isNaN(rawVal) ? 0 : parseFloat(rawVal.toFixed(2))
+          };
+        }
+      });
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(pricesMap));
+      } catch (err) {
+        console.error('Error saving prices to localStorage:', err);
+      }
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-message');
+      toastMsg.textContent = message;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(window.toastTimer);
+      window.toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2600);
+    }
+
+    function deleteProduct(button) {
+      const row = button.closest('.product-row');
+      row.style.opacity = '0';
+      row.style.transform = 'translateY(4px)';
+      setTimeout(() => {
+        row.remove();
+        syncPricesToLocalStorage();
+        showToast('Producto eliminado de la carta');
+      }, 150);
+    }
+
+    function saveDualPrices(button) {
+      const row = button.closest('.product-row');
+      const inputs = row.querySelectorAll('.dual-price-input');
+      inputs.forEach(inp => {
+        const val = parseFloat(inp.value);
+        if (!isNaN(val) && val >= 0) {
+          inp.value = val.toFixed(2);
+        }
+      });
+      syncPricesToLocalStorage();
+      showToast('Precios Entero y 1/2 actualizados');
+    }
+
+    // Toggle dual price fields in Add Product form
+    const categorySelect = document.getElementById('product-category');
+    const hasHalfCheckbox = document.getElementById('has-half-option');
+    const singlePriceContainer = document.getElementById('single-price-container');
+    const dualPriceContainer = document.getElementById('dual-price-container');
+    const singlePriceInput = document.getElementById('product-price');
+    const fullPriceInput = document.getElementById('product-price-full');
+    const halfPriceInput = document.getElementById('product-price-half');
+
+    function updatePriceFieldsVisibility() {
+      const isDual = hasHalfCheckbox.checked;
+      if (isDual) {
+        singlePriceContainer.classList.add('hidden');
+        dualPriceContainer.classList.remove('hidden');
+        dualPriceContainer.classList.add('grid');
+        singlePriceInput.removeAttribute('required');
+        fullPriceInput.setAttribute('required', '');
+        halfPriceInput.setAttribute('required', '');
+      } else {
+        singlePriceContainer.classList.remove('hidden');
+        dualPriceContainer.classList.add('hidden');
+        dualPriceContainer.classList.remove('grid');
+        singlePriceInput.setAttribute('required', '');
+        fullPriceInput.removeAttribute('required');
+        halfPriceInput.removeAttribute('required');
+      }
+    }
+
+    hasHalfCheckbox.addEventListener('change', updatePriceFieldsVisibility);
+    categorySelect.addEventListener('change', () => {
+      if (categorySelect.value === 'Bocatas Tortillas' || categorySelect.value === 'Bocatas Otros') {
+        hasHalfCheckbox.checked = true;
+      } else {
+        hasHalfCheckbox.checked = false;
+      }
+      updatePriceFieldsVisibility();
+    });
+
+    // Drag & Drop functionality
+    const productList = document.getElementById('product-list');
+    let draggedItem = null;
+
+    function attachDragEvents(row) {
+      row.addEventListener('dragstart', (e) => {
+        draggedItem = row;
+        row.classList.add('dragging');
+        e.dataTransfer.effectAllowed = 'move';
+        e.dataTransfer.setData('text/plain', '');
+      });
+
+      row.addEventListener('dragend', () => {
+        row.classList.remove('dragging');
+        draggedItem = null;
+        showToast('Orden actualizado');
+      });
+    }
+
+    document.querySelectorAll('.product-row').forEach(attachDragEvents);
+
+    productList.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      if (!draggedItem) return;
+      const afterElement = getDragAfterElement(productList, e.clientY);
+      if (afterElement == null) {
+        productList.appendChild(draggedItem);
+      } else {
+        productList.insertBefore(draggedItem, afterElement);
+      }
+    });
+
+    productList.addEventListener('drop', (e) => {
+      e.preventDefault();
+    });
+
+    function getDragAfterElement(container, y) {
+      const draggableElements = [...container.querySelectorAll('.product-row:not(.dragging):not(.hidden)')];
+      return draggableElements.reduce((closest, child) => {
+        const box = child.getBoundingClientRect();
+        const offset = y - box.top - box.height / 2;
+        if (offset < 0 && offset > closest.offset) {
+          return { offset: offset, element: child };
+        } else {
+          return closest;
+        }
+      }, { offset: Number.NEGATIVE_INFINITY }).element;
+    }
+
+    // Inline price editing
+    productList.addEventListener('mousedown', (e) => {
+      if (e.target.matches('.product-row > div:last-child > span:first-child') || e.target.classList.contains('inline-price-input') || e.target.classList.contains('dual-price-input')) {
+        e.stopPropagation();
+        const row = e.target.closest('.product-row');
+        if (row) row.setAttribute('draggable', 'false');
+      }
+    });
+
+    productList.addEventListener('focusout', (e) => {
+      if (e.target.classList.contains('dual-price-input')) {
+        const row = e.target.closest('.product-row');
+        if (row) row.setAttribute('draggable', 'true');
+      }
+    });
+
+    productList.addEventListener('change', (e) => {
+      if (e.target.classList.contains('dual-price-input')) {
+        const val = parseFloat(e.target.value);
+        if (!isNaN(val) && val >= 0) {
+          e.target.value = val.toFixed(2);
+        }
+        syncPricesToLocalStorage();
+        showToast('Precios Entero y 1/2 actualizados');
+      }
+    });
+
+    productList.addEventListener('touchstart', (e) => {
+      if (e.target.matches('.product-row > div:last-child > span:first-child') || e.target.classList.contains('inline-price-input') || e.target.classList.contains('dual-price-input')) {
+        e.stopPropagation();
+      }
+    }, { passive: true });
+
+    productList.addEventListener('click', (e) => {
+      const priceSpan = e.target.closest('.product-row > div:last-child > span:first-child');
+      if (!priceSpan) return;
+
+      e.stopPropagation();
+      const row = priceSpan.closest('.product-row');
+      if (row) row.setAttribute('draggable', 'false');
+
+      const originalText = priceSpan.textContent.trim();
+      const hasUd = originalText.includes('/ud');
+      const numericMatch = originalText.replace(',', '.').match(/[\d.]+/);
+      const currentVal = numericMatch ? parseFloat(numericMatch[0]) : 0;
+
+      const input = document.createElement('input');
+      input.type = 'number';
+      input.step = '0.01';
+      input.min = '0';
+      input.value = currentVal.toFixed(2);
+      input.className = 'inline-price-input w-24 font-label-md text-label-md font-bold text-on-surface px-3 py-1.5 rounded-DEFAULT bg-surface-container-lowest border border-primary-container focus:outline-none text-right';
+
+      priceSpan.replaceWith(input);
+      input.focus();
+      input.select();
+
+      let finished = false;
+
+      function restoreDraggable() {
+        if (row) row.setAttribute('draggable', 'true');
+      }
+
+      function savePrice() {
+        if (finished) return;
+        finished = true;
+        const parsed = parseFloat(input.value.replace(',', '.'));
+        if (!isNaN(parsed) && parsed >= 0) {
+          const formatted = parsed.toFixed(2).replace('.', ',') + (hasUd ? ' €/ud' : ' €');
+          priceSpan.textContent = formatted;
+          input.replaceWith(priceSpan);
+          syncPricesToLocalStorage();
+          showToast('Precio actualizado');
+        } else {
+          input.replaceWith(priceSpan);
+        }
+        restoreDraggable();
+      }
+
+      function cancelEdit() {
+        if (finished) return;
+        finished = true;
+        input.replaceWith(priceSpan);
+        restoreDraggable();
+      }
+
+      input.addEventListener('keydown', (ev) => {
+        if (ev.key === 'Enter') {
+          ev.preventDefault();
+          savePrice();
+        } else if (ev.key === 'Escape') {
+          ev.preventDefault();
+          cancelEdit();
+        }
+      });
+
+      input.addEventListener('blur', savePrice);
+    });
+
+    document.getElementById('add-product-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const category = document.getElementById('product-category').value;
+      const nameEs = document.getElementById('product-name-es').value.trim();
+      const isDual = hasHalfCheckbox.checked;
+
+      const article = document.createElement('article');
+      article.setAttribute('data-category', category);
+      article.setAttribute('draggable', 'true');
+      article.className = 'product-row bg-surface-container-low rounded-DEFAULT border border-outline-variant/40 px-4 py-3 flex items-center justify-between gap-3 hover:border-outline-variant transition-colors';
+
+      if (isDual) {
+        article.setAttribute('data-has-half', 'true');
+        const fullPrice = parseFloat(fullPriceInput.value).toFixed(2);
+        const halfPrice = parseFloat(halfPriceInput.value).toFixed(2);
+        article.innerHTML = `
+          <div class="flex items-center gap-3 min-w-0 flex-1">
+            <span class="material-symbols-outlined text-on-surface-variant cursor-grab select-none shrink-0">drag_indicator</span>
+            <h3 class="font-headline-sm text-body-md font-semibold text-on-surface truncate">${nameEs}</h3>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <div class="flex flex-col items-center">
+              <span class="text-[10px] font-label-sm text-on-surface-variant leading-none mb-0.5">Entero</span>
+              <input aria-label="Precio Entero" class="dual-price-input w-16 font-label-sm text-label-sm font-bold text-on-surface px-2 py-1 rounded-DEFAULT bg-surface-container-lowest border border-outline-variant/60 focus:border-primary-container focus:outline-none text-center" min="0" step="0.10" type="number" value="${fullPrice}"/>
+            </div>
+            <div class="flex flex-col items-center">
+              <span class="text-[10px] font-label-sm text-on-surface-variant leading-none mb-0.5">1/2</span>
+              <input aria-label="Precio 1/2" class="dual-price-input w-16 font-label-sm text-label-sm font-bold text-on-surface px-2 py-1 rounded-DEFAULT bg-surface-container-lowest border border-outline-variant/60 focus:border-primary-container focus:outline-none text-center" min="0" step="0.10" type="number" value="${halfPrice}"/>
+            </div>
+            <button class="inline-flex items-center justify-center p-1.5 rounded-full bg-surface-container text-on-surface-variant hover:text-primary hover:bg-surface-container-high active:scale-95 transition-all duration-150" onclick="saveDualPrices(this)" title="Guardar precios" type="button"><span class="material-symbols-outlined text-[16px]">edit</span></button>
+            <button class="inline-flex items-center justify-center p-2 rounded-full bg-primary-container text-on-primary-container hover:bg-secondary-container active:scale-95 transition-all duration-150" onclick="deleteProduct(this)" title="Eliminar" type="button"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+          </div>
+        `;
+      } else {
+        const price = parseFloat(singlePriceInput.value).toFixed(2).replace('.', ',');
+        article.innerHTML = `
+          <div class="flex items-center gap-3 min-w-0 flex-1">
+            <span class="material-symbols-outlined text-on-surface-variant cursor-grab select-none shrink-0">drag_indicator</span>
+            <h3 class="font-headline-sm text-body-md font-semibold text-on-surface truncate">${nameEs}</h3>
+          </div>
+          <div class="flex items-center gap-2.5 shrink-0">
+            <span class="font-label-md text-label-md font-bold text-on-surface px-3 py-1.5 rounded-DEFAULT bg-surface-container-lowest border border-outline-variant/60">${price} €</span>
+            <button class="inline-flex items-center justify-center p-2 rounded-full bg-primary-container text-on-primary-container hover:bg-secondary-container active:scale-95 transition-all duration-150" onclick="deleteProduct(this)" title="Eliminar" type="button"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+          </div>
+        `;
+      }
+
+      attachDragEvents(article);
+      productList.prepend(article);
+      this.reset();
+      updatePriceFieldsVisibility();
+      syncPricesToLocalStorage();
+      showToast('Producto añadido a la carta');
+    });
+
+    document.querySelectorAll('.filter-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        const filter = chip.getAttribute('data-filter');
+        document.querySelectorAll('.filter-chip').forEach(c => {
+          c.className = 'filter-chip px-3.5 py-1.5 rounded-full bg-surface-container text-on-surface-variant border border-outline-variant/40 hover:border-primary-container font-label-sm text-label-sm transition-all';
+        });
+        chip.className = 'filter-chip px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label-sm text-label-sm transition-all';
+
+        document.querySelectorAll('.category-separator').forEach(sep => {
+          if (filter === 'ALL' || sep.getAttribute('data-category') === filter) {
+            sep.classList.remove('hidden');
+          } else {
+            sep.classList.add('hidden');
+          }
+        });
+
+        document.querySelectorAll('.product-row').forEach(row => {
+          if (filter === 'ALL' || row.getAttribute('data-category') === filter) {
+            row.classList.remove('hidden');
+          } else {
+            row.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // Sincronizar precios iniciales en localStorage al cargar
+    syncPricesToLocalStorage();
+  </script>
+</body></html>

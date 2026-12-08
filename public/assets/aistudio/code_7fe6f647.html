@@ -1,0 +1,584 @@
+<!DOCTYPE html><html class="dark" lang="eu"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Mesón de la Nabarrería — Karta Digitala (/eu)</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=Syne:wght@600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-container-highest": "#242424",
+            "on-tertiary-fixed-variant": "#653e00",
+            "surface-bright": "#2a2a2a",
+            "on-secondary-container": "#ff9f95",
+            "tertiary": "#ffb95f",
+            "tertiary-container": "#a06500",
+            "primary-fixed": "#ffdad6",
+            "outline-variant": "#333333",
+            "inverse-surface": "#eaeae6",
+            "on-primary-fixed-variant": "#93000b",
+            "on-tertiary-fixed": "#2a1700",
+            "tertiary-fixed-dim": "#ffb95f",
+            "secondary-container": "#991b1b",
+            "surface-container-lowest": "#0b0b0b",
+            "surface-variant": "#242424",
+            "secondary-fixed": "#ffdad6",
+            "secondary-fixed-dim": "#ffb4ac",
+            "surface": "#0b0b0b",
+            "on-primary": "#690005",
+            "on-secondary-fixed-variant": "#8e1214",
+            "surface-container": "#141414",
+            "tertiary-fixed": "#ffddb8",
+            "on-surface": "#ffffff",
+            "on-primary-container": "#ffffff",
+            "surface-container-high": "#1f1f1f",
+            "primary-fixed-dim": "#ffb4ab",
+            "on-error": "#690005",
+            "background": "#0b0b0b",
+            "surface-tint": "#dc2626",
+            "surface-container-low": "#141414",
+            "on-tertiary": "#472a00",
+            "secondary": "#ffb4ac",
+            "on-secondary-fixed": "#410002",
+            "surface-dim": "#0b0b0b",
+            "inverse-on-surface": "#141414",
+            "on-background": "#ffffff",
+            "on-secondary": "#690007",
+            "outline": "#525252",
+            "on-error-container": "#ffdad6",
+            "error": "#ffb4ab",
+            "on-tertiary-container": "#fff7f1",
+            "on-primary-fixed": "#410002",
+            "primary": "#dc2626",
+            "primary-container": "#dc2626",
+            "inverse-primary": "#bf0715",
+            "error-container": "#93000a",
+            "on-surface-variant": "#eaeae6"
+          },
+          "borderRadius": {
+            "DEFAULT": "1rem",
+            "lg": "2rem",
+            "xl": "3rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "gutter": "1rem",
+            "space-sm": "0.5rem",
+            "gutter-desktop": "1.5rem",
+            "space-md": "1rem",
+            "margin-tablet": "2rem",
+            "margin-desktop": "3rem",
+            "space-lg": "1.5rem",
+            "space-xs": "0.25rem",
+            "space-xl": "2.5rem",
+            "margin": "1rem"
+          },
+          "fontFamily": {
+            "body-md": ["Hanken Grotesk"],
+            "headline-lg": ["Syne"],
+            "body-sm": ["Hanken Grotesk"],
+            "label-sm": ["Space Grotesk"],
+            "label-md": ["Space Grotesk"],
+            "label-bilingual": ["Space Grotesk"],
+            "body-lg": ["Hanken Grotesk"],
+            "display-lg-mobile": ["Syne"],
+            "display-lg": ["Syne"],
+            "headline-md": ["Syne"],
+            "headline-sm": ["Syne"]
+          },
+          "fontSize": {
+            "body-md": ["15px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "headline-lg": ["32px", { "lineHeight": "38px", "letterSpacing": "-0.01em", "fontWeight": "800" }],
+            "body-sm": ["13px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "500" }],
+            "label-md": ["13px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "label-bilingual": ["11px", { "lineHeight": "14px", "letterSpacing": "0.08em", "fontWeight": "700" }],
+            "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+            "display-lg-mobile": ["34px", { "lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+            "display-lg": ["48px", { "lineHeight": "52px", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+            "headline-md": ["24px", { "lineHeight": "30px", "letterSpacing": "-0.01em", "fontWeight": "800" }],
+            "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "700" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    html {
+      scroll-behavior: smooth;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    body {
+      min-height: max(884px, 100dvh);
+      background-color: #0B0B0B;
+    }
+  </style>
+</head>
+<body class="bg-surface-container-lowest text-on-surface font-body-md text-body-md antialiased selection:bg-primary-container selection:text-on-primary-container">
+<!-- Fixed TopAppBar -->
+<header class="fixed top-0 left-0 w-full z-50 bg-[#0B0B0B]/95 backdrop-blur-md border-b border-[#1f1f1f]">
+<div class="flex justify-between items-center w-full px-4 md:px-12 max-w-7xl mx-auto h-16">
+<a aria-label="Hasierara itzuli" class="flex items-center justify-center w-10 h-10 rounded-full text-on-surface hover:bg-surface-container-high active:scale-95 transition-all duration-150" href="/">
+<span class="material-symbols-outlined">arrow_back</span>
+</a>
+<h1 class="font-headline-sm text-headline-sm font-extrabold uppercase text-on-surface tracking-tight text-center truncate px-2">
+        Mesón de la Nabarrería
+      </h1>
+<a class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container text-on-surface hover:bg-surface-container-high font-label-md text-label-md active:scale-95 transition-all duration-150 border border-[#2a2a2a]" href="/es">
+<span class="material-symbols-outlined text-[16px]">translate</span>
+<span>ES</span>
+</a>
+</div>
+</header>
+<!-- Main Content -->
+<main class="max-w-3xl mx-auto px-4 md:px-6 pt-20 pb-24">
+<!-- Minimal Editorial Header -->
+<section class="pt-4 pb-4">
+<p class="font-label-bilingual text-label-bilingual text-primary-container uppercase tracking-widest mb-1">
+        KARTA DIGITALA · IRUÑEA
+      </p>
+<h2 class="font-headline-lg text-headline-lg uppercase tracking-tight text-on-primary-container">
+        Eskaria mahaitik
+      </h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+        Aukeratu zure fritoak, entsaladak, bokatak eta postreak.
+      </p>
+<!-- Celiac Note -->
+<div class="mt-4 flex items-center gap-2.5 px-4 py-3 rounded-DEFAULT bg-[#141414] border border-primary-container/60">
+<span class="material-symbols-outlined text-primary-container text-[20px] shrink-0">info</span>
+<p class="font-label-md text-label-md text-on-surface">
+          Oharra: Zeliakoentzako ogia dugu
+        </p>
+</div>
+</section>
+<!-- Sticky Category Quick-Jump Pills -->
+<nav aria-label="Kategoriak" class="sticky top-16 z-40 -mx-4 px-4 py-3 bg-[#0B0B0B]/95 backdrop-blur-md mb-6 border-b border-[#1a1a1a]">
+<div class="flex items-center gap-2 overflow-x-auto no-scrollbar">
+<a class="shrink-0 px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md transition-all" href="#fritoak">
+          Fritoak
+        </a>
+<a class="shrink-0 px-3.5 py-1.5 rounded-full bg-[#141414] text-on-surface-variant hover:bg-[#1f1f1f] hover:text-on-surface font-label-md text-label-md border border-[#262626] transition-all" href="#bestelakoak">
+          Bestelakoak
+        </a>
+<a class="shrink-0 px-3.5 py-1.5 rounded-full bg-[#141414] text-on-surface-variant hover:bg-[#1f1f1f] hover:text-on-surface font-label-md text-label-md border border-[#262626] transition-all" href="#entsaladak">
+          Entsaladak
+        </a>
+<a class="shrink-0 px-3.5 py-1.5 rounded-full bg-[#141414] text-on-surface-variant hover:bg-[#1f1f1f] hover:text-on-surface font-label-md text-label-md border border-[#262626] transition-all" href="#bokatak">
+          Bokatak
+        </a>
+<a class="shrink-0 px-3.5 py-1.5 rounded-full bg-[#141414] text-on-surface-variant hover:bg-[#1f1f1f] hover:text-on-surface font-label-md text-label-md border border-[#262626] transition-all" href="#bokata-bereziak">
+          Bokata Bereziak
+        </a>
+<a class="shrink-0 px-3.5 py-1.5 rounded-full bg-[#141414] text-on-surface-variant hover:bg-[#1f1f1f] hover:text-on-surface font-label-md text-label-md border border-[#262626] transition-all" href="#postreak">
+          Postreak
+        </a>
+</div>
+</nav>
+<!-- Category 1: FRITOAK -->
+<section class="scroll-mt-32 mb-10" id="fritoak">
+<div class="flex items-baseline justify-between mb-3 border-b border-[#222222] pb-2">
+<h3 class="font-headline-md text-headline-md uppercase tracking-tight text-on-primary-container">Fritoak</h3>
+<span class="font-label-sm text-label-sm text-on-surface-variant">4 produktu</span>
+</div>
+<div class="space-y-2.5">
+<article class="menu-item flex items-center justify-between gap-4 p-4 rounded-DEFAULT bg-[#141414] border border-[#222222]" data-price="2.60" data-qty="0">
+<div class="min-w-0 flex-1">
+<h4 class="font-headline-sm text-headline-sm text-on-primary-container leading-snug">Frito banakakoak</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Izkira, Urdaiazpikoa-Gazta, Piperra, Roquefort, Espinaka, Kroketa, Onddo.</p>
+</div>
+<div class="flex flex-col items-end gap-2 shrink-0">
+<span class="price-single font-label-md text-label-md font-bold text-primary-container">2,60 €/ud</span>
+<div class="action-slot">
+<button class="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-secondary-container active:scale-95 transition-all" onclick="addItem(this)" type="button">+ Gehitu</button>
+</div>
+</div>
+</article>
+<article class="menu-item flex items-center justify-between gap-4 p-4 rounded-DEFAULT bg-[#141414] border border-[#222222]" data-price="7.50" data-qty="0">
+<div class="min-w-0 flex-1">
+<h4 class="font-headline-sm text-headline-sm text-on-primary-container leading-snug">Mini frito nahasiak (8 ale)</h4>
+</div>
+<div class="flex flex-col items-end gap-2 shrink-0">
+<span class="price-single font-label-md text-label-md font-bold text-primary-container">7,50 €</span>
+<div class="action-slot">
+<button class="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-secondary-container active:scale-95 transition-all" onclick="addItem(this)" type="button">+ Gehitu</button>
+</div>
+</div>
+</article>
+<article class="menu-item flex items-center justify-between gap-4 p-4 rounded-DEFAULT bg-[#141414] border border-[#222222]" data-price="9.50" data-qty="0">
+<div class="min-w-0 flex-1">
+<h4 class="font-headline-sm text-headline-sm text-on-primary-container leading-snug">Rabak Osoa</h4>
+</div>
+<div class="flex flex-col items-end gap-2 shrink-0">
+<span class="price-single font-label-md text-label-md font-bold text-primary-container">9,50 €</span>
+<div class="action-slot">
+<button class="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-secondary-container active:scale-95 transition-all" onclick="addItem(this)" type="button">+ Gehitu</button>
+</div>
+</div>
+</article>
+<article class="menu-item flex items-center justify-between gap-4 p-4 rounded-DEFAULT bg-[#141414] border border-[#222222]" data-price="6.50" data-qty="0">
+<div class="min-w-0 flex-1">
+<h4 class="font-headline-sm text-headline-sm text-on-primary-container leading-snug">Rabak Erdia</h4>
+</div>
+<div class="flex flex-col items-end gap-2 shrink-0">
+<span class="price-single font-label-md text-label-md font-bold text-primary-container">6,50 €</span>
+<div class="action-slot">
+<button class="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-secondary-container active:scale-95 transition-all" onclick="addItem(this)" type="button">+ Gehitu</button>
+</div>
+</div>
+</article>
+</div>
+</section>
+<!-- Category 2: BESTELAKOAK -->
+<section class="scroll-mt-32 mb-10" id="bestelakoak">
+<div class="flex items-baseline justify-between mb-3 border-b border-[#222222] pb-2">
+<h3 class="font-headline-md text-headline-md uppercase tracking-tight text-on-primary-container">Bestelakoak</h3>
+<span class="font-label-sm text-label-sm text-on-surface-variant">9 produktu</span>
+</div>
+<div class="space-y-2.5">
+<article class="menu-item flex items-center justify-between gap-4 p-4 rounded-DEFAULT bg-[#141414] border border-[#222222]" data-price="3.00" data-qty="0">
+<div class="min-w-0 flex-1"><h4 class="font-headline-sm text-headline-sm text-on-primary-container leading-snug">Olibak</h4></div>
+<div class="flex flex-col items-end gap-2 shrink-0"><span class="price-single font-label-md text-label-md font-bold text-primary-container">3,00 €</span><div class="action-slot"><button class="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-secondary-container active:scale-95 transition-all" onclick="addItem(this)" type="button">+ Gehitu</button></div></div>
+</article>
+<article class="menu-item flex items-center justify-between gap-4 p-4 rounded-DEFAULT bg-[#141414] border border-[#222222]" data-price="7.00" data-qty="0">
+<div class="min-w-0 flex-1"><h4 class="font-headline-sm text-headline-sm text-on-primary-container leading-snug">Oilasko kurruskariak</h4></div>
+<div class="flex flex-col items-end gap-2 shrink-0"><span class="price-single font-label-md text-label-md font-bold text-primary-container">7,00 €</span><div class="action-slot"><button class="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-secondary-container active:scale-95 transition-all" onclick="addItem(this)" type="button">+ Gehitu</button></div></div>
+</article>
+<article class="menu-item flex items-center justify-between gap-4 p-4 rounded-DEFAULT bg-[#141414] border border-[#222222]" data-price="6.50" data-qty="0">
+<div class="min-w-0 flex-1"><h4 class="font-headline-sm text-headline-sm text-on-primary-container leading-snug">Patata minak</h4></div>
+<div class="flex flex-col items-end gap-2 shrink-0"><span class="price-single font-label-md text-label-md font-bold text-primary-container">6,50 €</span><div class="action-slot"><button class="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-secondary-container active:scale-95 transition-all" onclick="addItem(this)" type="button">+ Gehitu</button></div></div>
+</article>
+<article class="menu-item flex items-center justify-between gap-4 p-4 rounded-DEFAULT bg-[#141414] border border-[#222222]" data-price="5.00" data-qty="0">
+<div class="min-w-0 flex-1"><h4 class="font-headline-sm text-headline-sm text-on-primary-container leading-snug">Patata minak erdia</h4></div>
+<div class="flex flex-col items-end gap-2 shrink-0"><span class="price-single font-label-md text-label-md font-bold text-primary-container">5,00 €</span><div class="action-slot"><button class="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-secondary-container active:scale-95 transition-all" onclick="addItem(this)" type="button">+ Gehitu</button></div></div>
+</article>
+<article class="menu-item flex items-center justify-between gap-4 p-4 rounded-DEFAULT bg-[#141414] border border-[#222222]" data-price="8.00" data-qty="0">
+<div class="min-w-0 flex-1"><h4 class="font-headline-sm text-headline-sm text-on-primary-container leading-snug">Idiazabal Gazta Ketua</h4></div>
+<div class="flex flex-col items-end gap-2 shrink-0"><span class="price-single font-label-md text-label-md font-bold text-primary-container">8,00 €</span><div class="action-slot"><button class="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-secondary-container active:scale-95 transition-all" onclick="addItem(this)" type="button">+ Gehitu</button></div></div>
+</article>
+<article class="menu-item flex items-center justify-between gap-4 p-4 rounded-DEFAULT bg-[#141414] border border-[#222222]" data-price="7.50" data-qty="0">
+<div class="min-w-0 flex-1"><h4 class="font-headline-sm text-headline-sm text-on-primary-container leading-snug">Txorizoa Ardo Zurian</h4></div>
+<div class="flex flex-col items-end gap-2 shrink-0"><span class="price-single font-label-md text-label-md font-bold text-primary-container">7,50 €</span><div class="action-slot"><button class="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-secondary-container active:scale-95 transition-all" onclick="addItem(this)" type="button">+ Gehitu</button></div></div>
+</article>
+<article class="menu-item flex items-center justify-between gap-4 p-4 rounded-DEFAULT bg-[#141414] border border-[#222222]" data-price="7.50" data-qty="0">
+<div class="min-w-0 flex-1"><h4 class="font-headline-sm text-headline-sm text-on-primary-container leading-snug">Txistorra Kazolatxoa</h4></div>
+<div class="flex flex-col items-end gap-2 shrink-0"><span class="price-single font-label-md text-label-md font-bold text-primary-container">7,50 €</span><div class="action-slot"><button class="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-secondary-container active:scale-95 transition-all" onclick="addItem(this)" type="button">+ Gehitu</button></div></div>
+</article>
+<article class="menu-item flex items-center justify-between gap-4 p-4 rounded-DEFAULT bg-[#141414] border border-[#222222]" data-price="9.50" data-qty="0">
+<div class="min-w-0 flex-1"><h4 class="font-headline-sm text-headline-sm text-on-primary-container leading-snug">Ajoarriero Kazolatxoa</h4></div>
+<div class="flex flex-col items-end gap-2 shrink-0"><span class="price-single font-label-md text-label-md font-bold text-primary-container">9,50 €</span><div class="action-slot"><button class="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-secondary-container active:scale-95 transition-all" onclick="addItem(this)" type="button">+ Gehitu</button></div></div>
+</article>
+<article class="menu-item flex items-center justify-between gap-4 p-4 rounded-DEFAULT bg-[#141414] border border-[#222222]" data-price="10.00" data-qty="0">
+<div class="min-w-0 flex-1"><h4 class="font-headline-sm text-headline-sm text-on-primary-container leading-snug">Ajoarriero Kazolatxoa + Arrautzarekin</h4></div>
+<div class="flex flex-col items-end gap-2 shrink-0"><span class="price-single font-label-md text-label-md font-bold text-primary-container">10,00 €</span><div class="action-slot"><button class="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-secondary-container active:scale-95 transition-all" onclick="addItem(this)" type="button">+ Gehitu</button></div></div>
+</article>
+</div>
+</section>
+<!-- Category 3: ENTSALADAK -->
+<section class="scroll-mt-32 mb-10" id="entsaladak">
+<div class="flex items-baseline justify-between mb-3 border-b border-[#222222] pb-2">
+<h3 class="font-headline-md text-headline-md uppercase tracking-tight text-on-primary-container">Entsaladak</h3>
+<span class="font-label-sm text-label-sm text-on-surface-variant">4 produktu</span>
+</div>
+<div class="space-y-2.5">
+<article class="menu-item flex items-center justify-between gap-4 p-4 rounded-DEFAULT bg-[#141414] border border-[#222222]" data-price="9.00" data-qty="0">
+<div class="min-w-0 flex-1">
+<h4 class="font-headline-sm text-headline-sm text-on-primary-container leading-snug">Mistoa</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Letxuga, tomatea, tipula, atuna, arrautza, zainzuriak.</p>
+</div>
+<div class="flex flex-col items-end gap-2 shrink-0"><span class="price-single font-label-md text-label-md font-bold text-primary-container">9,00 €</span><div class="action-slot"><button class="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-secondary-container active:scale-95 transition-all" onclick="addItem(this)" type="button">+ Gehitu</button></div></div>
+</article>
+<article class="menu-item flex items-center justify-between gap-4 p-4 rounded-DEFAULT bg-[#141414] border border-[#222222]" data-price="9.00" data-qty="0">
+<div class="min-w-0 flex-1">
+<h4 class="font-headline-sm text-headline-sm text-on-primary-container leading-snug">Begetarianoa</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Letxugak, aza gorria, soja orratza, ogi puskera, arto gozoa, garagardo legamia, sagar ozpina.</p>
+</div>
+<div class="flex flex-col items-end gap-2 shrink-0"><span class="price-single font-label-md text-label-md font-bold text-primary-container">9,00 €</span><div class="action-slot"><button class="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-secondary-container active:scale-95 transition-all" onclick="addItem(this)" type="button">+ Gehitu</button></div></div>
+</article>
+<article class="menu-item flex items-center justify-between gap-4 p-4 rounded-DEFAULT bg-[#141414] border border-[#222222]" data-price="9.50" data-qty="0">
+<div class="min-w-0 flex-1">
+<h4 class="font-headline-sm text-headline-sm text-on-primary-container leading-snug">Pasta</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Barazki kiribilak, yorkeko urdaiazpikoa, emmental gazta, anana, arrautza egosia, mostaza ozpin-olioa.</p>
+</div>
+<div class="flex flex-col items-end gap-2 shrink-0"><span class="price-single font-label-md text-label-md font-bold text-primary-container">9,50 €</span><div class="action-slot"><button class="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-secondary-container active:scale-95 transition-all" onclick="addItem(this)" type="button">+ Gehitu</button></div></div>
+</article>
+<article class="menu-item flex items-center justify-between gap-4 p-4 rounded-DEFAULT bg-[#141414] border border-[#222222]" data-price="10.00" data-qty="0">
+<div class="min-w-0 flex-1">
+<h4 class="font-headline-sm text-headline-sm text-on-primary-container leading-snug">Cesar Mesón</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Haritz-hosto uraza, cherry tomateak, ogi-txigorkiak, oilasko kispetak, parmesano gazta eta Cesar saltsa.</p>
+</div>
+<div class="flex flex-col items-end gap-2 shrink-0"><span class="price-single font-label-md text-label-md font-bold text-primary-container">10,00 €</span><div class="action-slot"><button class="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-secondary-container active:scale-95 transition-all" onclick="addItem(this)" type="button">+ Gehitu</button></div></div>
+</article>
+</div>
+</section>
+<!-- Category 4: BOKATAK -->
+<section class="scroll-mt-32 mb-10" id="bokatak"><div class="flex items-baseline justify-between mb-3 border-b border-[#222222] pb-2"><h3 class="font-headline-md text-headline-md uppercase tracking-tight text-on-primary-container">Bokatak</h3><span class="font-label-sm text-label-sm text-on-surface-variant">Osoa / Erdia</span></div><h4 class="font-label-bilingual text-label-bilingual text-primary-container uppercase tracking-widest mt-4 mb-2.5">Tortilak</h4><div class="space-y-2.5 mb-6"><article class="menu-item flex flex-col gap-3 p-4 rounded-DEFAULT bg-[#141414] border border-primary-container/60" data-price="7.00" data-price-erdia="5.50" data-qty="0"><div class="min-w-0 flex-1"><h5 class="font-headline-sm text-headline-sm text-on-primary-container leading-snug">01. Urdaiazpikoa</h5></div><div class="flex flex-wrap items-center justify-between gap-2"><div class="flex flex-wrap items-center gap-2"><button class="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-secondary-container active:scale-95 transition-all" onclick="const c=this.closest('.menu-item');const t=c.querySelector('h4,h5').textContent.trim()+' (Erdia)';const p=parseFloat(c.dataset.priceErdia||c.dataset.price||'0');const o=getOrder();const e=o.find(x=&gt;x.name===t);if(e){e.qty+=1;e.price=p;}else{o.push({name:t,price:p,qty:1});}saveOrder(o);recalcOrder();" type="button">+ Erdia · <span class="price-erdia font-bold">5,50 €</span></button><button class="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-secondary-container active:scale-95 transition-all" onclick="const c=this.closest('.menu-item');const t=c.querySelector('h4,h5').textContent.trim()+' (Osoa)';const p=parseFloat(c.dataset.price||'0');const o=getOrder();const e=o.find(x=&gt;x.name===t);if(e){e.qty+=1;e.price=p;}else{o.push({name:t,price:p,qty:1});}saveOrder(o);recalcOrder();" type="button">+ Osoa · <span class="price-osoa font-bold">7,00 €</span></button></div></div></article><article class="menu-item flex flex-col gap-3 p-4 rounded-DEFAULT bg-[#141414] border border-[#222222]" data-price="7.00" data-price-erdia="5.50" data-qty="0"><div class="min-w-0 flex-1"><h5 class="font-headline-sm text-headline-sm text-on-primary-container leading-snug">02. Urdaiazpikoa, Gazta</h5></div><div class="flex flex-wrap items-center justify-between gap-2"><div class="flex flex-wrap items-center gap-2"><button class="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-secondary-container active:scale-95 transition-all" onclick="const c=this.closest('.menu-item');const t=c.querySelector('h4,h5').textContent.trim()+' (Erdia)';const p=parseFloat(c.dataset.priceErdia||c.dataset.price||'0');const o=getOrder();const e=o.find(x=&gt;x.name===t);if(e){e.qty+=1;e.price=p;}else{o.push({name:t,price:p,qty:1});}saveOrder(o);recalcOrder();" type="button">+ Erdia · <span class="price-erdia font-bold">5,50 €</span></button><button class="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-secondary-container active:scale-95 transition-all" onclick="const c=this.closest('.menu-item');const t=c.querySelector('h4,h5').textContent.trim()+' (Osoa)';const p=parseFloat(c.dataset.price||'0');const o=getOrder();const e=o.find(x=&gt;x.name===t);if(e){e.qty+=1;e.price=p;}else{o.push({name:t,price:p,qty:1});}saveOrder(o);recalcOrder();" type="button">+ Osoa · <span class="price-osoa font-bold">7,00 €</span></button></div></div></article><article class="menu-item flex flex-col gap-3 p-4 rounded-DEFAULT bg-[#141414] border border-[#222222]" data-price="7.00" data-price-erdia="5.50" data-qty="0"><div class="min-w-0 flex-1"><h5 class="font-headline-sm text-headline-sm text-on-primary-container leading-snug">03. York Urdaiazpikoa</h5></div><div class="flex flex-wrap items-center justify-between gap-2"><div class="flex flex-wrap items-center gap-2"><button class="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-secondary-container active:scale-95 transition-all" onclick="const c=this.closest('.menu-item');const t=c.querySelector('h4,h5').textContent.trim()+' (Erdia)';const p=parseFloat(c.dataset.priceErdia||c.dataset.price||'0');const o=getOrder();const e=o.find(x=&gt;x.name===t);if(e){e.qty+=1;e.price=p;}else{o.push({name:t,price:p,qty:1});}saveOrder(o);recalcOrder();" type="button">+ Erdia · <span class="price-erdia font-bold">5,50 €</span></button><button class="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-secondary-container active:scale-95 transition-all" onclick="const c=this.closest('.menu-item');const t=c.querySelector('h4,h5').textContent.trim()+' (Osoa)';const p=parseFloat(c.dataset.price||'0');const o=getOrder();const e=o.find(x=&gt;x.name===t);if(e){e.qty+=1;e.price=p;}else{o.push({name:t,price:p,qty:1});}saveOrder(o);recalcOrder();" type="button">+ Osoa · <span class="price-osoa font-bold">7,00 €</span></button></div></div></article><article class="menu-item flex flex-col gap-3 p-4 rounded-DEFAULT bg-[#141414] border border-[#222222]" data-price="7.00" data-price-erdia="5.50" data-qty="0"><div class="min-w-0 flex-1"><h5 class="font-headline-sm text-headline-sm text-on-primary-container leading-snug">04. Gazta</h5></div><div class="flex flex-wrap items-center justify-between gap-2"><div class="flex flex-wrap items-center gap-2"><button class="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-secondary-container active:scale-95 transition-all" onclick="const c=this.closest('.menu-item');const t=c.querySelector('h4,h5').textContent.trim()+' (Erdia)';const p=parseFloat(c.dataset.priceErdia||c.dataset.price||'0');const o=getOrder();const e=o.find(x=&gt;x.name===t);if(e){e.qty+=1;e.price=p;}else{o.push({name:t,price:p,qty:1});}saveOrder(o);recalcOrder();" type="button">+ Erdia · <span class="price-erdia font-bold">5,50 €</span></button><button class="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-secondary-container active:scale-95 transition-all" onclick="const c=this.closest('.menu-item');const t=c.querySelector('h4,h5').textContent.trim()+' (Osoa)';const p=parseFloat(c.dataset.price||'0');const o=getOrder();const e=o.find(x=&gt;x.name===t);if(e){e.qty+=1;e.price=p;}else{o.push({name:t,price:p,qty:1});}saveOrder(o);recalcOrder();" type="button">+ Osoa · <span class="price-osoa font-bold">7,00 €</span></button></div></div></article><article class="menu-item flex flex-col gap-3 p-4 rounded-DEFAULT bg-[#141414] border border-[#222222]" data-price="7.00" data-price-erdia="5.50" data-qty="0"><div class="min-w-0 flex-1"><h5 class="font-headline-sm text-headline-sm text-on-primary-container leading-snug">05. Roquefort Gazta</h5></div><div class="flex flex-wrap items-center justify-between gap-2"><div class="flex flex-wrap items-center gap-2"><button class="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-secondary-container active:scale-95 transition-all" onclick="const c=this.closest('.menu-item');const t=c.querySelector('h4,h5').textContent.trim()+' (Erdia)';const p=parseFloat(c.dataset.priceErdia||c.dataset.price||'0');const o=getOrder();const e=o.find(x=&gt;x.name===t);if(e){e.qty+=1;e.price=p;}else{o.push({name:t,price:p,qty:1});}saveOrder(o);recalcOrder();" type="button">+ Erdia · <span class="price-erdia font-bold">5,50 €</span></button><button class="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-secondary-container active:scale-95 transition-all" onclick="const c=this.closest('.menu-item');const t=c.querySelector('h4,h5').textContent.trim()+' (Osoa)';const p=parseFloat(c.dataset.price||'0');const o=getOrder();const e=o.find(x=&gt;x.name===t);if(e){e.qty+=1;e.price=p;}else{o.push({name:t,price:p,qty:1});}saveOrder(o);recalcOrder();" type="button">+ Osoa · <span class="price-osoa font-bold">7,00 €</span></button></div></div></article><article class="menu-item flex flex-col gap-3 p-4 rounded-DEFAULT bg-[#141414] border border-[#222222]" data-price="7.00" data-price-erdia="5.50" data-qty="0"><div class="min-w-0 flex-1"><h5 class="font-headline-sm text-headline-sm text-on-primary-container leading-snug">06. Mendizale</h5></div><div class="flex flex-wrap items-center justify-between gap-2"><div class="flex flex-wrap items-center gap-2"><button class="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-secondary-container active:scale-95 transition-all" onclick="const c=this.closest('.menu-item');const t=c.querySelector('h4,h5').textContent.trim()+' (Erdia)';const p=parseFloat(c.dataset.priceErdia||c.dataset.price||'0');const o=getOrder();const e=o.find(x=&gt;x.name===t);if(e){e.qty+=1;e.price=p;}else{o.push({name:t,price:p,qty:1});}saveOrder(o);recalcOrder();" type="button">+ Erdia · <span class="price-erdia font-bold">5,50 €</span></button><button class="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-secondary-container active:scale-95 transition-all" onclick="const c=this.closest('.menu-item');const t=c.querySelector('h4,h5').textContent.trim()+' (Osoa)';const p=parseFloat(c.dataset.price||'0');const o=getOrder();const e=o.find(x=&gt;x.name===t);if(e){e.qty+=1;e.price=p;}else{o.push({name:t,price:p,qty:1});}saveOrder(o);recalcOrder();" type="button">+ Osoa · <span class="price-osoa font-bold">7,00 €</span></button></div></div></article><article class="menu-item flex flex-col gap-3 p-4 rounded-DEFAULT bg-[#141414] border border-[#222222]" data-price="7.00" data-price-erdia="5.50" data-qty="0"><div class="min-w-0 flex-1"><h5 class="font-headline-sm text-headline-sm text-on-primary-container leading-snug">07. Atuna, tipula</h5></div><div class="flex flex-wrap items-center justify-between gap-2"><div class="flex flex-wrap items-center gap-2"><button class="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-secondary-container active:scale-95 transition-all" onclick="const c=this.closest('.menu-item');const t=c.querySelector('h4,h5').textContent.trim()+' (Erdia)';const p=parseFloat(c.dataset.priceErdia||c.dataset.price||'0');const o=getOrder();const e=o.find(x=&gt;x.name===t);if(e){e.qty+=1;e.price=p;}else{o.push({name:t,price:p,qty:1});}saveOrder(o);recalcOrder();" type="button">+ Erdia · <span class="price-erdia font-bold">5,50 €</span></button><button class="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-secondary-container active:scale-95 transition-all" onclick="const c=this.closest('.menu-item');const t=c.querySelector('h4,h5').textContent.trim()+' (Osoa)';const p=parseFloat(c.dataset.price||'0');const o=getOrder();const e=o.find(x=&gt;x.name===t);if(e){e.qty+=1;e.price=p;}else{o.push({name:t,price:p,qty:1});}saveOrder(o);recalcOrder();" type="button">+ Osoa · <span class="price-osoa font-bold">7,00 €</span></button></div></div></article><article class="menu-item flex flex-col gap-3 p-4 rounded-DEFAULT bg-[#141414] border border-[#222222]" data-price="7.00" data-price-erdia="5.50" data-qty="0"><div class="min-w-0 flex-1"><h5 class="font-headline-sm text-headline-sm text-on-primary-container leading-snug">08. Atuna, zainzuriak</h5></div><div class="flex flex-wrap items-center justify-between gap-2"><div class="flex flex-wrap items-center gap-2"><button class="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-secondary-container active:scale-95 transition-all" onclick="const c=this.closest('.menu-item');const t=c.querySelector('h4,h5').textContent.trim()+' (Erdia)';const p=parseFloat(c.dataset.priceErdia||c.dataset.price||'0');const o=getOrder();const e=o.find(x=&gt;x.name===t);if(e){e.qty+=1;e.price=p;}else{o.push({name:t,price:p,qty:1});}saveOrder(o);recalcOrder();" type="button">+ Erdia · <span class="price-erdia font-bold">5,50 €</span></button><button class="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-secondary-container active:scale-95 transition-all" onclick="const c=this.closest('.menu-item');const t=c.querySelector('h4,h5').textContent.trim()+' (Osoa)';const p=parseFloat(c.dataset.price||'0');const o=getOrder();const e=o.find(x=&gt;x.name===t);if(e){e.qty+=1;e.price=p;}else{o.push({name:t,price:p,qty:1});}saveOrder(o);recalcOrder();" type="button">+ Osoa · <span class="price-osoa font-bold">7,00 €</span></button></div></div></article><article class="menu-item flex flex-col gap-3 p-4 rounded-DEFAULT bg-[#141414] border border-[#222222]" data-price="7.50" data-price-erdia="6.00" data-qty="0"><div class="min-w-0 flex-1"><h5 class="font-headline-sm text-headline-sm text-on-primary-container leading-snug">09. Izkira eta gulak</h5></div><div class="flex flex-wrap items-center justify-between gap-2"><div class="flex flex-wrap items-center gap-2"><button class="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-secondary-container active:scale-95 transition-all" onclick="const c=this.closest('.menu-item');const t=c.querySelector('h4,h5').textContent.trim()+' (Erdia)';const p=parseFloat(c.dataset.priceErdia||c.dataset.price||'0');const o=getOrder();const e=o.find(x=&gt;x.name===t);if(e){e.qty+=1;e.price=p;}else{o.push({name:t,price:p,qty:1});}saveOrder(o);recalcOrder();" type="button">+ Erdia · <span class="price-erdia font-bold">6,00 €</span></button><button class="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-secondary-container active:scale-95 transition-all" onclick="const c=this.closest('.menu-item');const t=c.querySelector('h4,h5').textContent.trim()+' (Osoa)';const p=parseFloat(c.dataset.price||'0');const o=getOrder();const e=o.find(x=&gt;x.name===t);if(e){e.qty+=1;e.price=p;}else{o.push({name:t,price:p,qty:1});}saveOrder(o);recalcOrder();" type="button">+ Osoa · <span class="price-osoa font-bold">7,50 €</span></button></div></div></article><article class="menu-item flex flex-col gap-3 p-4 rounded-DEFAULT bg-[#141414] border border-[#222222]" data-price="7.00" data-price-erdia="5.50" data-qty="0"><div class="min-w-0 flex-1"><h5 class="font-headline-sm text-headline-sm text-on-primary-container leading-snug">10. Ziazerba, gazta</h5></div><div class="flex flex-wrap items-center justify-between gap-2"><div class="flex flex-wrap items-center gap-2"><button class="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-secondary-container active:scale-95 transition-all" onclick="const c=this.closest('.menu-item');const t=c.querySelector('h4,h5').textContent.trim()+' (Erdia)';const p=parseFloat(c.dataset.priceErdia||c.dataset.price||'0');const o=getOrder();const e=o.find(x=&gt;x.name===t);if(e){e.qty+=1;e.price=p;}else{o.push({name:t,price:p,qty:1});}saveOrder(o);recalcOrder();" type="button">+ Erdia · <span class="price-erdia font-bold">5,50 €</span></button><button class="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-secondary-container active:scale-95 transition-all" onclick="const c=this.closest('.menu-item');const t=c.querySelector('h4,h5').textContent.trim()+' (Osoa)';const p=parseFloat(c.dataset.price||'0');const o=getOrder();const e=o.find(x=&gt;x.name===t);if(e){e.qty+=1;e.price=p;}else{o.push({name:t,price:p,qty:1});}saveOrder(o);recalcOrder();" type="button">+ Osoa · <span class="price-osoa font-bold">7,00 €</span></button></div></div></article><article class="menu-item flex flex-col gap-3 p-4 rounded-DEFAULT bg-[#141414] border border-[#222222]" data-price="7.50" data-price-erdia="6.00" data-qty="0"><div class="min-w-0 flex-1"><h5 class="font-headline-sm text-headline-sm text-on-primary-container leading-snug">11. Ziazerba, izkira, begetala</h5></div><div class="flex flex-wrap items-center justify-between gap-2"><div class="flex flex-wrap items-center gap-2"><button class="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-secondary-container active:scale-95 transition-all" onclick="const c=this.closest('.menu-item');const t=c.querySelector('h4,h5').textContent.trim()+' (Erdia)';const p=parseFloat(c.dataset.priceErdia||c.dataset.price||'0');const o=getOrder();const e=o.find(x=&gt;x.name===t);if(e){e.qty+=1;e.price=p;}else{o.push({name:t,price:p,qty:1});}saveOrder(o);recalcOrder();" type="button">+ Erdia · <span class="price-erdia font-bold">6,00 €</span></button><button class="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-secondary-container active:scale-95 transition-all" onclick="const c=this.closest('.menu-item');const t=c.querySelector('h4,h5').textContent.trim()+' (Osoa)';const p=parseFloat(c.dataset.price||'0');const o=getOrder();const e=o.find(x=&gt;x.name===t);if(e){e.qty+=1;e.price=p;}else{o.push({name:t,price:p,qty:1});}saveOrder(o);recalcOrder();" type="button">+ Osoa · <span class="price-osoa font-bold">7,50 €</span></button></div></div></article><article class="menu-item flex flex-col gap-3 p-4 rounded-DEFAULT bg-[#141414] border border-[#222222]" data-price="7.50" data-price-erdia="6.00" data-qty="0"><div class="min-w-0 flex-1"><h5 class="font-headline-sm text-headline-sm text-on-primary-container leading-snug">12. Izkira, baratxuri bizia</h5></div><div class="flex flex-wrap items-center justify-between gap-2"><div class="flex flex-wrap items-center gap-2"><button class="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-secondary-container active:scale-95 transition-all" onclick="const c=this.closest('.menu-item');const t=c.querySelector('h4,h5').textContent.trim()+' (Erdia)';const p=parseFloat(c.dataset.priceErdia||c.dataset.price||'0');const o=getOrder();const e=o.find(x=&gt;x.name===t);if(e){e.qty+=1;e.price=p;}else{o.push({name:t,price:p,qty:1});}saveOrder(o);recalcOrder();" type="button">+ Erdia · <span class="price-erdia font-bold">6,00 €</span></button><button class="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-secondary-container active:scale-95 transition-all" onclick="const c=this.closest('.menu-item');const t=c.querySelector('h4,h5').textContent.trim()+' (Osoa)';const p=parseFloat(c.dataset.price||'0');const o=getOrder();const e=o.find(x=&gt;x.name===t);if(e){e.qty+=1;e.price=p;}else{o.push({name:t,price:p,qty:1});}saveOrder(o);recalcOrder();" type="button">+ Osoa · <span class="price-osoa font-bold">7,50 €</span></button></div></div></article><article class="menu-item flex flex-col gap-3 p-4 rounded-DEFAULT bg-[#141414] border border-[#222222]" data-price="7.50" data-price-erdia="6.00" data-qty="0"><div class="min-w-0 flex-1"><h5 class="font-headline-sm text-headline-sm text-on-primary-container leading-snug">13. Izkira, begetala</h5></div><div class="flex flex-wrap items-center justify-between gap-2"><div class="flex flex-wrap items-center gap-2"><button class="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-secondary-container active:scale-95 transition-all" onclick="const c=this.closest('.menu-item');const t=c.querySelector('h4,h5').textContent.trim()+' (Erdia)';const p=parseFloat(c.dataset.priceErdia||c.dataset.price||'0');const o=getOrder();const e=o.find(x=&gt;x.name===t);if(e){e.qty+=1;e.price=p;}else{o.push({name:t,price:p,qty:1});}saveOrder(o);recalcOrder();" type="button">+ Erdia · <span class="price-erdia font-bold">6,00 €</span></button><button class="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-secondary-container active:scale-95 transition-all" onclick="const c=this.closest('.menu-item');const t=c.querySelector('h4,h5').textContent.trim()+' (Osoa)';const p=parseFloat(c.dataset.price||'0');const o=getOrder();const e=o.find(x=&gt;x.name===t);if(e){e.qty+=1;e.price=p;}else{o.push({name:t,price:p,qty:1});}saveOrder(o);recalcOrder();" type="button">+ Osoa · <span class="price-osoa font-bold">7,50 €</span></button></div></div></article><article class="menu-item flex flex-col gap-3 p-4 rounded-DEFAULT bg-[#141414] border border-[#222222]" data-price="7.00" data-price-erdia="5.50" data-qty="0"><div class="min-w-0 flex-1"><h5 class="font-headline-sm text-headline-sm text-on-primary-container leading-snug">14. Kukubitxo, tipula, gazta</h5></div><div class="flex flex-wrap items-center justify-between gap-2"><div class="flex flex-wrap items-center gap-2"><button class="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-secondary-container active:scale-95 transition-all" onclick="const c=this.closest('.menu-item');const t=c.querySelector('h4,h5').textContent.trim()+' (Erdia)';const p=parseFloat(c.dataset.priceErdia||c.dataset.price||'0');const o=getOrder();const e=o.find(x=&gt;x.name===t);if(e){e.qty+=1;e.price=p;}else{o.push({name:t,price:p,qty:1});}saveOrder(o);recalcOrder();" type="button">+ Erdia · <span class="price-erdia font-bold">5,50 €</span></button><button class="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-secondary-container active:scale-95 transition-all" onclick="const c=this.closest('.menu-item');const t=c.querySelector('h4,h5').textContent.trim()+' (Osoa)';const p=parseFloat(c.dataset.price||'0');const o=getOrder();const e=o.find(x=&gt;x.name===t);if(e){e.qty+=1;e.price=p;}else{o.push({name:t,price:p,qty:1});}saveOrder(o);recalcOrder();" type="button">+ Osoa · <span class="price-osoa font-bold">7,00 €</span></button></div></div></article><article class="menu-item flex flex-col gap-3 p-4 rounded-DEFAULT bg-[#141414] border border-[#222222]" data-price="7.00" data-price-erdia="5.50" data-qty="0"><div class="min-w-0 flex-1"><h5 class="font-headline-sm text-headline-sm text-on-primary-container leading-snug">15. Patata + urdaiazpiko xerra</h5></div><div class="flex flex-wrap items-center justify-between gap-2"><div class="flex flex-wrap items-center gap-2"><button class="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-secondary-container active:scale-95 transition-all" onclick="const c=this.closest('.menu-item');const t=c.querySelector('h4,h5').textContent.trim()+' (Erdia)';const p=parseFloat(c.dataset.priceErdia||c.dataset.price||'0');const o=getOrder();const e=o.find(x=&gt;x.name===t);if(e){e.qty+=1;e.price=p;}else{o.push({name:t,price:p,qty:1});}saveOrder(o);recalcOrder();" type="button">+ Erdia · <span class="price-erdia font-bold">5,50 €</span></button><button class="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-secondary-container active:scale-95 transition-all" onclick="const c=this.closest('.menu-item');const t=c.querySelector('h4,h5').textContent.trim()+' (Osoa)';const p=parseFloat(c.dataset.price||'0');const o=getOrder();const e=o.find(x=&gt;x.name===t);if(e){e.qty+=1;e.price=p;}else{o.push({name:t,price:p,qty:1});}saveOrder(o);recalcOrder();" type="button">+ Osoa · <span class="price-osoa font-bold">7,00 €</span></button></div></div></article><article class="menu-item flex flex-col gap-3 p-4 rounded-DEFAULT bg-[#141414] border border-[#222222]" data-price="7.00" data-price-erdia="5.50" data-qty="0"><div class="min-w-0 flex-1"><h5 class="font-headline-sm text-headline-sm text-on-primary-container leading-snug">16. Patata-tortilla txakarekin</h5></div><div class="flex flex-wrap items-center justify-between gap-2"><div class="flex flex-wrap items-center gap-2"><button class="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-secondary-container active:scale-95 transition-all" onclick="const c=this.closest('.menu-item');const t=c.querySelector('h4,h5').textContent.trim()+' (Erdia)';const p=parseFloat(c.dataset.priceErdia||c.dataset.price||'0');const o=getOrder();const e=o.find(x=&gt;x.name===t);if(e){e.qty+=1;e.price=p;}else{o.push({name:t,price:p,qty:1});}saveOrder(o);recalcOrder();" type="button">+ Erdia · <span class="price-erdia font-bold">5,50 €</span></button><button class="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-secondary-container active:scale-95 transition-all" onclick="const c=this.closest('.menu-item');const t=c.querySelector('h4,h5').textContent.trim()+' (Osoa)';const p=parseFloat(c.dataset.price||'0');const o=getOrder();const e=o.find(x=&gt;x.name===t);if(e){e.qty+=1;e.price=p;}else{o.push({name:t,price:p,qty:1});}saveOrder(o);recalcOrder();" type="button">+ Osoa · <span class="price-osoa font-bold">7,00 €</span></button></div></div></article><article class="menu-item flex flex-col gap-3 p-4 rounded-DEFAULT bg-[#141414] border border-[#222222]" data-price="7.00" data-price-erdia="5.50" data-qty="0"><div class="min-w-0 flex-1"><h5 class="font-headline-sm text-headline-sm text-on-primary-container leading-snug">17. Perretxikoak, urdaiazpikoa</h5></div><div class="flex flex-wrap items-center justify-between gap-2"><div class="flex flex-wrap items-center gap-2"><button class="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-secondary-container active:scale-95 transition-all" onclick="const c=this.closest('.menu-item');const t=c.querySelector('h4,h5').textContent.trim()+' (Erdia)';const p=parseFloat(c.dataset.priceErdia||c.dataset.price||'0');const o=getOrder();const e=o.find(x=&gt;x.name===t);if(e){e.qty+=1;e.price=p;}else{o.push({name:t,price:p,qty:1});}saveOrder(o);recalcOrder();" type="button">+ Erdia · <span class="price-erdia font-bold">5,50 €</span></button><button class="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-secondary-container active:scale-95 transition-all" onclick="const c=this.closest('.menu-item');const t=c.querySelector('h4,h5').textContent.trim()+' (Osoa)';const p=parseFloat(c.dataset.price||'0');const o=getOrder();const e=o.find(x=&gt;x.name===t);if(e){e.qty+=1;e.price=p;}else{o.push({name:t,price:p,qty:1});}saveOrder(o);recalcOrder();" type="button">+ Osoa · <span class="price-osoa font-bold">7,00 €</span></button></div></div></article><article class="menu-item flex flex-col gap-3 p-4 rounded-DEFAULT bg-[#141414] border border-[#222222]" data-price="7.00" data-price-erdia="5.50" data-qty="0"><div class="min-w-0 flex-1"><h5 class="font-headline-sm text-headline-sm text-on-primary-container leading-snug">19. Tipula, gazta</h5></div><div class="flex flex-wrap items-center justify-between gap-2"><div class="flex flex-wrap items-center gap-2"><button class="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-secondary-container active:scale-95 transition-all" onclick="const c=this.closest('.menu-item');const t=c.querySelector('h4,h5').textContent.trim()+' (Erdia)';const p=parseFloat(c.dataset.priceErdia||c.dataset.price||'0');const o=getOrder();const e=o.find(x=&gt;x.name===t);if(e){e.qty+=1;e.price=p;}else{o.push({name:t,price:p,qty:1});}saveOrder(o);recalcOrder();" type="button">+ Erdia · <span class="price-erdia font-bold">5,50 €</span></button><button class="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-secondary-container active:scale-95 transition-all" onclick="const c=this.closest('.menu-item');const t=c.querySelector('h4,h5').textContent.trim()+' (Osoa)';const p=parseFloat(c.dataset.price||'0');const o=getOrder();const e=o.find(x=&gt;x.name===t);if(e){e.qty+=1;e.price=p;}else{o.push({name:t,price:p,qty:1});}saveOrder(o);recalcOrder();" type="button">+ Osoa · <span class="price-osoa font-bold">7,00 €</span></button></div></div></article><article class="menu-item flex flex-col gap-3 p-4 rounded-DEFAULT bg-[#141414] border border-[#222222]" data-price="7.00" data-price-erdia="5.50" data-qty="0"><div class="min-w-0 flex-1"><h5 class="font-headline-sm text-headline-sm text-on-primary-container leading-snug">20. Ajoarrieroa</h5></div><div class="flex flex-wrap items-center justify-between gap-2"><div class="flex flex-wrap items-center gap-2"><button class="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-secondary-container active:scale-95 transition-all" onclick="const c=this.closest('.menu-item');const t=c.querySelector('h4,h5').textContent.trim()+' (Erdia)';const p=parseFloat(c.dataset.priceErdia||c.dataset.price||'0');const o=getOrder();const e=o.find(x=&gt;x.name===t);if(e){e.qty+=1;e.price=p;}else{o.push({name:t,price:p,qty:1});}saveOrder(o);recalcOrder();" type="button">+ Erdia · <span class="price-erdia font-bold">5,50 €</span></button><button class="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-secondary-container active:scale-95 transition-all" onclick="const c=this.closest('.menu-item');const t=c.querySelector('h4,h5').textContent.trim()+' (Osoa)';const p=parseFloat(c.dataset.price||'0');const o=getOrder();const e=o.find(x=&gt;x.name===t);if(e){e.qty+=1;e.price=p;}else{o.push({name:t,price:p,qty:1});}saveOrder(o);recalcOrder();" type="button">+ Osoa · <span class="price-osoa font-bold">7,00 €</span></button></div></div></article><article class="menu-item flex flex-col gap-3 p-4 rounded-DEFAULT bg-[#141414] border border-[#222222]" data-price="7.00" data-price-erdia="5.50" data-qty="0"><div class="min-w-0 flex-1"><h5 class="font-headline-sm text-headline-sm text-on-primary-container leading-snug">21. Txistorra</h5></div><div class="flex flex-wrap items-center justify-between gap-2"><div class="flex flex-wrap items-center gap-2"><button class="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-secondary-container active:scale-95 transition-all" onclick="const c=this.closest('.menu-item');const t=c.querySelector('h4,h5').textContent.trim()+' (Erdia)';const p=parseFloat(c.dataset.priceErdia||c.dataset.price||'0');const o=getOrder();const e=o.find(x=&gt;x.name===t);if(e){e.qty+=1;e.price=p;}else{o.push({name:t,price:p,qty:1});}saveOrder(o);recalcOrder();" type="button">+ Erdia · <span class="price-erdia font-bold">5,50 €</span></button><button class="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-secondary-container active:scale-95 transition-all" onclick="const c=this.closest('.menu-item');const t=c.querySelector('h4,h5').textContent.trim()+' (Osoa)';const p=parseFloat(c.dataset.price||'0');const o=getOrder();const e=o.find(x=&gt;x.name===t);if(e){e.qty+=1;e.price=p;}else{o.push({name:t,price:p,qty:1});}saveOrder(o);recalcOrder();" type="button">+ Osoa · <span class="price-osoa font-bold">7,00 €</span></button></div></div></article><article class="menu-item flex flex-col gap-3 p-4 rounded-DEFAULT bg-[#141414] border border-[#222222]" data-price="7.00" data-price-erdia="5.50" data-qty="0"><div class="min-w-0 flex-1"><h5 class="font-headline-sm text-headline-sm text-on-primary-container leading-snug">22. Frantsesa, begetala</h5></div><div class="flex flex-wrap items-center justify-between gap-2"><div class="flex flex-wrap items-center gap-2"><button class="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-secondary-container active:scale-95 transition-all" onclick="const c=this.closest('.menu-item');const t=c.querySelector('h4,h5').textContent.trim()+' (Erdia)';const p=parseFloat(c.dataset.priceErdia||c.dataset.price||'0');const o=getOrder();const e=o.find(x=&gt;x.name===t);if(e){e.qty+=1;e.price=p;}else{o.push({name:t,price:p,qty:1});}saveOrder(o);recalcOrder();" type="button">+ Erdia · <span class="price-erdia font-bold">5,50 €</span></button><button class="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-secondary-container active:scale-95 transition-all" onclick="const c=this.closest('.menu-item');const t=c.querySelector('h4,h5').textContent.trim()+' (Osoa)';const p=parseFloat(c.dataset.price||'0');const o=getOrder();const e=o.find(x=&gt;x.name===t);if(e){e.qty+=1;e.price=p;}else{o.push({name:t,price:p,qty:1});}saveOrder(o);recalcOrder();" type="button">+ Osoa · <span class="price-osoa font-bold">7,00 €</span></button></div></div></article></div><h4 class="font-label-bilingual text-label-bilingual text-primary-container uppercase tracking-widest mt-6 mb-2.5">Bestelakoak</h4><div class="space-y-2.5"><article class="menu-item flex flex-col gap-3 p-4 rounded-DEFAULT bg-[#141414] border border-[#222222]" data-price="8.00" data-price-erdia="6.50" data-qty="0"><div class="min-w-0 flex-1"><h5 class="font-headline-sm text-headline-sm text-on-primary-container leading-snug">23. Ajoarrieroa</h5></div><div class="flex flex-wrap items-center justify-between gap-2"><div class="flex flex-wrap items-center gap-2"><button class="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-secondary-container active:scale-95 transition-all" onclick="const c=this.closest('.menu-item');const t=c.querySelector('h4,h5').textContent.trim()+' (Erdia)';const p=parseFloat(c.dataset.priceErdia||c.dataset.price||'0');const o=getOrder();const e=o.find(x=&gt;x.name===t);if(e){e.qty+=1;e.price=p;}else{o.push({name:t,price:p,qty:1});}saveOrder(o);recalcOrder();" type="button">+ Erdia · <span class="price-erdia font-bold">6,50 €</span></button><button class="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-secondary-container active:scale-95 transition-all" onclick="const c=this.closest('.menu-item');const t=c.querySelector('h4,h5').textContent.trim()+' (Osoa)';const p=parseFloat(c.dataset.price||'0');const o=getOrder();const e=o.find(x=&gt;x.name===t);if(e){e.qty+=1;e.price=p;}else{o.push({name:t,price:p,qty:1});}saveOrder(o);recalcOrder();" type="button">+ Osoa · <span class="price-osoa font-bold">8,00 €</span></button></div></div></article><article class="menu-item flex flex-col gap-3 p-4 rounded-DEFAULT bg-[#141414] border border-[#222222]" data-price="7.00" data-price-erdia="5.00" data-qty="0"><div class="min-w-0 flex-1"><h5 class="font-headline-sm text-headline-sm text-on-primary-container leading-snug">24. Txistorra</h5></div><div class="flex flex-wrap items-center justify-between gap-2"><div class="flex flex-wrap items-center gap-2"><button class="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-secondary-container active:scale-95 transition-all" onclick="const c=this.closest('.menu-item');const t=c.querySelector('h4,h5').textContent.trim()+' (Erdia)';const p=parseFloat(c.dataset.priceErdia||c.dataset.price||'0');const o=getOrder();const e=o.find(x=&gt;x.name===t);if(e){e.qty+=1;e.price=p;}else{o.push({name:t,price:p,qty:1});}saveOrder(o);recalcOrder();" type="button">+ Erdia · <span class="price-erdia font-bold">5,00 €</span></button><button class="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-secondary-container active:scale-95 transition-all" onclick="const c=this.closest('.menu-item');const t=c.querySelector('h4,h5').textContent.trim()+' (Osoa)';const p=parseFloat(c.dataset.price||'0');const o=getOrder();const e=o.find(x=&gt;x.name===t);if(e){e.qty+=1;e.price=p;}else{o.push({name:t,price:p,qty:1});}saveOrder(o);recalcOrder();" type="button">+ Osoa · <span class="price-osoa font-bold">7,00 €</span></button></div></div></article><article class="menu-item flex flex-col gap-3 p-4 rounded-DEFAULT bg-[#141414] border border-[#222222]" data-price="7.00" data-price-erdia="5.50" data-qty="0"><div class="min-w-0 flex-1"><h5 class="font-headline-sm text-headline-sm text-on-primary-container leading-snug">25. Begetala</h5></div><div class="flex flex-wrap items-center justify-between gap-2"><div class="flex flex-wrap items-center gap-2"><button class="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-secondary-container active:scale-95 transition-all" onclick="const c=this.closest('.menu-item');const t=c.querySelector('h4,h5').textContent.trim()+' (Erdia)';const p=parseFloat(c.dataset.priceErdia||c.dataset.price||'0');const o=getOrder();const e=o.find(x=&gt;x.name===t);if(e){e.qty+=1;e.price=p;}else{o.push({name:t,price:p,qty:1});}saveOrder(o);recalcOrder();" type="button">+ Erdia · <span class="price-erdia font-bold">5,50 €</span></button><button class="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-secondary-container active:scale-95 transition-all" onclick="const c=this.closest('.menu-item');const t=c.querySelector('h4,h5').textContent.trim()+' (Osoa)';const p=parseFloat(c.dataset.price||'0');const o=getOrder();const e=o.find(x=&gt;x.name===t);if(e){e.qty+=1;e.price=p;}else{o.push({name:t,price:p,qty:1});}saveOrder(o);recalcOrder();" type="button">+ Osoa · <span class="price-osoa font-bold">7,00 €</span></button></div></div></article><article class="menu-item flex flex-col gap-3 p-4 rounded-DEFAULT bg-[#141414] border border-[#222222]" data-price="8.00" data-price-erdia="6.50" data-qty="0"><div class="min-w-0 flex-1"><h5 class="font-headline-sm text-headline-sm text-on-primary-container leading-snug">26. Solomoa, xingarra, york u., alioli</h5></div><div class="flex flex-wrap items-center justify-between gap-2"><div class="flex flex-wrap items-center gap-2"><button class="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-secondary-container active:scale-95 transition-all" onclick="const c=this.closest('.menu-item');const t=c.querySelector('h4,h5').textContent.trim()+' (Erdia)';const p=parseFloat(c.dataset.priceErdia||c.dataset.price||'0');const o=getOrder();const e=o.find(x=&gt;x.name===t);if(e){e.qty+=1;e.price=p;}else{o.push({name:t,price:p,qty:1});}saveOrder(o);recalcOrder();" type="button">+ Erdia · <span class="price-erdia font-bold">6,50 €</span></button><button class="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-secondary-container active:scale-95 transition-all" onclick="const c=this.closest('.menu-item');const t=c.querySelector('h4,h5').textContent.trim()+' (Osoa)';const p=parseFloat(c.dataset.price||'0');const o=getOrder();const e=o.find(x=&gt;x.name===t);if(e){e.qty+=1;e.price=p;}else{o.push({name:t,price:p,qty:1});}saveOrder(o);recalcOrder();" type="button">+ Osoa · <span class="price-osoa font-bold">8,00 €</span></button></div></div></article><article class="menu-item flex flex-col gap-3 p-4 rounded-DEFAULT bg-[#141414] border border-[#222222]" data-price="7.00" data-price-erdia="5.50" data-qty="0"><div class="min-w-0 flex-1"><h5 class="font-headline-sm text-headline-sm text-on-primary-container leading-snug">27. Solomoa, gazta</h5></div><div class="flex flex-wrap items-center justify-between gap-2"><div class="flex flex-wrap items-center gap-2"><button class="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-secondary-container active:scale-95 transition-all" onclick="const c=this.closest('.menu-item');const t=c.querySelector('h4,h5').textContent.trim()+' (Erdia)';const p=parseFloat(c.dataset.priceErdia||c.dataset.price||'0');const o=getOrder();const e=o.find(x=&gt;x.name===t);if(e){e.qty+=1;e.price=p;}else{o.push({name:t,price:p,qty:1});}saveOrder(o);recalcOrder();" type="button">+ Erdia · <span class="price-erdia font-bold">5,50 €</span></button><button class="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-secondary-container active:scale-95 transition-all" onclick="const c=this.closest('.menu-item');const t=c.querySelector('h4,h5').textContent.trim()+' (Osoa)';const p=parseFloat(c.dataset.price||'0');const o=getOrder();const e=o.find(x=&gt;x.name===t);if(e){e.qty+=1;e.price=p;}else{o.push({name:t,price:p,qty:1});}saveOrder(o);recalcOrder();" type="button">+ Osoa · <span class="price-osoa font-bold">7,00 €</span></button></div></div></article><article class="menu-item flex flex-col gap-3 p-4 rounded-DEFAULT bg-[#141414] border border-[#222222]" data-price="7.00" data-price-erdia="5.50" data-qty="0"><div class="min-w-0 flex-1"><h5 class="font-headline-sm text-headline-sm text-on-primary-container leading-snug">28. Solomoa, piper gorria</h5></div><div class="flex flex-wrap items-center justify-between gap-2"><div class="flex flex-wrap items-center gap-2"><button class="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-secondary-container active:scale-95 transition-all" onclick="const c=this.closest('.menu-item');const t=c.querySelector('h4,h5').textContent.trim()+' (Erdia)';const p=parseFloat(c.dataset.priceErdia||c.dataset.price||'0');const o=getOrder();const e=o.find(x=&gt;x.name===t);if(e){e.qty+=1;e.price=p;}else{o.push({name:t,price:p,qty:1});}saveOrder(o);recalcOrder();" type="button">+ Erdia · <span class="price-erdia font-bold">5,50 €</span></button><button class="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-secondary-container active:scale-95 transition-all" onclick="const c=this.closest('.menu-item');const t=c.querySelector('h4,h5').textContent.trim()+' (Osoa)';const p=parseFloat(c.dataset.price||'0');const o=getOrder();const e=o.find(x=&gt;x.name===t);if(e){e.qty+=1;e.price=p;}else{o.push({name:t,price:p,qty:1});}saveOrder(o);recalcOrder();" type="button">+ Osoa · <span class="price-osoa font-bold">7,00 €</span></button></div></div></article><article class="menu-item flex flex-col gap-3 p-4 rounded-DEFAULT bg-[#141414] border border-[#222222]" data-price="7.50" data-price-erdia="6.00" data-qty="0"><div class="min-w-0 flex-1"><h5 class="font-headline-sm text-headline-sm text-on-primary-container leading-snug">29. Solomoa, gazta, piperrak</h5></div><div class="flex flex-wrap items-center justify-between gap-2"><div class="flex flex-wrap items-center gap-2"><button class="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-secondary-container active:scale-95 transition-all" onclick="const c=this.closest('.menu-item');const t=c.querySelector('h4,h5').textContent.trim()+' (Erdia)';const p=parseFloat(c.dataset.priceErdia||c.dataset.price||'0');const o=getOrder();const e=o.find(x=&gt;x.name===t);if(e){e.qty+=1;e.price=p;}else{o.push({name:t,price:p,qty:1});}saveOrder(o);recalcOrder();" type="button">+ Erdia · <span class="price-erdia font-bold">6,00 €</span></button><button class="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-secondary-container active:scale-95 transition-all" onclick="const c=this.closest('.menu-item');const t=c.querySelector('h4,h5').textContent.trim()+' (Osoa)';const p=parseFloat(c.dataset.price||'0');const o=getOrder();const e=o.find(x=&gt;x.name===t);if(e){e.qty+=1;e.price=p;}else{o.push({name:t,price:p,qty:1});}saveOrder(o);recalcOrder();" type="button">+ Osoa · <span class="price-osoa font-bold">7,50 €</span></button></div></div></article><article class="menu-item flex flex-col gap-3 p-4 rounded-DEFAULT bg-[#141414] border border-[#222222]" data-price="7.50" data-price-erdia="6.00" data-qty="0"><div class="min-w-0 flex-1"><h5 class="font-headline-sm text-headline-sm text-on-primary-container leading-snug">30. Solomoa, gazta, begetala</h5></div><div class="flex flex-wrap items-center justify-between gap-2"><div class="flex flex-wrap items-center gap-2"><button class="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-secondary-container active:scale-95 transition-all" onclick="const c=this.closest('.menu-item');const t=c.querySelector('h4,h5').textContent.trim()+' (Erdia)';const p=parseFloat(c.dataset.priceErdia||c.dataset.price||'0');const o=getOrder();const e=o.find(x=&gt;x.name===t);if(e){e.qty+=1;e.price=p;}else{o.push({name:t,price:p,qty:1});}saveOrder(o);recalcOrder();" type="button">+ Erdia · <span class="price-erdia font-bold">6,00 €</span></button><button class="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-secondary-container active:scale-95 transition-all" onclick="const c=this.closest('.menu-item');const t=c.querySelector('h4,h5').textContent.trim()+' (Osoa)';const p=parseFloat(c.dataset.price||'0');const o=getOrder();const e=o.find(x=&gt;x.name===t);if(e){e.qty+=1;e.price=p;}else{o.push({name:t,price:p,qty:1});}saveOrder(o);recalcOrder();" type="button">+ Osoa · <span class="price-osoa font-bold">7,50 €</span></button></div></div></article><article class="menu-item flex flex-col gap-3 p-4 rounded-DEFAULT bg-[#141414] border border-[#222222]" data-price="7.50" data-price-erdia="6.00" data-qty="0"><div class="min-w-0 flex-1"><h5 class="font-headline-sm text-headline-sm text-on-primary-container leading-snug">31. Urdaiazpikoa, alberjinia, piperrak</h5></div><div class="flex flex-wrap items-center justify-between gap-2"><div class="flex flex-wrap items-center gap-2"><button class="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-secondary-container active:scale-95 transition-all" onclick="const c=this.closest('.menu-item');const t=c.querySelector('h4,h5').textContent.trim()+' (Erdia)';const p=parseFloat(c.dataset.priceErdia||c.dataset.price||'0');const o=getOrder();const e=o.find(x=&gt;x.name===t);if(e){e.qty+=1;e.price=p;}else{o.push({name:t,price:p,qty:1});}saveOrder(o);recalcOrder();" type="button">+ Erdia · <span class="price-erdia font-bold">6,00 €</span></button><button class="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-secondary-container active:scale-95 transition-all" onclick="const c=this.closest('.menu-item');const t=c.querySelector('h4,h5').textContent.trim()+' (Osoa)';const p=parseFloat(c.dataset.price||'0');const o=getOrder();const e=o.find(x=&gt;x.name===t);if(e){e.qty+=1;e.price=p;}else{o.push({name:t,price:p,qty:1});}saveOrder(o);recalcOrder();" type="button">+ Osoa · <span class="price-osoa font-bold">7,50 €</span></button></div></div></article><article class="menu-item flex flex-col gap-3 p-4 rounded-DEFAULT bg-[#141414] border border-[#222222]" data-price="7.00" data-price-erdia="5.50" data-qty="0"><div class="min-w-0 flex-1"><h5 class="font-headline-sm text-headline-sm text-on-primary-container leading-snug">32. Urdaiazpikoa, tomatea</h5></div><div class="flex flex-wrap items-center justify-between gap-2"><div class="flex flex-wrap items-center gap-2"><button class="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-secondary-container active:scale-95 transition-all" onclick="const c=this.closest('.menu-item');const t=c.querySelector('h4,h5').textContent.trim()+' (Erdia)';const p=parseFloat(c.dataset.priceErdia||c.dataset.price||'0');const o=getOrder();const e=o.find(x=&gt;x.name===t);if(e){e.qty+=1;e.price=p;}else{o.push({name:t,price:p,qty:1});}saveOrder(o);recalcOrder();" type="button">+ Erdia · <span class="price-erdia font-bold">5,50 €</span></button><button class="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-secondary-container active:scale-95 transition-all" onclick="const c=this.closest('.menu-item');const t=c.querySelector('h4,h5').textContent.trim()+' (Osoa)';const p=parseFloat(c.dataset.price||'0');const o=getOrder();const e=o.find(x=&gt;x.name===t);if(e){e.qty+=1;e.price=p;}else{o.push({name:t,price:p,qty:1});}saveOrder(o);recalcOrder();" type="button">+ Osoa · <span class="price-osoa font-bold">7,00 €</span></button></div></div></article><article class="menu-item flex flex-col gap-3 p-4 rounded-DEFAULT bg-[#141414] border border-[#222222]" data-price="7.50" data-price-erdia="6.00" data-qty="0"><div class="min-w-0 flex-1"><h5 class="font-headline-sm text-headline-sm text-on-primary-container leading-snug">33. Kamatxito</h5></div><div class="flex flex-wrap items-center justify-between gap-2"><div class="flex flex-wrap items-center gap-2"><button class="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-secondary-container active:scale-95 transition-all" onclick="const c=this.closest('.menu-item');const t=c.querySelector('h4,h5').textContent.trim()+' (Erdia)';const p=parseFloat(c.dataset.priceErdia||c.dataset.price||'0');const o=getOrder();const e=o.find(x=&gt;x.name===t);if(e){e.qty+=1;e.price=p;}else{o.push({name:t,price:p,qty:1});}saveOrder(o);recalcOrder();" type="button">+ Erdia · <span class="price-erdia font-bold">6,00 €</span></button><button class="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-secondary-container active:scale-95 transition-all" onclick="const c=this.closest('.menu-item');const t=c.querySelector('h4,h5').textContent.trim()+' (Osoa)';const p=parseFloat(c.dataset.price||'0');const o=getOrder();const e=o.find(x=&gt;x.name===t);if(e){e.qty+=1;e.price=p;}else{o.push({name:t,price:p,qty:1});}saveOrder(o);recalcOrder();" type="button">+ Osoa · <span class="price-osoa font-bold">7,50 €</span></button></div></div></article><article class="menu-item flex flex-col gap-3 p-4 rounded-DEFAULT bg-[#141414] border border-[#222222]" data-price="7.50" data-price-erdia="6.00" data-qty="0"><div class="min-w-0 flex-1"><h5 class="font-headline-sm text-headline-sm text-on-primary-container leading-snug">34. Urdaiazpikoa, gazta, piperrak</h5></div><div class="flex flex-wrap items-center justify-between gap-2"><div class="flex flex-wrap items-center gap-2"><button class="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-secondary-container active:scale-95 transition-all" onclick="const c=this.closest('.menu-item');const t=c.querySelector('h4,h5').textContent.trim()+' (Erdia)';const p=parseFloat(c.dataset.priceErdia||c.dataset.price||'0');const o=getOrder();const e=o.find(x=&gt;x.name===t);if(e){e.qty+=1;e.price=p;}else{o.push({name:t,price:p,qty:1});}saveOrder(o);recalcOrder();" type="button">+ Erdia · <span class="price-erdia font-bold">6,00 €</span></button><button class="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-secondary-container active:scale-95 transition-all" onclick="const c=this.closest('.menu-item');const t=c.querySelector('h4,h5').textContent.trim()+' (Osoa)';const p=parseFloat(c.dataset.price||'0');const o=getOrder();const e=o.find(x=&gt;x.name===t);if(e){e.qty+=1;e.price=p;}else{o.push({name:t,price:p,qty:1});}saveOrder(o);recalcOrder();" type="button">+ Osoa · <span class="price-osoa font-bold">7,50 €</span></button></div></div></article><article class="menu-item flex flex-col gap-3 p-4 rounded-DEFAULT bg-[#141414] border border-[#222222]" data-price="7.50" data-price-erdia="6.00" data-qty="0"><div class="min-w-0 flex-1"><h5 class="font-headline-sm text-headline-sm text-on-primary-container leading-snug">35. Urdaiazpikoa, kukubitxo, alioliarekin</h5></div><div class="flex flex-wrap items-center justify-between gap-2"><div class="flex flex-wrap items-center gap-2"><button class="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-secondary-container active:scale-95 transition-all" onclick="const c=this.closest('.menu-item');const t=c.querySelector('h4,h5').textContent.trim()+' (Erdia)';const p=parseFloat(c.dataset.priceErdia||c.dataset.price||'0');const o=getOrder();const e=o.find(x=&gt;x.name===t);if(e){e.qty+=1;e.price=p;}else{o.push({name:t,price:p,qty:1});}saveOrder(o);recalcOrder();" type="button">+ Erdia · <span class="price-erdia font-bold">6,00 €</span></button><button class="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-secondary-container active:scale-95 transition-all" onclick="const c=this.closest('.menu-item');const t=c.querySelector('h4,h5').textContent.trim()+' (Osoa)';const p=parseFloat(c.dataset.price||'0');const o=getOrder();const e=o.find(x=&gt;x.name===t);if(e){e.qty+=1;e.price=p;}else{o.push({name:t,price:p,qty:1});}saveOrder(o);recalcOrder();" type="button">+ Osoa · <span class="price-osoa font-bold">7,50 €</span></button></div></div></article><article class="menu-item flex flex-col gap-3 p-4 rounded-DEFAULT bg-[#141414] border border-[#222222]" data-price="7.00" data-price-erdia="5.50" data-qty="0"><div class="min-w-0 flex-1"><h5 class="font-headline-sm text-headline-sm text-on-primary-container leading-snug">36. Xingerra, gazta</h5></div><div class="flex flex-wrap items-center justify-between gap-2"><div class="flex flex-wrap items-center gap-2"><button class="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-secondary-container active:scale-95 transition-all" onclick="const c=this.closest('.menu-item');const t=c.querySelector('h4,h5').textContent.trim()+' (Erdia)';const p=parseFloat(c.dataset.priceErdia||c.dataset.price||'0');const o=getOrder();const e=o.find(x=&gt;x.name===t);if(e){e.qty+=1;e.price=p;}else{o.push({name:t,price:p,qty:1});}saveOrder(o);recalcOrder();" type="button">+ Erdia · <span class="price-erdia font-bold">5,50 €</span></button><button class="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-secondary-container active:scale-95 transition-all" onclick="const c=this.closest('.menu-item');const t=c.querySelector('h4,h5').textContent.trim()+' (Osoa)';const p=parseFloat(c.dataset.price||'0');const o=getOrder();const e=o.find(x=&gt;x.name===t);if(e){e.qty+=1;e.price=p;}else{o.push({name:t,price:p,qty:1});}saveOrder(o);recalcOrder();" type="button">+ Osoa · <span class="price-osoa font-bold">7,00 €</span></button></div></div></article><article class="menu-item flex flex-col gap-3 p-4 rounded-DEFAULT bg-[#141414] border border-[#222222]" data-price="7.50" data-price-erdia="6.00" data-qty="0"><div class="min-w-0 flex-1"><h5 class="font-headline-sm text-headline-sm text-on-primary-container leading-snug">37. Xingerra, gazta, piperrak</h5></div><div class="flex flex-wrap items-center justify-between gap-2"><div class="flex flex-wrap items-center gap-2"><button class="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-secondary-container active:scale-95 transition-all" onclick="const c=this.closest('.menu-item');const t=c.querySelector('h4,h5').textContent.trim()+' (Erdia)';const p=parseFloat(c.dataset.priceErdia||c.dataset.price||'0');const o=getOrder();const e=o.find(x=&gt;x.name===t);if(e){e.qty+=1;e.price=p;}else{o.push({name:t,price:p,qty:1});}saveOrder(o);recalcOrder();" type="button">+ Erdia · <span class="price-erdia font-bold">6,00 €</span></button><button class="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-secondary-container active:scale-95 transition-all" onclick="const c=this.closest('.menu-item');const t=c.querySelector('h4,h5').textContent.trim()+' (Osoa)';const p=parseFloat(c.dataset.price||'0');const o=getOrder();const e=o.find(x=&gt;x.name===t);if(e){e.qty+=1;e.price=p;}else{o.push({name:t,price:p,qty:1});}saveOrder(o);recalcOrder();" type="button">+ Osoa · <span class="price-osoa font-bold">7,50 €</span></button></div></div></article><article class="menu-item flex flex-col gap-3 p-4 rounded-DEFAULT bg-[#141414] border border-[#222222]" data-price="7.50" data-price-erdia="6.00" data-qty="0"><div class="min-w-0 flex-1"><h5 class="font-headline-sm text-headline-sm text-on-primary-container leading-snug">38. Balarkia, alioliarekin</h5></div><div class="flex flex-wrap items-center justify-between gap-2"><div class="flex flex-wrap items-center gap-2"><button class="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-secondary-container active:scale-95 transition-all" onclick="const c=this.closest('.menu-item');const t=c.querySelector('h4,h5').textContent.trim()+' (Erdia)';const p=parseFloat(c.dataset.priceErdia||c.dataset.price||'0');const o=getOrder();const e=o.find(x=&gt;x.name===t);if(e){e.qty+=1;e.price=p;}else{o.push({name:t,price:p,qty:1});}saveOrder(o);recalcOrder();" type="button">+ Erdia · <span class="price-erdia font-bold">6,00 €</span></button><button class="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-secondary-container active:scale-95 transition-all" onclick="const c=this.closest('.menu-item');const t=c.querySelector('h4,h5').textContent.trim()+' (Osoa)';const p=parseFloat(c.dataset.price||'0');const o=getOrder();const e=o.find(x=&gt;x.name===t);if(e){e.qty+=1;e.price=p;}else{o.push({name:t,price:p,qty:1});}saveOrder(o);recalcOrder();" type="button">+ Osoa · <span class="price-osoa font-bold">7,50 €</span></button></div></div></article><article class="menu-item flex flex-col gap-3 p-4 rounded-DEFAULT bg-[#141414] border border-[#222222]" data-price="7.50" data-price-erdia="6.00" data-qty="0"><div class="min-w-0 flex-1"><h5 class="font-headline-sm text-headline-sm text-on-primary-container leading-snug">39. Balarkia, gazta, piperrak</h5></div><div class="flex flex-wrap items-center justify-between gap-2"><div class="flex flex-wrap items-center gap-2"><button class="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-secondary-container active:scale-95 transition-all" onclick="const c=this.closest('.menu-item');const t=c.querySelector('h4,h5').textContent.trim()+' (Erdia)';const p=parseFloat(c.dataset.priceErdia||c.dataset.price||'0');const o=getOrder();const e=o.find(x=&gt;x.name===t);if(e){e.qty+=1;e.price=p;}else{o.push({name:t,price:p,qty:1});}saveOrder(o);recalcOrder();" type="button">+ Erdia · <span class="price-erdia font-bold">6,00 €</span></button><button class="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-secondary-container active:scale-95 transition-all" onclick="const c=this.closest('.menu-item');const t=c.querySelector('h4,h5').textContent.trim()+' (Osoa)';const p=parseFloat(c.dataset.price||'0');const o=getOrder();const e=o.find(x=&gt;x.name===t);if(e){e.qty+=1;e.price=p;}else{o.push({name:t,price:p,qty:1});}saveOrder(o);recalcOrder();" type="button">+ Osoa · <span class="price-osoa font-bold">7,50 €</span></button></div></div></article><article class="menu-item flex flex-col gap-3 p-4 rounded-DEFAULT bg-[#141414] border border-[#222222]" data-price="7.50" data-price-erdia="6.00" data-qty="0"><div class="min-w-0 flex-1"><h5 class="font-headline-sm text-headline-sm text-on-primary-container leading-snug">40. Balarkia, begetala</h5></div><div class="flex flex-wrap items-center justify-between gap-2"><div class="flex flex-wrap items-center gap-2"><button class="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-secondary-container active:scale-95 transition-all" onclick="const c=this.closest('.menu-item');const t=c.querySelector('h4,h5').textContent.trim()+' (Erdia)';const p=parseFloat(c.dataset.priceErdia||c.dataset.price||'0');const o=getOrder();const e=o.find(x=&gt;x.name===t);if(e){e.qty+=1;e.price=p;}else{o.push({name:t,price:p,qty:1});}saveOrder(o);recalcOrder();" type="button">+ Erdia · <span class="price-erdia font-bold">6,00 €</span></button><button class="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-secondary-container active:scale-95 transition-all" onclick="const c=this.closest('.menu-item');const t=c.querySelector('h4,h5').textContent.trim()+' (Osoa)';const p=parseFloat(c.dataset.price||'0');const o=getOrder();const e=o.find(x=&gt;x.name===t);if(e){e.qty+=1;e.price=p;}else{o.push({name:t,price:p,qty:1});}saveOrder(o);recalcOrder();" type="button">+ Osoa · <span class="price-osoa font-bold">7,50 €</span></button></div></div></article><article class="menu-item flex flex-col gap-3 p-4 rounded-DEFAULT bg-[#141414] border border-[#222222]" data-price="8.00" data-price-erdia="6.50" data-qty="0"><div class="min-w-0 flex-1"><h5 class="font-headline-sm text-headline-sm text-on-primary-container leading-snug">41. Rabak, begetala</h5></div><div class="flex flex-wrap items-center justify-between gap-2"><div class="flex flex-wrap items-center gap-2"><button class="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-secondary-container active:scale-95 transition-all" onclick="const c=this.closest('.menu-item');const t=c.querySelector('h4,h5').textContent.trim()+' (Erdia)';const p=parseFloat(c.dataset.priceErdia||c.dataset.price||'0');const o=getOrder();const e=o.find(x=&gt;x.name===t);if(e){e.qty+=1;e.price=p;}else{o.push({name:t,price:p,qty:1});}saveOrder(o);recalcOrder();" type="button">+ Erdia · <span class="price-erdia font-bold">6,50 €</span></button><button class="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-secondary-container active:scale-95 transition-all" onclick="const c=this.closest('.menu-item');const t=c.querySelector('h4,h5').textContent.trim()+' (Osoa)';const p=parseFloat(c.dataset.price||'0');const o=getOrder();const e=o.find(x=&gt;x.name===t);if(e){e.qty+=1;e.price=p;}else{o.push({name:t,price:p,qty:1});}saveOrder(o);recalcOrder();" type="button">+ Osoa · <span class="price-osoa font-bold">8,00 €</span></button></div></div></article><article class="menu-item flex flex-col gap-3 p-4 rounded-DEFAULT bg-[#141414] border border-[#222222]" data-price="8.00" data-price-erdia="6.00" data-qty="0"><div class="min-w-0 flex-1"><h5 class="font-headline-sm text-headline-sm text-on-primary-container leading-snug">42. P'al futbol</h5></div><div class="flex flex-wrap items-center justify-between gap-2"><div class="flex flex-wrap items-center gap-2"><button class="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-secondary-container active:scale-95 transition-all" onclick="const c=this.closest('.menu-item');const t=c.querySelector('h4,h5').textContent.trim()+' (Erdia)';const p=parseFloat(c.dataset.priceErdia||c.dataset.price||'0');const o=getOrder();const e=o.find(x=&gt;x.name===t);if(e){e.qty+=1;e.price=p;}else{o.push({name:t,price:p,qty:1});}saveOrder(o);recalcOrder();" type="button">+ Erdia · <span class="price-erdia font-bold">6,00 €</span></button><button class="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-secondary-container active:scale-95 transition-all" onclick="const c=this.closest('.menu-item');const t=c.querySelector('h4,h5').textContent.trim()+' (Osoa)';const p=parseFloat(c.dataset.price||'0');const o=getOrder();const e=o.find(x=&gt;x.name===t);if(e){e.qty+=1;e.price=p;}else{o.push({name:t,price:p,qty:1});}saveOrder(o);recalcOrder();" type="button">+ Osoa · <span class="price-osoa font-bold">8,00 €</span></button></div></div></article><article class="menu-item flex items-center justify-between gap-4 p-4 rounded-DEFAULT bg-[#141414] border border-[#222222]" data-price="8.00" data-qty="0"><div class="min-w-0 flex-1"><h5 class="font-headline-sm text-headline-sm text-on-primary-container leading-snug">43. Hanburguesa begetala</h5></div><div class="flex flex-col items-end gap-2 shrink-0"><span class="price-single font-label-md text-label-md font-bold text-primary-container">8,00 €</span><div class="action-slot"><button class="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-secondary-container active:scale-95 transition-all" onclick="addItem(this)" type="button">+ Gehitu</button></div></div></article><article class="menu-item flex flex-col gap-3 p-4 rounded-DEFAULT bg-[#141414] border border-[#222222]" data-price="8.00" data-price-erdia="6.50" data-qty="0"><div class="min-w-0 flex-1"><h5 class="font-headline-sm text-headline-sm text-on-primary-container leading-snug">44. Azpizun, piperrak</h5></div><div class="flex flex-wrap items-center justify-between gap-2"><div class="flex flex-wrap items-center gap-2"><button class="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-secondary-container active:scale-95 transition-all" onclick="const c=this.closest('.menu-item');const t=c.querySelector('h4,h5').textContent.trim()+' (Erdia)';const p=parseFloat(c.dataset.priceErdia||c.dataset.price||'0');const o=getOrder();const e=o.find(x=&gt;x.name===t);if(e){e.qty+=1;e.price=p;}else{o.push({name:t,price:p,qty:1});}saveOrder(o);recalcOrder();" type="button">+ Erdia · <span class="price-erdia font-bold">6,50 €</span></button><button class="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-secondary-container active:scale-95 transition-all" onclick="const c=this.closest('.menu-item');const t=c.querySelector('h4,h5').textContent.trim()+' (Osoa)';const p=parseFloat(c.dataset.price||'0');const o=getOrder();const e=o.find(x=&gt;x.name===t);if(e){e.qty+=1;e.price=p;}else{o.push({name:t,price:p,qty:1});}saveOrder(o);recalcOrder();" type="button">+ Osoa · <span class="price-osoa font-bold">8,00 €</span></button></div></div></article><article class="menu-item flex items-center justify-between gap-4 p-4 rounded-DEFAULT bg-[#141414] border border-[#222222]" data-price="9.00" data-qty="0"><div class="min-w-0 flex-1"><h5 class="font-headline-sm text-headline-sm text-on-primary-container leading-snug">45. Hanburguesa «Mesón»</h5></div><div class="flex flex-col items-end gap-2 shrink-0"><span class="price-single font-label-md text-label-md font-bold text-primary-container">9,00 €</span><div class="action-slot"><button class="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-secondary-container active:scale-95 transition-all" onclick="addItem(this)" type="button">+ Gehitu</button></div></div></article><article class="menu-item flex items-center justify-between gap-4 p-4 rounded-DEFAULT bg-[#141414] border border-[#222222]" data-price="9.00" data-qty="0"><div class="min-w-0 flex-1"><h5 class="font-headline-sm text-headline-sm text-on-primary-container leading-snug">46. Hanburguesa «Zaldiko»</h5></div><div class="flex flex-col items-end gap-2 shrink-0"><span class="price-single font-label-md text-label-md font-bold text-primary-container">9,00 €</span><div class="action-slot"><button class="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-secondary-container active:scale-95 transition-all" onclick="addItem(this)" type="button">+ Gehitu</button></div></div></article><article class="menu-item flex items-center justify-between gap-4 p-4 rounded-DEFAULT bg-[#141414] border border-[#222222]" data-price="9.50" data-qty="0"><div class="min-w-0 flex-1"><h5 class="font-headline-sm text-headline-sm text-on-primary-container leading-snug">47. Hanburguesa «Txuletón»</h5></div><div class="flex flex-col items-end gap-2 shrink-0"><span class="price-single font-label-md text-label-md font-bold text-primary-container">9,50 €</span><div class="action-slot"><button class="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-secondary-container active:scale-95 transition-all" onclick="addItem(this)" type="button">+ Gehitu</button></div></div></article><article class="menu-item flex flex-col gap-3 p-4 rounded-DEFAULT bg-[#141414] border border-[#222222]" data-price="8.00" data-price-erdia="6.50" data-qty="0"><div class="min-w-0 flex-1"><h5 class="font-headline-sm text-headline-sm text-on-primary-container leading-snug">48. Frankfurt, xingarra, potxada tipula</h5></div><div class="flex flex-wrap items-center justify-between gap-2"><div class="flex flex-wrap items-center gap-2"><button class="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-secondary-container active:scale-95 transition-all" onclick="const c=this.closest('.menu-item');const t=c.querySelector('h4,h5').textContent.trim()+' (Erdia)';const p=parseFloat(c.dataset.priceErdia||c.dataset.price||'0');const o=getOrder();const e=o.find(x=&gt;x.name===t);if(e){e.qty+=1;e.price=p;}else{o.push({name:t,price:p,qty:1});}saveOrder(o);recalcOrder();" type="button">+ Erdia · <span class="price-erdia font-bold">6,50 €</span></button><button class="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-secondary-container active:scale-95 transition-all" onclick="const c=this.closest('.menu-item');const t=c.querySelector('h4,h5').textContent.trim()+' (Osoa)';const p=parseFloat(c.dataset.price||'0');const o=getOrder();const e=o.find(x=&gt;x.name===t);if(e){e.qty+=1;e.price=p;}else{o.push({name:t,price:p,qty:1});}saveOrder(o);recalcOrder();" type="button">+ Osoa · <span class="price-osoa font-bold">8,00 €</span></button></div></div></article></div></section>
+<!-- Category 5: BOKATA BEREZIAK -->
+<section class="scroll-mt-32 mb-10" id="bokata-bereziak">
+<div class="flex items-baseline justify-between mb-3 border-b border-[#222222] pb-2">
+<h3 class="font-headline-md text-headline-md uppercase tracking-tight text-on-primary-container">Bokata Bereziak</h3>
+<span class="font-label-sm text-label-sm text-on-surface-variant">7 produktu</span>
+</div>
+<div class="space-y-2.5">
+<article class="menu-item flex items-center justify-between gap-4 p-4 rounded-DEFAULT bg-[#141414] border border-[#222222]" data-price="9.00" data-qty="0">
+<div class="min-w-0 flex-1"><h4 class="font-headline-sm text-headline-sm text-on-primary-container leading-snug">50. Hirugihar ondua Idiazabal gaztarekin</h4></div>
+<div class="flex flex-col items-end gap-2 shrink-0"><span class="price-single font-label-md text-label-md font-bold text-primary-container">9,00 €</span><div class="action-slot"><button class="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-secondary-container active:scale-95 transition-all" onclick="addItem(this)" type="button">+ Gehitu</button></div></div>
+</article>
+<article class="menu-item flex items-center justify-between gap-4 p-4 rounded-DEFAULT bg-[#141414] border border-[#222222]" data-price="9.00" data-qty="0">
+<div class="min-w-0 flex-1"><h4 class="font-headline-sm text-headline-sm text-on-primary-container leading-snug">51. Odolki tortilla, pikilloak eta tipula potxatua</h4></div>
+<div class="flex flex-col items-end gap-2 shrink-0"><span class="price-single font-label-md text-label-md font-bold text-primary-container">9,00 €</span><div class="action-slot"><button class="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-secondary-container active:scale-95 transition-all" onclick="addItem(this)" type="button">+ Gehitu</button></div></div>
+</article>
+<article class="menu-item flex items-center justify-between gap-4 p-4 rounded-DEFAULT bg-[#141414] border border-[#222222]" data-price="9.00" data-qty="0">
+<div class="min-w-0 flex-1"><h4 class="font-headline-sm text-headline-sm text-on-primary-container leading-snug">52. Oilasko takoak curry saltsarekin, tipula potxatua eta errukula</h4></div>
+<div class="flex flex-col items-end gap-2 shrink-0"><span class="price-single font-label-md text-label-md font-bold text-primary-container">9,00 €</span><div class="action-slot"><button class="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-secondary-container active:scale-95 transition-all" onclick="addItem(this)" type="button">+ Gehitu</button></div></div>
+</article>
+<article class="menu-item flex items-center justify-between gap-4 p-4 rounded-DEFAULT bg-[#141414] border border-[#222222]" data-price="9.00" data-qty="0">
+<div class="min-w-0 flex-1"><h4 class="font-headline-sm text-headline-sm text-on-primary-container leading-snug">53. Izokin ketua letxuga ohean, ozpin-olioa eta philadelphia gazta</h4></div>
+<div class="flex flex-col items-end gap-2 shrink-0"><span class="price-single font-label-md text-label-md font-bold text-primary-container">9,00 €</span><div class="action-slot"><button class="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-secondary-container active:scale-95 transition-all" onclick="addItem(this)" type="button">+ Gehitu</button></div></div>
+</article>
+<article class="menu-item flex items-center justify-between gap-4 p-4 rounded-DEFAULT bg-[#141414] border border-[#222222]" data-price="9.00" data-qty="0">
+<div class="min-w-0 flex-1"><h4 class="font-headline-sm text-headline-sm text-on-primary-container leading-snug">54. Solomoa, gazta, antxoa eta ogi tumaka</h4></div>
+<div class="flex flex-col items-end gap-2 shrink-0"><span class="price-single font-label-md text-label-md font-bold text-primary-container">9,00 €</span><div class="action-slot"><button class="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-secondary-container active:scale-95 transition-all" onclick="addItem(this)" type="button">+ Gehitu</button></div></div>
+</article>
+<article class="menu-item flex items-center justify-between gap-4 p-4 rounded-DEFAULT bg-[#141414] border border-[#222222]" data-price="9.00" data-qty="0">
+<div class="min-w-0 flex-1"><h4 class="font-headline-sm text-headline-sm text-on-primary-container leading-snug">55. Pulled pork, tipula morea eta saltsa gautxoa brioche ogian</h4></div>
+<div class="flex flex-col items-end gap-2 shrink-0"><span class="price-single font-label-md text-label-md font-bold text-primary-container">9,00 €</span><div class="action-slot"><button class="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-secondary-container active:scale-95 transition-all" onclick="addItem(this)" type="button">+ Gehitu</button></div></div>
+</article>
+<article class="menu-item flex items-center justify-between gap-4 p-4 rounded-DEFAULT bg-[#141414] border border-[#222222]" data-price="9.00" data-qty="0">
+<div class="min-w-0 flex-1"><h4 class="font-headline-sm text-headline-sm text-on-primary-container leading-snug">56. Alkatxofa hanburguesa, urdaiazpikoa, cheddar gazta, perretxiko salteatuak eta maionesa</h4></div>
+<div class="flex flex-col items-end gap-2 shrink-0"><span class="price-single font-label-md text-label-md font-bold text-primary-container">9,00 €</span><div class="action-slot"><button class="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-secondary-container active:scale-95 transition-all" onclick="addItem(this)" type="button">+ Gehitu</button></div></div>
+</article>
+</div>
+</section>
+<!-- Category 6: POSTREAK -->
+<section class="scroll-mt-32 mb-10" id="postreak">
+<div class="flex items-baseline justify-between mb-3 border-b border-[#222222] pb-2">
+<h3 class="font-headline-md text-headline-md uppercase tracking-tight text-on-primary-container">Postreak</h3>
+<span class="font-label-sm text-label-sm text-primary-container">Galdetu zerbitzariari</span>
+</div>
+<div class="space-y-2.5">
+<article class="menu-item flex items-center justify-between gap-4 p-4 rounded-DEFAULT bg-[#141414] border border-[#222222]" data-price="5.00" data-qty="0">
+<div class="min-w-0 flex-1"><h4 class="font-headline-sm text-headline-sm text-on-primary-container leading-snug">Gazta tarta</h4></div>
+<div class="flex flex-col items-end gap-2 shrink-0"><span class="price-single font-label-md text-label-md font-bold text-primary-container">5,00 €</span><div class="action-slot"><button class="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-secondary-container active:scale-95 transition-all" onclick="addItem(this)" type="button">+ Gehitu</button></div></div>
+</article>
+<article class="menu-item flex items-center justify-between gap-4 p-4 rounded-DEFAULT bg-[#141414] border border-[#222222]" data-price="5.00" data-qty="0">
+<div class="min-w-0 flex-1"><h4 class="font-headline-sm text-headline-sm text-on-primary-container leading-snug">Sacher tarta</h4></div>
+<div class="flex flex-col items-end gap-2 shrink-0"><span class="price-single font-label-md text-label-md font-bold text-primary-container">5,00 €</span><div class="action-slot"><button class="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-secondary-container active:scale-95 transition-all" onclick="addItem(this)" type="button">+ Gehitu</button></div></div>
+</article>
+<article class="menu-item flex items-center justify-between gap-4 p-4 rounded-DEFAULT bg-[#141414] border border-[#222222]" data-price="5.00" data-qty="0">
+<div class="min-w-0 flex-1"><h4 class="font-headline-sm text-headline-sm text-on-primary-container leading-snug">Txokolatezko coulant-a izozkiarekin</h4></div>
+<div class="flex flex-col items-end gap-2 shrink-0"><span class="price-single font-label-md text-label-md font-bold text-primary-container">5,00 €</span><div class="action-slot"><button class="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-secondary-container active:scale-95 transition-all" onclick="addItem(this)" type="button">+ Gehitu</button></div></div>
+</article>
+</div>
+</section>
+<!-- Footer -->
+<footer class="mt-10 pt-6 border-t border-[#222222] text-center">
+<p class="font-label-sm text-label-sm text-on-surface-variant leading-relaxed">
+<strong class="text-primary-container uppercase tracking-wider">SUKALDEKO ORDUTEGIA:</strong><br>
+        Eguerdia: 15:30ak arte | Arratsaldea: Igandetik asteazkenera 22:00ak arte · Ostegunetik larunbatera 23:00ak arte
+      </p>
+</footer>
+</main>
+<!-- Fixed Floating Order Summary Bar -->
+<div class="fixed bottom-4 left-0 w-full z-50 px-4 pointer-events-none">
+<div class="max-w-3xl mx-auto pointer-events-auto">
+<a class="flex items-center justify-between w-full px-5 py-4 rounded-full bg-primary-container text-on-primary-container shadow-lg hover:bg-secondary-container active:scale-[0.99] transition-all duration-150" href="/eu/eskaria" id="order-bar">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined">shopping_bag</span>
+<span class="font-label-md font-bold text-base" id="order-summary-text">Ikusi nire eskaria (0 produktu) · Guztira: 0,00 €</span>
+</div>
+<span class="material-symbols-outlined">arrow_forward</span>
+</a>
+</div>
+</div>
+<script>
+    const ORDER_STORAGE_KEY = 'nabarreria_order';
+
+    function getOrder() {
+      try {
+        const raw = localStorage.getItem(ORDER_STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveOrder(order) {
+      try {
+        localStorage.setItem(ORDER_STORAGE_KEY, JSON.stringify(order));
+      } catch (e) {
+        // Ignore storage errors
+      }
+    }
+
+    function setSizeButtonState(btn, selected) {
+      if (selected) {
+        btn.classList.remove('bg-[#1f1f1f]', 'text-on-surface-variant', 'border-[#2a2a2a]');
+        btn.classList.add('bg-primary-container', 'text-on-primary-container', 'border-primary-container');
+      } else {
+        btn.classList.remove('bg-primary-container', 'text-on-primary-container', 'border-primary-container');
+        btn.classList.add('bg-[#1f1f1f]', 'text-on-surface-variant', 'border-[#2a2a2a]');
+      }
+    }
+
+    function selectSize(btn) {
+      const card = btn.closest('.menu-item');
+      const size = btn.dataset.size;
+      card.dataset.selectedSize = size;
+      card.querySelectorAll('.size-btn').forEach(b => {
+        setSizeButtonState(b, b === btn);
+      });
+    }
+
+    function resetSizeSelector(card) {
+      delete card.dataset.selectedSize;
+      card.querySelectorAll('.size-btn').forEach(b => {
+        setSizeButtonState(b, false);
+      });
+    }
+
+    function addItem(btn) {
+      const card = btn.closest('.menu-item');
+      const titleEl = card.querySelector('h4, h5');
+      const baseTitle = titleEl ? titleEl.textContent.trim() : 'Produktua';
+      const sizeBtns = card.querySelectorAll('.size-btn');
+
+      let itemName = baseTitle;
+      let itemPrice = parseFloat(card.dataset.price || '0');
+
+      if (sizeBtns.length > 0) {
+        const selectedSize = card.dataset.selectedSize;
+        if (!selectedSize) {
+          sizeBtns.forEach(b => {
+            b.classList.add('border-primary-container');
+            setTimeout(() => {
+              if (!card.dataset.selectedSize) {
+                b.classList.remove('border-primary-container');
+              }
+            }, 400);
+          });
+          return;
+        }
+        if (selectedSize === 'erdia') {
+          itemName = `${baseTitle} (Erdia)`;
+          itemPrice = parseFloat(card.dataset.priceErdia || card.dataset.price || '0');
+        } else {
+          itemName = `${baseTitle} (Osoa)`;
+          itemPrice = parseFloat(card.dataset.price || '0');
+        }
+        resetSizeSelector(card);
+      }
+
+      const order = getOrder();
+      const existing = order.find(entry => entry.name === itemName);
+      if (existing) {
+        existing.qty += 1;
+        existing.price = itemPrice;
+      } else {
+        order.push({ name: itemName, price: itemPrice, qty: 1 });
+      }
+      saveOrder(order);
+      recalcOrder();
+    }
+
+    function recalcOrder() {
+      const order = getOrder();
+      let totalCount = 0;
+      let totalPrice = 0;
+      order.forEach(item => {
+        const qty = parseInt(item.qty || '0', 10);
+        const price = parseFloat(item.price || '0');
+        totalCount += qty;
+        totalPrice += qty * price;
+      });
+      const formattedPrice = totalPrice.toFixed(2).replace('.', ',');
+      document.getElementById('order-summary-text').textContent =
+        `Ikusi nire eskaria (${totalCount} produktu) · Guztira: ${formattedPrice} €`;
+    }
+
+    function formatEuro(val) {
+      const num = parseFloat(String(val).replace(',', '.'));
+      if (isNaN(num)) return null;
+      return num.toFixed(2).replace('.', ',') + ' €';
+    }
+
+    function syncPricesFromStorage() {
+      try {
+        const raw = localStorage.getItem('nabarreria_prices');
+        if (!raw) return;
+        const prices = JSON.parse(raw);
+        if (!prices || typeof prices !== 'object') return;
+
+        document.querySelectorAll('.menu-item').forEach(card => {
+          const titleEl = card.querySelector('h4, h5');
+          if (!titleEl) return;
+          const title = titleEl.textContent.trim();
+          const entry = prices[title];
+          if (entry === undefined || entry === null) return;
+
+          if (typeof entry === 'object') {
+            const osoaVal = entry.osoa !== undefined ? entry.osoa : entry.price;
+            const erdiaVal = entry.erdia !== undefined ? entry.erdia : entry.half;
+            if (osoaVal !== undefined) {
+              const num = parseFloat(String(osoaVal).replace(',', '.'));
+              if (!isNaN(num)) card.dataset.price = num.toFixed(2);
+              const osoaEl = card.querySelector('.price-osoa');
+              const formatted = formatEuro(osoaVal);
+              if (osoaEl && formatted) osoaEl.textContent = formatted;
+            }
+            if (erdiaVal !== undefined) {
+              const numErdia = parseFloat(String(erdiaVal).replace(',', '.'));
+              if (!isNaN(numErdia)) card.dataset.priceErdia = numErdia.toFixed(2);
+              const erdiaEl = card.querySelector('.price-erdia');
+              const formatted = formatEuro(erdiaVal);
+              if (erdiaEl && formatted) erdiaEl.textContent = formatted;
+            }
+          } else {
+            const num = parseFloat(String(entry).replace(',', '.'));
+            if (!isNaN(num)) card.dataset.price = num.toFixed(2);
+            const singleEl = card.querySelector('.price-single');
+            const formatted = formatEuro(entry);
+            if (singleEl && formatted) {
+              const hasUnit = singleEl.textContent.includes('/ud');
+              singleEl.textContent = hasUnit ? `${formatted}/ud` : formatted;
+            }
+          }
+        });
+
+        recalcOrder();
+      } catch (e) {
+        // Ignore invalid JSON in localStorage
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', syncPricesFromStorage);
+    window.addEventListener('storage', function (e) {
+      if (e.key === 'nabarreria_prices') {
+        syncPricesFromStorage();
+      } else if (e.key === ORDER_STORAGE_KEY) {
+        recalcOrder();
+      }
+    });
+
+    syncPricesFromStorage();
+    recalcOrder();
+  </script>
+
+
+
+
+
+
+</body></html>
