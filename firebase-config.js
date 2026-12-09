@@ -23,6 +23,13 @@ export const MANUAL_FIREBASE_CONFIG = {
   firestoreDatabaseId: ""
 };
 
+// Emails válidos para acceder al Panel de Administración
+export const ADMIN_ALLOWED_EMAILS = [
+  "mesondelanabarreriasf@gmail.com",
+  "richitarazon@gmail.com",
+  "richitarazona@gmail.com",
+];
+
 // Contraseña de acceso al Panel de Administración (cámbiala aquí cuando quieras)
 export const ADMIN_PASSWORD = "123";
 

@@ -28,7 +28,7 @@ import {
   serverTimestamp,
 } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 
-import { getActiveFirebaseConfig, ADMIN_PASSWORD, GOOGLE_REVIEW_URL } from '/firebase-config.js';
+import { getActiveFirebaseConfig, ADMIN_PASSWORD, ADMIN_ALLOWED_EMAILS, GOOGLE_REVIEW_URL } from '/firebase-config.js';
 import { CATEGORY_DEFINITIONS, INITIAL_PRODUCTS } from '/seed-data.js';
 
 // ----------------------------------------------------------------------------
@@ -101,7 +101,7 @@ const I18N = {
   eu: {
     kicker: 'KARTA DIGITALA · IRUÑEA',
     heading: 'Eskaria mahaitik',
-    subtitle: 'Aukeratu zure fritoak, entsaladak, bokatak eta postreak.',
+    subtitle: 'Aukeratu zure fritoak, entsaladak, bokatak, postreak eta ardoak.',
     celiac: 'Oharra: Zeliakoentzako ogia dugu',
     hours: '<strong class="text-[#DC2626] uppercase tracking-wider">SUKALDEKO ORDUTEGIA:</strong><br/>Eguerdia: 15:30ak arte | Arratsaldea: Igandetik asteazkenera 22:00ak arte · Ostegunetik larunbatera 23:00ak arte',
     addBtn: '+ Gehitu',
@@ -136,6 +136,17 @@ const I18N = {
 const ORDER_STORAGE_KEY = 'nabarreria_order_v2';
 const LANG_STORAGE_KEY = 'nabarreria_lang';
 const ADMIN_SESSION_KEY = 'nabarreria_admin_unlocked';
+const ADMIN_EMAIL_KEY = 'nabarreria_admin_email';
+
+function isAllowedAdminEmail(email) {
+  const normalized = String(email || '').trim().toLowerCase();
+  if (!normalized) return false;
+  return ADMIN_ALLOWED_EMAILS.some((allowed) => String(allowed).trim().toLowerCase() === normalized);
+}
+
+const storedAdminEmail = sessionStorage.getItem(ADMIN_EMAIL_KEY) || '';
+const isStoredAdminSessionValid =
+  sessionStorage.getItem(ADMIN_SESSION_KEY) === 'true' && isAllowedAdminEmail(storedAdminEmail);
 
 const state = {
   view: 'lang', // 'lang' | 'menu' | 'order' | 'admin'
@@ -145,7 +156,8 @@ const state = {
   firestoreLoaded: false,
   selectedSizes: new Map(), // productId -> 'medio' | 'entero'
   order: loadOrderFromStorage(),
-  adminUnlocked: sessionStorage.getItem(ADMIN_SESSION_KEY) === 'true',
+  adminUnlocked: isStoredAdminSessionValid,
+  adminEmail: isStoredAdminSessionValid ? storedAdminEmail.trim().toLowerCase() : '',
   adminFilter: 'ALL',
   authReady: false,
   authUser: null,
@@ -805,6 +817,9 @@ function addProductToOrder(product, size) {
   saveOrderToStorage();
   updateOrderBar();
 
+  // Scroll smoothly to top to show the order summary bar right below header/celiac note
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+
   const t = I18N[state.lang];
   const baseName = state.lang === 'eu' ? product.nombreEu : product.nombreEs;
   const displayName =
@@ -952,9 +967,10 @@ function updateAdminAuthBanner() {
   }
 
   if (!state.authUser) {
+    const emailNote = state.adminEmail ? `Sesión local (${state.adminEmail}). ` : '';
     statusEl.textContent = state.isManualConfig
-      ? 'Firebase conectado con tu configuración manual.'
-      : 'Paso necesario para guardar cambios: pulsa "Conectar Google Admin" con tu cuenta administradora (así nadie externo puede editar tu carta).';
+      ? `${emailNote}Firebase conectado con tu configuración manual.`
+      : `${emailNote}Paso necesario para guardar cambios: pulsa "Conectar Google Admin" con tu cuenta administradora (así nadie externo puede editar tu carta).`;
     if (bannerEl) {
       bannerEl.classList.toggle('border-[#DC2626]', !state.isManualConfig);
       bannerEl.classList.toggle('border-[#2e2e2e]', state.isManualConfig);
@@ -983,6 +999,9 @@ async function connectAdminGoogle() {
     return false;
   }
   try {
+    if (state.adminEmail) {
+      googleProvider.setCustomParameters({ login_hint: state.adminEmail });
+    }
     const cred = await signInWithPopup(auth, googleProvider);
     state.authUser = cred.user;
     updateAdminAuthBanner();
@@ -1029,11 +1048,29 @@ function updateAdminPriceFieldsVisibility() {
   }
 }
 
+const ADMIN_CATEGORY_ORDER = [
+  'Fritos',
+  'Raciones',
+  'Ensaladas',
+  'Bocatas Tortillas',
+  'Bocatas Otros',
+  'Bocatas Especiales',
+  'Postres',
+  'Vinos / Ardoak',
+];
+
 function renderAdminList() {
   const listEl = document.getElementById('admin-product-list');
   if (!listEl) return;
 
-  const allProducts = getActiveProducts();
+  const allProducts = [...getActiveProducts()].sort((a, b) => {
+    const idxA = ADMIN_CATEGORY_ORDER.indexOf(a.categoria);
+    const idxB = ADMIN_CATEGORY_ORDER.indexOf(b.categoria);
+    const rankA = idxA === -1 ? ADMIN_CATEGORY_ORDER.length : idxA;
+    const rankB = idxB === -1 ? ADMIN_CATEGORY_ORDER.length : idxB;
+    if (rankA !== rankB) return rankA - rankB;
+    return Number(a.orden || 0) - Number(b.orden || 0);
+  });
   const filtered =
     state.adminFilter === 'ALL'
       ? allProducts
@@ -1481,6 +1518,7 @@ function bindStaticEvents() {
     setView('lang');
   });
 
+  const emailInput = document.getElementById('admin-email-input');
   const pwInput = document.getElementById('admin-password-input');
   document.getElementById('toggle-password-visibility').addEventListener('click', (e) => {
     const icon = e.currentTarget.querySelector('span');
@@ -1495,11 +1533,16 @@ function bindStaticEvents() {
 
   document.getElementById('admin-password-form').addEventListener('submit', (e) => {
     e.preventDefault();
-    const entered = pwInput.value;
+    const enteredEmail = emailInput ? emailInput.value.trim().toLowerCase() : '';
+    const enteredPassword = pwInput.value;
     const errorEl = document.getElementById('admin-password-error');
-    if (entered === ADMIN_PASSWORD) {
+
+    if (isAllowedAdminEmail(enteredEmail) && enteredPassword === ADMIN_PASSWORD) {
       state.adminUnlocked = true;
+      state.adminEmail = enteredEmail;
       sessionStorage.setItem(ADMIN_SESSION_KEY, 'true');
+      sessionStorage.setItem(ADMIN_EMAIL_KEY, enteredEmail);
+      if (emailInput) emailInput.value = '';
       pwInput.value = '';
       errorEl.classList.add('hidden');
       renderAdminGateOrPanel();
@@ -1511,7 +1554,9 @@ function bindStaticEvents() {
   // Admin logout & nav
   document.getElementById('admin-logout-btn').addEventListener('click', () => {
     state.adminUnlocked = false;
+    state.adminEmail = '';
     sessionStorage.removeItem(ADMIN_SESSION_KEY);
+    sessionStorage.removeItem(ADMIN_EMAIL_KEY);
     showToast('Sesión de administración cerrada');
     setView('lang');
   });

@@ -59,16 +59,6 @@ export const CATEGORY_DEFINITIONS = [
     nav: false,
   },
   {
-    id: 'vinos',
-    key: 'Vinos / Ardoak',
-    es: 'Vinos',
-    eu: 'Ardoak',
-    subEs: 'Bodega',
-    subEu: 'Upategia',
-    optional: true,
-    nav: true,
-  },
-  {
     id: 'postres',
     key: 'Postres',
     es: 'Postres',
@@ -76,6 +66,16 @@ export const CATEGORY_DEFINITIONS = [
     subEs: 'Caseros',
     subEu: 'produktu',
     optional: false,
+    nav: true,
+  },
+  {
+    id: 'vinos',
+    key: 'Vinos / Ardoak',
+    es: 'Vinos',
+    eu: 'Ardoak',
+    subEs: 'Bodega',
+    subEu: 'Upategia',
+    optional: true,
     nav: true,
   },
 ];

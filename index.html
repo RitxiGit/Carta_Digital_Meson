@@ -175,7 +175,7 @@
           </div>
           <div>
             <h2 class="font-headline-md text-base sm:text-lg text-white uppercase tracking-tight">Ver la Carta</h2>
-            <p class="font-body-sm text-xs text-[#eaeae6]/75 mt-0.5">Fritos, raciones, ensaladas, bocatas, especiales y postres.</p>
+            <p class="font-body-sm text-xs text-[#eaeae6]/75 mt-0.5">Fritos, raciones, ensaladas, bocatas, especiales, postres y vinos.</p>
           </div>
         </button>
 
@@ -186,7 +186,7 @@
           </div>
           <div>
             <h2 class="font-headline-md text-base sm:text-lg text-white uppercase tracking-tight">Ikusi Karta</h2>
-            <p class="font-body-sm text-xs text-[#eaeae6]/75 mt-0.5">Fritoak, bestelakoak, entsaladak, bokatak, bereziak eta postreak.</p>
+            <p class="font-body-sm text-xs text-[#eaeae6]/75 mt-0.5">Fritoak, bestelakoak, entsaladak, bokatak, bereziak, postreak eta ardoak.</p>
           </div>
         </button>
       </div>
@@ -235,13 +235,26 @@
     </header>
 
     <!-- Main Continuous Scroll Menu -->
-    <main class="max-w-4xl mx-auto px-4 md:px-12 pt-[112px] sm:pt-[102px] pb-20 space-y-5">
+    <main class="max-w-4xl mx-auto px-4 md:px-12 pt-[112px] sm:pt-[102px] pb-16 space-y-5">
       <!-- Editorial Intro & Celiac Note -->
-      <section class="pt-1 pb-1 space-y-2">
-        <div>
-          <p id="menu-kicker" class="font-label-bilingual text-[11px] text-[#DC2626] tracking-widest uppercase">CASCO ANTIGUO · PAMPLONA</p>
-          <h2 id="menu-heading" class="font-headline-md text-xl sm:text-2xl text-white uppercase tracking-tight mt-0.5">Nuestra Carta</h2>
-          <p id="menu-subtitle" class="font-body-sm text-xs sm:text-sm text-[#EAEAE6] mt-0.5">Selección directa de barra y cocina. Pide desde tu mesa o en la barra.</p>
+      <section class="pt-1 pb-1 space-y-2.5">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+          <div>
+            <p id="menu-kicker" class="font-label-bilingual text-[11px] text-[#DC2626] tracking-widest uppercase">CASCO ANTIGUO · PAMPLONA</p>
+            <h2 id="menu-heading" class="font-headline-md text-xl sm:text-2xl text-white uppercase tracking-tight mt-0.5">Nuestra Carta</h2>
+            <p id="menu-subtitle" class="font-body-sm text-xs sm:text-sm text-[#EAEAE6] mt-0.5">Selección directa de barra y cocina. Pide desde tu mesa o en la barra.</p>
+          </div>
+          <!-- Order Summary Bar with functional label -->
+          <div class="flex flex-col gap-1 shrink-0">
+            <span class="font-label-sm text-[10px] text-[#DC2626] uppercase tracking-wider font-bold">Pulsa para revisar tu pedido ↓</span>
+            <button id="order-bar" type="button" class="flex items-center justify-between gap-2 px-4 py-2 rounded-full bg-[#DC2626] text-white shadow-lg shadow-[#DC2626]/40 border border-white/20 hover:bg-[#b91c1c] active:scale-[0.99] transition-all duration-150">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="material-symbols-outlined text-[18px] shrink-0">shopping_bag</span>
+                <span id="order-bar-text" class="font-label-md font-bold text-xs truncate tabular-nums">Ver mi pedido (0 productos) · Total: 0,00 €</span>
+              </div>
+              <span class="material-symbols-outlined text-[18px] shrink-0">arrow_forward</span>
+            </button>
+          </div>
         </div>
         <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-DEFAULT bg-[#141414] border border-[#DC2626]/60 text-white">
           <span class="material-symbols-outlined text-[16px] text-[#DC2626]">info</span>
@@ -264,18 +277,10 @@
       </footer>
     </main>
 
-    <!-- Fixed Floating Order Summary Bar -->
-    <div class="fixed bottom-4 left-0 right-0 z-50 px-4 md:px-12 pointer-events-none">
-      <div class="max-w-4xl mx-auto pointer-events-auto">
-        <button id="order-bar" type="button" class="w-full flex items-center justify-between gap-3 px-5 py-4 rounded-full bg-[#DC2626] text-white shadow-lg shadow-[#DC2626]/25 border border-white/15 hover:bg-[#b91c1c] active:scale-[0.99] transition-all duration-150">
-          <div class="flex items-center gap-2.5 min-w-0">
-            <span class="material-symbols-outlined text-[20px] shrink-0">shopping_bag</span>
-            <span id="order-bar-text" class="font-label-md font-bold text-base truncate tabular-nums">Ver mi pedido (0 productos) · Total: 0,00 €</span>
-          </div>
-          <span class="material-symbols-outlined text-[20px] shrink-0">arrow_forward</span>
-        </button>
-      </div>
-    </div>
+    <!-- Floating Scroll-To-Top Button -->
+    <button id="scroll-top-btn" type="button" aria-label="Volver arriba" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="fixed bottom-24 sm:bottom-28 right-4 sm:right-6 z-40 flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#141414] border border-[#2e2e2e] text-white shadow-xl hover:border-[#DC2626] hover:bg-[#1f1f1f] active:scale-95 transition-all duration-150">
+      <span class="material-symbols-outlined text-[18px] sm:text-[20px] text-[#DC2626]">arrow_upward</span>
+    </button>
   </section>
 
   <!-- ======================================================================= -->
@@ -352,9 +357,9 @@
   <!-- VIEW 4: PANEL DE ADMINISTRACIÓN (PROTEGIDO POR CONTRASEÑA)              -->
   <!-- ======================================================================= -->
   <section id="view-admin" class="hidden min-h-screen pb-24 md:pb-12">
-    <!-- Password Gate -->
-    <div id="admin-lock-screen" class="min-h-screen flex items-center justify-center px-4 py-12">
-      <div class="w-full max-w-md bg-[#141414] border border-[#2e2e2e] rounded-DEFAULT p-6 md:p-8 space-y-6">
+    <!-- Email & Password Gate -->
+    <div id="admin-lock-screen" class="min-h-[100dvh] flex items-center justify-center px-4 py-6">
+      <div class="w-full max-w-md bg-[#141414] border border-[#2e2e2e] rounded-DEFAULT p-6 md:p-8 space-y-5">
         <div class="flex items-center justify-between">
           <span class="font-label-bilingual text-label-bilingual text-[#DC2626] uppercase tracking-widest">ACCESO RESTRINGIDO</span>
           <button id="admin-lock-back" type="button" class="inline-flex items-center gap-1 text-sm text-[#eaeae6] hover:text-white transition-colors">
@@ -364,18 +369,22 @@
         </div>
         <div class="space-y-1.5">
           <h2 class="font-headline-md text-headline-md text-white uppercase tracking-tight">Panel de Administración</h2>
-          <p class="font-body-sm text-body-sm text-[#eaeae6]/80">Introduce la contraseña para gestionar productos, precios y orden de la carta.</p>
+          <p class="font-body-sm text-body-sm text-[#eaeae6]/80">Introduce tu email autorizado y la contraseña para gestionar productos, precios y orden de la carta.</p>
         </div>
         <form id="admin-password-form" class="space-y-4">
           <div>
-            <label for="admin-password-input" class="block font-label-md text-label-md text-[#eaeae6] mb-2">Contraseña</label>
+            <label for="admin-email-input" class="block font-label-md text-label-md text-[#eaeae6] mb-1.5">Email de administrador</label>
+            <input id="admin-email-input" type="email" autocomplete="email" required placeholder="tu-email@gmail.com" class="w-full bg-[#0B0B0B] border border-[#2e2e2e] rounded-DEFAULT px-4 py-2.5 text-white font-body-md focus:border-[#DC2626] focus:ring-0 focus:outline-none transition-colors" />
+          </div>
+          <div>
+            <label for="admin-password-input" class="block font-label-md text-label-md text-[#eaeae6] mb-1.5">Contraseña</label>
             <div class="relative">
-              <input id="admin-password-input" type="password" autocomplete="current-password" required placeholder="••••••••••••" class="w-full bg-[#0B0B0B] border border-[#2e2e2e] rounded-DEFAULT pl-4 pr-11 py-3 text-white font-body-md focus:border-[#DC2626] focus:ring-0 focus:outline-none transition-colors" />
+              <input id="admin-password-input" type="password" autocomplete="current-password" required placeholder="••••••••••••" class="w-full bg-[#0B0B0B] border border-[#2e2e2e] rounded-DEFAULT pl-4 pr-11 py-2.5 text-white font-body-md focus:border-[#DC2626] focus:ring-0 focus:outline-none transition-colors" />
               <button id="toggle-password-visibility" type="button" aria-label="Mostrar u ocultar contraseña" class="absolute right-3 top-1/2 -translate-y-1/2 text-[#eaeae6]/70 hover:text-white p-1">
                 <span class="material-symbols-outlined text-[20px]">visibility</span>
               </button>
             </div>
-            <p id="admin-password-error" class="hidden mt-2 text-xs text-[#ffb4ab] font-label-md">Contraseña incorrecta. Inténtalo de nuevo.</p>
+            <p id="admin-password-error" class="hidden mt-2 text-xs text-[#ffb4ab] font-label-md">Email no autorizado o contraseña incorrecta. Inténtalo de nuevo.</p>
           </div>
           <button type="submit" class="w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[#DC2626] text-white font-label-md text-label-md font-bold hover:bg-[#b91c1c] active:scale-95 transition-all">
             <span class="material-symbols-outlined text-[18px]">lock_open</span>
@@ -468,8 +477,8 @@
                 <option value="Bocatas Tortillas">Bocatas Tortillas</option>
                 <option value="Bocatas Otros">Bocatas Otros</option>
                 <option value="Bocatas Especiales">Bocatas Especiales</option>
-                <option value="Vinos / Ardoak">Vinos / Ardoak</option>
                 <option value="Postres">Postres</option>
+                <option value="Vinos / Ardoak">Vinos / Ardoak</option>
               </select>
             </div>
 
@@ -578,8 +587,8 @@
               <button type="button" data-filter="Bocatas Tortillas" class="filter-chip px-3.5 py-1.5 rounded-full bg-[#141414] text-[#eaeae6] border border-[#2e2e2e] hover:border-[#DC2626] font-label-sm text-label-sm transition-all">Bocatas Tortillas</button>
               <button type="button" data-filter="Bocatas Otros" class="filter-chip px-3.5 py-1.5 rounded-full bg-[#141414] text-[#eaeae6] border border-[#2e2e2e] hover:border-[#DC2626] font-label-sm text-label-sm transition-all">Bocatas Otros</button>
               <button type="button" data-filter="Bocatas Especiales" class="filter-chip px-3.5 py-1.5 rounded-full bg-[#141414] text-[#eaeae6] border border-[#2e2e2e] hover:border-[#DC2626] font-label-sm text-label-sm transition-all">Bocatas Especiales</button>
-              <button type="button" data-filter="Vinos / Ardoak" class="filter-chip px-3.5 py-1.5 rounded-full bg-[#141414] text-[#eaeae6] border border-[#2e2e2e] hover:border-[#DC2626] font-label-sm text-label-sm transition-all">Vinos / Ardoak</button>
               <button type="button" data-filter="Postres" class="filter-chip px-3.5 py-1.5 rounded-full bg-[#141414] text-[#eaeae6] border border-[#2e2e2e] hover:border-[#DC2626] font-label-sm text-label-sm transition-all">Postres</button>
+              <button type="button" data-filter="Vinos / Ardoak" class="filter-chip px-3.5 py-1.5 rounded-full bg-[#141414] text-[#eaeae6] border border-[#2e2e2e] hover:border-[#DC2626] font-label-sm text-label-sm transition-all">Vinos / Ardoak</button>
             </div>
           </div>
 
