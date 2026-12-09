@@ -340,5 +340,7 @@ const RAW_INITIAL_PRODUCTS = [
 
 export const INITIAL_PRODUCTS = RAW_INITIAL_PRODUCTS.map((item, idx) => ({
   ...item,
+  visible: true,
+  visibleReduced: false,
   orden: (idx + 1) * 10,
 }));

@@ -486,9 +486,8 @@
           </p>
         </section>
 
-        <div id="admin-tab-products" class="space-y-3 sm:space-y-4">
-        <!-- Top Section: Añadir nuevo producto (Compacto: GESTIÓN DE CARTA izq + Añadir nuevo producto dcha) -->
-        <section aria-labelledby="add-product-heading" class="bg-[#141414] rounded-DEFAULT border border-[#2e2e2e] p-2.5 sm:p-3.5">
+        <!-- Shared Section: Añadir nuevo producto (disponible en Productos y Precios y en Carta Reducida) -->
+        <section id="admin-add-product-section" aria-labelledby="add-product-heading" class="bg-[#141414] rounded-DEFAULT border border-[#2e2e2e] p-2.5 sm:p-3.5">
           <div class="flex items-center justify-between gap-2 mb-2 pb-1.5 border-b border-[#2e2e2e]/60">
             <span class="font-label-bilingual text-[10px] sm:text-xs text-[#DC2626] uppercase tracking-widest font-bold shrink-0">GESTIÓN DE CARTA</span>
             <h2 id="add-product-heading" class="font-headline-md text-xs sm:text-base text-white font-bold leading-tight text-right truncate">
@@ -587,25 +586,39 @@
               <textarea id="product-desc-eu" rows="1" maxlength="400" placeholder="Osagaiak (hautazkoa)..." class="w-full bg-[#0B0B0B] border border-[#2e2e2e] rounded-DEFAULT px-2.5 py-1.5 text-white font-body-sm text-xs sm:text-sm focus:border-[#DC2626] focus:ring-0 focus:outline-none transition-colors resize-none"></textarea>
             </div>
 
-            <!-- Submit Button -->
-            <div class="col-span-2 md:col-span-12 flex justify-end">
-              <button type="submit" class="inline-flex items-center justify-center gap-1.5 px-4 py-1.5 rounded-full bg-[#DC2626] text-white font-label-md text-xs sm:text-sm font-bold hover:bg-[#b91c1c] hover:shadow-[0_0_20px_rgba(220,38,38,0.25)] active:scale-95 transition-all duration-150">
+            <!-- Reduced visibility toggle + Submit Button -->
+            <div class="col-span-2 md:col-span-12 flex flex-wrap items-center justify-between gap-2 pt-0.5">
+              <label for="product-include-reduced" class="inline-flex items-center gap-2 px-2.5 py-1.5 rounded-full bg-[#0B0B0B] border border-[#2e2e2e] hover:border-[#DC2626]/60 cursor-pointer select-none transition-colors">
+                <input id="product-include-reduced" type="checkbox" class="w-3.5 h-3.5 shrink-0 rounded border-[#525252] bg-[#141414] text-[#DC2626] focus:ring-[#DC2626] focus:ring-offset-0" />
+                <span class="font-label-sm text-[11px] sm:text-xs text-[#eaeae6]">Activar también en Carta Reducida</span>
+              </label>
+              <button type="submit" class="inline-flex items-center justify-center gap-1.5 px-4 py-1.5 rounded-full bg-[#DC2626] text-white font-label-md text-xs sm:text-sm font-bold hover:bg-[#b91c1c] hover:shadow-[0_0_20px_rgba(220,38,38,0.25)] active:scale-95 transition-all duration-150 ml-auto">
                 <span class="material-symbols-outlined text-[16px]">add</span>
-                <span>Añadir Producto (#1)</span>
+                <span>Añadir Producto</span>
               </button>
             </div>
           </form>
         </section>
 
-        <!-- Bottom Section: Full list of current products -->
-        <section aria-labelledby="products-list-heading" class="space-y-4">
-          <div class="flex items-center justify-between gap-2">
-            <h2 id="products-list-heading" class="font-headline-md text-xs sm:text-base font-bold text-white uppercase tracking-tight truncate whitespace-nowrap">
-              Listado de Productos
-            </h2>
-            <span class="font-body-sm text-[10px] sm:text-xs text-[#eaeae6]/60 truncate whitespace-nowrap">
-              Arrastra (⋮⋮) para ordenar · Edita precios
-            </span>
+        <!-- Productos y Precios Tab: Carta Completa con activar/desactivar, edición de precios y orden -->
+        <section id="admin-tab-products" aria-labelledby="products-list-heading" class="space-y-2.5">
+          <div class="bg-[#141414] rounded-DEFAULT border border-[#2e2e2e] p-2.5 sm:p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div class="space-y-0.5 min-w-0 flex-1">
+              <div class="flex items-center justify-between sm:justify-start gap-2">
+                <h2 id="products-list-heading" class="font-label-bilingual text-[10px] text-[#DC2626] uppercase tracking-widest font-bold shrink-0">PRODUCTOS Y PRECIOS</h2>
+                <span class="font-body-sm text-[11px] text-[#eaeae6]/75 truncate">Arrastra (⋮⋮) para ordenar · Activa/desactiva y edita precios</span>
+              </div>
+              <p class="font-body-sm text-[10px] sm:text-[11px] text-[#eaeae6]/60 leading-tight">
+                Carta completa sincronizada en tiempo real. Todos los productos marcados están visibles para los clientes.
+              </p>
+            </div>
+            <div class="flex items-center justify-between sm:justify-end gap-2 shrink-0">
+              <span id="admin-products-summary" class="font-label-sm text-[11px] sm:text-xs text-[#eaeae6] tabular-nums px-2.5 py-1 rounded-full bg-[#0B0B0B] border border-[#2e2e2e] whitespace-nowrap">0 activos · 0 totales</span>
+              <button id="admin-activate-all-btn" type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#0B0B0B] border border-[#2e2e2e] hover:border-[#DC2626] text-white font-label-md text-[11px] sm:text-xs font-semibold active:scale-95 transition-all whitespace-nowrap">
+                <span class="material-symbols-outlined text-[14px] text-[#DC2626]">done_all</span>
+                <span>Activar todos</span>
+              </button>
+            </div>
           </div>
 
           <!-- Sticky Category Filters (siempre visibles al hacer scroll) -->
@@ -624,20 +637,19 @@
           </div>
 
           <!-- Draggable Product Rows Container -->
-          <div id="admin-product-list" class="space-y-2.5"></div>
+          <div id="admin-product-list" class="space-y-3"></div>
         </section>
-        </div>
 
-        <!-- Carta Reducida Tab: Todos los productos y bocatas sin marcar por defecto -->
+        <!-- Carta Reducida Tab: Misma funcionalidad completa (activar/desactivar, editar precios, eliminar, ordenar) -->
         <section id="admin-tab-reduced" aria-labelledby="reduced-heading" class="hidden space-y-2.5">
           <div class="bg-[#141414] rounded-DEFAULT border border-[#2e2e2e] p-2.5 sm:p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div class="space-y-0.5 min-w-0 flex-1">
               <div class="flex items-center justify-between sm:justify-start gap-2">
                 <h2 id="reduced-heading" class="font-label-bilingual text-[10px] text-[#DC2626] uppercase tracking-widest font-bold shrink-0">CARTA REDUCIDA</h2>
-                <span class="font-body-sm text-[11px] text-[#eaeae6]/75 truncate">Arrastra (⋮⋮) para ordenar · Marca los visibles</span>
+                <span class="font-body-sm text-[11px] text-[#eaeae6]/75 truncate">Arrastra (⋮⋮) para ordenar · Activa/desactiva y edita precios</span>
               </div>
               <p class="font-body-sm text-[10px] sm:text-[11px] text-[#eaeae6]/60 leading-tight">
-                Los clientes solo verán los productos marcados. Para volver a la completa, selecciona «Productos y Precios» arriba.
+                Los clientes solo verán los productos marcados. Los cambios de precio o nuevos productos se sincronizan con toda la carta.
               </p>
             </div>
             <div class="flex items-center justify-between sm:justify-end gap-2 shrink-0">
