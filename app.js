@@ -97,6 +97,14 @@ const I18N = {
     orderRemovedToast: 'Línea eliminada del pedido',
     langSwitchLabel: 'EU',
     productsCount: (n) => `${n} ${n === 1 ? 'producto' : 'productos'}`,
+    pwaInstallBtn: 'Acceso directo móvil',
+    pwaInstalledToast: 'Acceso directo añadido a tu pantalla de inicio',
+    pwaModalTitle: 'Añadir al móvil',
+    pwaModalDesc: 'Guarda la carta del Mesón de la Nabarrería en la pantalla de inicio de tu móvil para abrirla en un toque.',
+    pwaAndroidSteps: '1. Pulsa el menú <strong>(⋮)</strong> arriba a la derecha.<br />2. Toca <strong>«Añadir a pantalla de inicio»</strong> o <strong>«Instalar aplicación»</strong>.',
+    pwaIosSteps: '1. Pulsa el botón <strong>Compartir</strong> abajo en Safari.<br />2. Baja y toca <strong>«Añadir a pantalla de inicio»</strong>.',
+    pwaCloseBtn: 'Entendido',
+    offlineText: 'Sin conexión · Mostrando carta guardada',
   },
   eu: {
     kicker: 'KARTA DIGITALA · IRUÑEA',
@@ -127,6 +135,14 @@ const I18N = {
     orderRemovedToast: 'Produktua eskaritik kenduta',
     langSwitchLabel: 'ES',
     productsCount: (n) => `${n} produktu`,
+    pwaInstallBtn: 'Lasterbidea mugikorrean',
+    pwaInstalledToast: 'Lasterbidea hasierako pantailan gehituta',
+    pwaModalTitle: 'Gehitu mugikorrean',
+    pwaModalDesc: 'Gorde Mesón de la Nabarrería-ko karta zure mugikorraren hasierako pantailan ukitu bakarrean irekitzeko.',
+    pwaAndroidSteps: '1. Sakatu goiko eskuineko <strong>(⋮)</strong> menua.<br />2. Sakatu <strong>«Gehitu hasierako pantailan»</strong> edo <strong>«Instalatu aplikazioa»</strong>.',
+    pwaIosSteps: '1. Sakatu beheko <strong>Partekatu</strong> botoia Safarin.<br />2. Jaitsi eta sakatu <strong>«Gehitu hasierako pantailan»</strong>.',
+    pwaCloseBtn: 'Ados',
+    offlineText: 'Konexiorik gabe · Gordetako karta ikusten',
   },
 };
 
@@ -326,6 +342,8 @@ function setLanguage(lang) {
     renderOrderView();
   }
   updateOrderBar();
+  syncPwaInstallUI();
+  syncOfflineIndicator();
 }
 
 // ----------------------------------------------------------------------------
@@ -362,6 +380,7 @@ async function initFirebase() {
       } else if (user && state.firestoreLoaded && !state.firestoreEmpty) {
         await syncPostresSeedIfNeeded();
         await syncVinosSeedIfNeeded();
+        await syncRacionesRabasBravasIfNeeded();
       }
     });
 
@@ -413,6 +432,7 @@ function subscribeToProductos() {
         if (!postresSyncChecked && (state.authUser || state.isManualConfig)) {
           syncPostresSeedIfNeeded();
           syncVinosSeedIfNeeded();
+          syncRacionesRabasBravasIfNeeded();
         }
       }
       renderActiveView();
@@ -575,6 +595,96 @@ async function syncVinosSeedIfNeeded() {
     await batch.commit();
   } catch {
     vinosSyncChecked = false;
+  }
+}
+
+let racionesRabasSyncChecked = false;
+async function syncRacionesRabasBravasIfNeeded() {
+  if (!db || racionesRabasSyncChecked) return;
+  racionesRabasSyncChecked = true;
+  try {
+    const metaRef = doc(db, 'meta', 'seed_raciones_v2');
+    const metaSnap = await getDocFromServer(metaRef).catch(() => null);
+    if (metaSnap && metaSnap.exists()) return;
+
+    const byId = new Map(state.products.map((p) => [p.id, p]));
+    const racionesItems = state.products.filter((p) => p.categoria === 'Raciones');
+    const existingBravas = byId.get('rac-bravas');
+    const existingPollo = byId.get('rac-pollo');
+    const baseOrden = existingBravas
+      ? Number(existingBravas.orden || 70)
+      : existingPollo
+        ? Number(existingPollo.orden || 60) + 10
+        : racionesItems.length > 0
+          ? Math.max(...racionesItems.map((p) => Number(p.orden || 0))) + 10
+          : 70;
+
+    const batch = writeBatch(db);
+
+    if (!byId.has('rac-rabas')) {
+      batch.set(doc(db, 'productos', 'rac-rabas'), {
+        nombreEs: 'Rabas',
+        nombreEu: 'Rabak',
+        descripcionEs: '',
+        descripcionEu: '',
+        categoria: 'Raciones',
+        tieneMedio: true,
+        precioEntero: 9.00,
+        precioMedio: 7.50,
+        unidadPrecio: '',
+        orden: baseOrden - 5,
+        createdAt: serverTimestamp(),
+        updatedAt: serverTimestamp(),
+      });
+    }
+
+    if (existingBravas) {
+      batch.update(doc(db, 'productos', 'rac-bravas'), {
+        tieneMedio: true,
+        precioEntero: 9.00,
+        precioMedio: 7.50,
+        updatedAt: serverTimestamp(),
+      });
+    } else {
+      batch.set(doc(db, 'productos', 'rac-bravas'), {
+        nombreEs: 'Patatas bravas',
+        nombreEu: 'Patata minak',
+        descripcionEs: '',
+        descripcionEu: '',
+        categoria: 'Raciones',
+        tieneMedio: true,
+        precioEntero: 9.00,
+        precioMedio: 7.50,
+        unidadPrecio: '',
+        orden: baseOrden,
+        createdAt: serverTimestamp(),
+        updatedAt: serverTimestamp(),
+      });
+    }
+
+    if (byId.has('rac-bravas-media')) {
+      batch.delete(doc(db, 'productos', 'rac-bravas-media'));
+    }
+
+    // Eliminar referencias antiguas a rabas en Fritos si existen en Firestore
+    for (const p of state.products) {
+      if (
+        p.id === 'frito-rabas' ||
+        p.id === 'frito-rabas-media' ||
+        (p.categoria === 'Fritos' && String(p.nombreEs || '').toLowerCase().includes('rabas'))
+      ) {
+        batch.delete(doc(db, 'productos', p.id));
+      }
+    }
+
+    batch.set(metaRef, {
+      seeded: true,
+      count: 2,
+      updatedAt: serverTimestamp(),
+    });
+    await batch.commit();
+  } catch {
+    racionesRabasSyncChecked = false;
   }
 }
 
@@ -1724,12 +1834,132 @@ function bindStaticEvents() {
   setInterval(expireOrderIfNeeded, 60 * 1000);
 }
 
+// ----------------------------------------------------------------------------
+// PWA Install Shortcut & Offline Connectivity Indicator
+// ----------------------------------------------------------------------------
+let deferredPwaPrompt = null;
+
+function isPwaStandalone() {
+  return (
+    window.matchMedia('(display-mode: standalone)').matches ||
+    window.navigator.standalone === true
+  );
+}
+
+function syncPwaInstallUI() {
+  const installed = isPwaStandalone();
+  document.querySelectorAll('[data-pwa-install]').forEach((btn) => {
+    btn.classList.toggle('hidden', installed);
+  });
+
+  const t = I18N[state.lang] || I18N.es;
+  const langBtnLabel = document.querySelector('#pwa-install-btn span:last-child');
+  if (langBtnLabel) langBtnLabel.textContent = t.pwaInstallBtn;
+
+  const modalTitle = document.getElementById('pwa-modal-title');
+  const modalDesc = document.getElementById('pwa-modal-desc');
+  const androidSteps = document.getElementById('pwa-guide-android-steps');
+  const iosSteps = document.getElementById('pwa-guide-ios-steps');
+  const closeBtn = document.getElementById('pwa-modal-close-btn');
+  if (modalTitle) modalTitle.textContent = t.pwaModalTitle;
+  if (modalDesc) modalDesc.textContent = t.pwaModalDesc;
+  if (androidSteps) androidSteps.innerHTML = t.pwaAndroidSteps;
+  if (iosSteps) iosSteps.innerHTML = t.pwaIosSteps;
+  if (closeBtn) closeBtn.textContent = t.pwaCloseBtn;
+}
+
+function openPwaInstallModal() {
+  const modal = document.getElementById('pwa-install-modal');
+  if (!modal) return;
+  syncPwaInstallUI();
+
+  const isIOS = /iphone|ipad|ipod/i.test(window.navigator.userAgent);
+  const androidBox = document.getElementById('pwa-guide-android');
+  const iosBox = document.getElementById('pwa-guide-ios');
+  if (androidBox && iosBox) {
+    androidBox.classList.toggle('border-[#DC2626]', !isIOS);
+    androidBox.classList.toggle('border-[#2e2e2e]', isIOS);
+    iosBox.classList.toggle('border-[#DC2626]', isIOS);
+    iosBox.classList.toggle('border-[#2e2e2e]', !isIOS);
+  }
+  modal.classList.remove('hidden');
+}
+
+function closePwaInstallModal() {
+  const modal = document.getElementById('pwa-install-modal');
+  if (modal) modal.classList.add('hidden');
+}
+
+function syncOfflineIndicator() {
+  const el = document.getElementById('offline-indicator');
+  const textEl = document.getElementById('offline-indicator-text');
+  if (!el) return;
+  const t = I18N[state.lang] || I18N.es;
+  if (textEl) textEl.textContent = t.offlineText;
+  const offline = typeof navigator !== 'undefined' && navigator.onLine === false;
+  el.classList.toggle('hidden', !offline);
+  el.classList.toggle('flex', offline);
+}
+
+function initPwaSupport() {
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredPwaPrompt = e;
+    syncPwaInstallUI();
+  });
+
+  window.addEventListener('appinstalled', () => {
+    deferredPwaPrompt = null;
+    syncPwaInstallUI();
+    closePwaInstallModal();
+    const t = I18N[state.lang] || I18N.es;
+    showToast(t.pwaInstalledToast);
+  });
+
+  document.querySelectorAll('[data-pwa-install]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      if (deferredPwaPrompt) {
+        try {
+          await deferredPwaPrompt.prompt();
+          const choice = await deferredPwaPrompt.userChoice;
+          if (choice && choice.outcome === 'accepted') {
+            deferredPwaPrompt = null;
+            syncPwaInstallUI();
+            return;
+          }
+        } catch {
+          // Fall back to guided modal
+        }
+      }
+      openPwaInstallModal();
+    });
+  });
+
+  const modal = document.getElementById('pwa-install-modal');
+  const closeX = document.getElementById('pwa-modal-close-x');
+  const closeBtn = document.getElementById('pwa-modal-close-btn');
+  if (closeX) closeX.addEventListener('click', closePwaInstallModal);
+  if (closeBtn) closeBtn.addEventListener('click', closePwaInstallModal);
+  if (modal) {
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closePwaInstallModal();
+    });
+  }
+
+  window.addEventListener('online', syncOfflineIndicator);
+  window.addEventListener('offline', syncOfflineIndicator);
+
+  syncPwaInstallUI();
+  syncOfflineIndicator();
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   const reviewBtn = document.getElementById('google-review-btn');
   if (reviewBtn && GOOGLE_REVIEW_URL) {
     reviewBtn.href = GOOGLE_REVIEW_URL;
   }
   bindStaticEvents();
+  initPwaSupport();
   updateAdminPriceFieldsVisibility();
   updateOrderBar();
   setView('lang');

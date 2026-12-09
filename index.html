@@ -12,6 +12,14 @@
   <meta property="og:description" content="Carta digital bilingüe (Castellano / Euskera), gestor de pedidos y panel de administración en tiempo real para el Mesón de la Nabarrería (Pamplona)." />
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#0B0B0B" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Nabarrería" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./pwa-192x192.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
@@ -148,7 +156,7 @@
   <section id="view-lang" class="h-[100dvh] max-h-[100dvh] flex flex-col justify-between px-4 py-3 sm:py-5 md:px-12 max-w-4xl mx-auto overflow-hidden">
     <div class="flex items-center justify-between pt-1">
       <div class="flex items-center gap-2">
-        <img src="/assets/aistudio/meson_48f4cbfa.png" alt="Logo" class="w-7 h-7 object-contain" />
+        <img src="./assets/aistudio/meson_48f4cbfa.png" alt="Logo" class="w-7 h-7 object-contain" />
         <span class="font-label-sm text-[11px] text-[#eaeae6]/80 uppercase tracking-widest">Mesón de la Nabarrería</span>
       </div>
       <button type="button" data-action="open-admin" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#141414] border border-[#2e2e2e] text-[#eaeae6] hover:border-[#DC2626] hover:text-white font-label-sm text-[11px] active:scale-95 transition-all">
@@ -194,12 +202,16 @@
         </button>
       </div>
 
-      <div class="pt-0.5 flex justify-center sm:justify-start">
+      <div class="pt-0.5 flex flex-wrap items-center justify-center sm:justify-start gap-2">
         <a id="google-review-btn" href="https://www.google.com/maps/search/?api=1&query=Meson+de+la+Nabarreria+Pamplona" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#141414] border border-[#2e2e2e] hover:border-[#DC2626] text-[#eaeae6] hover:text-white text-[11px] font-label-sm active:scale-95 transition-all">
           <span class="material-symbols-outlined text-[14px] text-[#ffb95f]" style="font-variation-settings: 'FILL' 1;">star</span>
           <span>Deja tu reseña en Google</span>
           <span class="material-symbols-outlined text-[13px] text-[#eaeae6]/60">open_in_new</span>
         </a>
+        <button id="pwa-install-btn" type="button" data-pwa-install class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#141414] border border-[#DC2626]/70 hover:border-[#DC2626] hover:bg-[#DC2626]/15 text-white text-[11px] font-label-sm active:scale-95 transition-all">
+          <span class="material-symbols-outlined text-[15px] text-[#DC2626]">install_mobile</span>
+          <span>Acceso directo móvil</span>
+        </button>
       </div>
     </div>
 
@@ -226,10 +238,15 @@
         <h1 class="font-headline-sm text-sm sm:text-headline-sm font-extrabold text-white tracking-tight uppercase truncate px-2">
           Mesón de la Nabarrería
         </h1>
-        <button id="menu-lang-toggle" type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#141414] border border-[#2e2e2e] text-white font-label-bilingual text-[11px] hover:bg-[#1f1f1f] active:scale-95 transition-all duration-150">
-          <span class="material-symbols-outlined text-[15px]">translate</span>
-          <span id="menu-lang-toggle-label">EU</span>
-        </button>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="menu-pwa-install-btn" type="button" data-pwa-install aria-label="Añadir acceso directo al móvil" title="Añadir acceso directo al móvil" class="flex items-center justify-center w-8 h-8 rounded-full bg-[#141414] border border-[#DC2626]/60 text-[#DC2626] hover:bg-[#DC2626] hover:text-white active:scale-95 transition-all duration-150">
+            <span class="material-symbols-outlined text-[17px]">install_mobile</span>
+          </button>
+          <button id="menu-lang-toggle" type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#141414] border border-[#2e2e2e] text-white font-label-bilingual text-[11px] hover:bg-[#1f1f1f] active:scale-95 transition-all duration-150">
+            <span class="material-symbols-outlined text-[15px]">translate</span>
+            <span id="menu-lang-toggle-label">EU</span>
+          </button>
+        </div>
       </div>
       <!-- Sticky Category Quick-Jump Bar (6 categorías en 2 filas de 3 en móvil) -->
       <nav aria-label="Categorías de la carta" class="w-full bg-[#141414]/95 backdrop-blur-md border-t border-[#2e2e2e]/40">
@@ -617,6 +634,60 @@
       </nav>
     </div>
   </section>
+
+  <!-- PWA Mobile Shortcut Install Guide Modal -->
+  <div id="pwa-install-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="pwa-modal-title">
+    <div class="w-full max-w-sm bg-[#141414] border border-[#2e2e2e] rounded-DEFAULT p-5 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <img src="./pwa-192x192.png" alt="Icono Mesón" class="w-10 h-10 rounded-xl border border-[#2e2e2e] object-cover shrink-0" />
+          <div>
+            <p class="font-label-bilingual text-[10px] text-[#DC2626] uppercase tracking-widest">ACCESO DIRECTO</p>
+            <h3 id="pwa-modal-title" class="font-headline-sm text-base text-white leading-tight">Añadir al móvil</h3>
+          </div>
+        </div>
+        <button id="pwa-modal-close-x" type="button" aria-label="Cerrar" class="flex items-center justify-center w-8 h-8 rounded-full text-[#eaeae6]/70 hover:text-white hover:bg-[#1f1f1f] transition-colors">
+          <span class="material-symbols-outlined text-[18px]">close</span>
+        </button>
+      </div>
+
+      <p id="pwa-modal-desc" class="font-body-sm text-xs text-[#eaeae6]/85 leading-relaxed">
+        Guarda la carta del Mesón de la Nabarrería en la pantalla de inicio de tu móvil para abrirla en un toque.
+      </p>
+
+      <div id="pwa-guide-android" class="p-3 rounded-xl bg-[#0B0B0B] border border-[#2e2e2e] space-y-1">
+        <p class="font-label-md text-xs text-white flex items-center gap-1.5">
+          <span class="material-symbols-outlined text-[16px] text-[#DC2626]">android</span>
+          <span id="pwa-guide-android-title">Android (Google Chrome)</span>
+        </p>
+        <p id="pwa-guide-android-steps" class="font-body-sm text-xs text-[#eaeae6]/80 leading-relaxed">
+          1. Pulsa el menú <strong>(⋮)</strong> arriba a la derecha.<br />
+          2. Toca <strong>«Añadir a pantalla de inicio»</strong> o <strong>«Instalar aplicación»</strong>.
+        </p>
+      </div>
+
+      <div id="pwa-guide-ios" class="p-3 rounded-xl bg-[#0B0B0B] border border-[#2e2e2e] space-y-1">
+        <p class="font-label-md text-xs text-white flex items-center gap-1.5">
+          <span class="material-symbols-outlined text-[16px] text-[#DC2626]">phone_iphone</span>
+          <span id="pwa-guide-ios-title">iPhone / iPad (Safari)</span>
+        </p>
+        <p id="pwa-guide-ios-steps" class="font-body-sm text-xs text-[#eaeae6]/80 leading-relaxed">
+          1. Pulsa el botón <strong>Compartir</strong> abajo en Safari.<br />
+          2. Baja y toca <strong>«Añadir a pantalla de inicio»</strong>.
+        </p>
+      </div>
+
+      <button id="pwa-modal-close-btn" type="button" class="w-full py-2.5 rounded-full bg-[#DC2626] text-white font-label-md text-xs font-bold hover:bg-[#b91c1c] active:scale-95 transition-all">
+        Entendido
+      </button>
+    </div>
+  </div>
+
+  <!-- Offline Status Indicator -->
+  <div id="offline-indicator" class="hidden fixed bottom-4 left-4 z-50 items-center gap-2 px-3 py-1.5 rounded-full bg-[#1f1f1f] border border-[#ffb95f]/60 text-[#ffb95f] font-label-sm text-[11px] shadow-lg">
+    <span class="w-2 h-2 rounded-full bg-[#ffb95f] animate-pulse"></span>
+    <span id="offline-indicator-text">Sin conexión · Mostrando carta guardada</span>
+  </div>
 
   <!-- Toast Notification -->
   <div id="toast" role="status" aria-live="polite" class="fixed bottom-20 md:bottom-8 right-4 md:right-8 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-full bg-[#1f1f1f] border border-[#DC2626]/70 text-white font-label-md text-label-md shadow-lg">

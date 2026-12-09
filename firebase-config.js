@@ -57,7 +57,11 @@ export async function getActiveFirebaseConfig() {
   }
 
   try {
-    const response = await fetch("/firebase-applet-config.json", { cache: "no-store" });
+    const configUrl = new URL("./firebase-applet-config.json", import.meta.url).href;
+    let response = await fetch(configUrl, { cache: "no-store" });
+    if (!response.ok) {
+      response = await fetch("/firebase-applet-config.json", { cache: "no-store" });
+    }
     if (!response.ok) {
       throw new Error(`No se pudo cargar firebase-applet-config.json (${response.status})`);
     }
