@@ -30,6 +30,7 @@ service cloud.firestore {
     function isAdmin() {
       return isVerifiedUser() && (
         request.auth.token.email == 'richitarazona@gmail.com' ||
+        request.auth.token.email == 'richitarazon@gmail.com' ||
         request.auth.token.email == 'mesondelanabarreriasf@gmail.com' ||
         exists(/databases/$(database)/documents/admins/$(request.auth.uid))
       );
@@ -75,6 +76,7 @@ service cloud.firestore {
           'unidadPrecio',
           'orden',
           'visible',
+          'visibleReduced',
           'createdAt',
           'updatedAt'
         ])
@@ -89,6 +91,7 @@ service cloud.firestore {
         && data.unidadPrecio is string && data.unidadPrecio.size() <= 16
         && data.orden is number && data.orden >= -1000000 && data.orden <= 1000000
         && (!('visible' in data) || data.visible is bool)
+        && (!('visibleReduced' in data) || data.visibleReduced is bool)
         && data.createdAt is timestamp
         && data.updatedAt is timestamp;
     }
@@ -106,6 +109,13 @@ service cloud.firestore {
         && data.keys().hasOnly(['seeded', 'count', 'updatedAt'])
         && data.seeded is bool
         && data.count is number && data.count >= 0 && data.count <= 1000
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidMenuConfig(data) {
+      return data.keys().hasAll(['menuMode', 'updatedAt'])
+        && data.keys().hasOnly(['menuMode', 'updatedAt'])
+        && data.menuMode is string && data.menuMode in ['full', 'reduced']
         && data.updatedAt is timestamp;
     }
 
@@ -127,12 +137,24 @@ service cloud.firestore {
           incoming().diff(existing()).affectedKeys().hasOnly(['precioEntero', 'precioMedio', 'updatedAt']) ||
           incoming().diff(existing()).affectedKeys().hasOnly(['orden', 'updatedAt']) ||
           incoming().diff(existing()).affectedKeys().hasOnly(['visible', 'updatedAt']) ||
+          incoming().diff(existing()).affectedKeys().hasOnly(['visibleReduced', 'updatedAt']) ||
           incoming().diff(existing()).affectedKeys().hasOnly([
             'nombreEs', 'nombreEu', 'descripcionEs', 'descripcionEu',
-            'categoria', 'tieneMedio', 'precioEntero', 'precioMedio', 'unidadPrecio', 'orden', 'visible', 'updatedAt'
+            'categoria', 'tieneMedio', 'precioEntero', 'precioMedio', 'unidadPrecio', 'orden', 'visible', 'visibleReduced', 'updatedAt'
           ])
         );
       allow delete: if isAdmin() && isValidId(productoId);
+    }
+
+    // Public menu mode config (full vs reduced)
+    match /config/{configId} {
+      allow get: if configId == 'menu';
+      allow list: if false;
+      allow create, update: if isAdmin()
+        && configId == 'menu'
+        && isValidMenuConfig(incoming())
+        && incoming().updatedAt == request.time;
+      allow delete: if false;
     }
 
     // Admin allowlist

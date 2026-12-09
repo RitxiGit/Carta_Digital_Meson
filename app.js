@@ -105,9 +105,10 @@ const I18N = {
     pwaIosSteps: '1. Pulsa el botón <strong>Compartir</strong> abajo en Safari.<br />2. Baja y toca <strong>«Añadir a pantalla de inicio»</strong>.',
     pwaCloseBtn: 'Entendido',
     offlineText: 'Sin conexión · Mostrando carta guardada',
+    scrollTopLabel: 'Subir arriba',
+    reducedEmptyText: 'La carta reducida no tiene productos seleccionados todavía.',
   },
   eu: {
-    kicker: 'KARTA DIGITALA · IRUÑEA',
     heading: 'Eskaria mahaitik',
     subtitle: 'Aukeratu zure fritoak, entsaladak, bokatak, postreak eta ardoak.',
     celiac: 'Oharra: Zeliakoentzako ogia dugu',
@@ -135,14 +136,16 @@ const I18N = {
     orderRemovedToast: 'Produktua eskaritik kenduta',
     langSwitchLabel: 'ES',
     productsCount: (n) => `${n} produktu`,
-    pwaInstallBtn: 'Lasterbidea mugikorrean',
-    pwaInstalledToast: 'Lasterbidea hasierako pantailan gehituta',
-    pwaModalTitle: 'Gehitu mugikorrean',
-    pwaModalDesc: 'Gorde Mesón de la Nabarrería-ko karta zure mugikorraren hasierako pantailan ukitu bakarrean irekitzeko.',
-    pwaAndroidSteps: '1. Sakatu goiko eskuineko <strong>(⋮)</strong> menua.<br />2. Sakatu <strong>«Gehitu hasierako pantailan»</strong> edo <strong>«Instalatu aplikazioa»</strong>.',
-    pwaIosSteps: '1. Sakatu beheko <strong>Partekatu</strong> botoia Safarin.<br />2. Jaitsi eta sakatu <strong>«Gehitu hasierako pantailan»</strong>.',
-    pwaCloseBtn: 'Ados',
-    offlineText: 'Konexiorik gabe · Gordetako karta ikusten',
+    pwaInstallBtn: 'Acceso directo móvil',
+    pwaInstalledToast: 'Acceso directo añadido a tu pantalla de inicio',
+    pwaModalTitle: 'Añadir al móvil',
+    pwaModalDesc: 'Guarda la carta del Mesón de la Nabarrería en la pantalla de inicio de tu móvil para abrirla en un toque.',
+    pwaAndroidSteps: '1. Pulsa el menú <strong>(⋮)</strong> arriba a la derecha.<br />2. Toca <strong>«Añadir a pantalla de inicio»</strong> o <strong>«Instalar aplicación»</strong>.',
+    pwaIosSteps: '1. Pulsa el botón <strong>Compartir</strong> abajo en Safari.<br />2. Baja y toca <strong>«Añadir a pantalla de inicio»</strong>.',
+    pwaCloseBtn: 'Entendido',
+    offlineText: 'Sin conexión · Mostrando carta guardada',
+    scrollTopLabel: 'Subir arriba',
+    reducedEmptyText: 'La carta reducida no tiene productos seleccionados todavía.',
   },
 };
 
@@ -179,7 +182,9 @@ const state = {
   adminUnlocked: isStoredAdminSessionValid,
   adminEmail: isStoredAdminSessionValid ? storedAdminEmail.trim().toLowerCase() : '',
   adminFilter: 'ALL',
-  adminTab: 'products', // 'products' | 'visibility'
+  adminReducedFilter: 'ALL',
+  adminTab: 'products', // 'products' | 'reduced'
+  menuMode: 'full', // 'full' | 'reduced'
   authReady: false,
   authUser: null,
   isManualConfig: false,
@@ -191,6 +196,7 @@ let db = null;
 let auth = null;
 let googleProvider = null;
 let unsubscribeProducts = null;
+let unsubscribeMenuConfig = null;
 let toastTimer = null;
 
 // ----------------------------------------------------------------------------
@@ -386,11 +392,35 @@ async function initFirebase() {
     });
 
     subscribeToProductos();
+    subscribeToMenuConfig();
   } catch (err) {
     console.error('Error inicializando Firebase:', err);
     state.products = [...INITIAL_PRODUCTS];
     renderActiveView();
   }
+}
+
+function subscribeToMenuConfig() {
+  if (!db) return;
+  if (unsubscribeMenuConfig) {
+    unsubscribeMenuConfig();
+    unsubscribeMenuConfig = null;
+  }
+
+  unsubscribeMenuConfig = onSnapshot(
+    doc(db, 'config', 'menu'),
+    (snap) => {
+      const data = snap.exists() ? snap.data() : null;
+      const mode = data && data.menuMode === 'reduced' ? 'reduced' : 'full';
+      state.menuMode = mode;
+      state.adminTab = mode === 'reduced' ? 'reduced' : 'products';
+      syncAdminTabUI();
+      renderActiveView();
+    },
+    (error) => {
+      console.warn('No se pudo leer config/menu:', error && error.message ? error.message : error);
+    }
+  );
 }
 
 async function testConnection() {
@@ -473,6 +503,7 @@ async function seedInitialProductsIfEmpty(silent = false) {
         unidadPrecio: (item.unidadPrecio || '').slice(0, 16),
         orden: Number(item.orden),
         visible: true,
+        visibleReduced: false,
         createdAt: serverTimestamp(),
         updatedAt: serverTimestamp(),
       });
@@ -537,6 +568,7 @@ async function syncPostresSeedIfNeeded() {
         unidadPrecio: '',
         orden: d.orden,
         visible: true,
+        visibleReduced: false,
         createdAt: serverTimestamp(),
         updatedAt: serverTimestamp(),
       });
@@ -587,6 +619,7 @@ async function syncVinosSeedIfNeeded() {
         unidadPrecio: '',
         orden: d.orden,
         visible: true,
+        visibleReduced: false,
         createdAt: serverTimestamp(),
         updatedAt: serverTimestamp(),
       });
@@ -638,6 +671,7 @@ async function syncRacionesRabasBravasIfNeeded() {
         unidadPrecio: '',
         orden: baseOrden - 5,
         visible: true,
+        visibleReduced: false,
         createdAt: serverTimestamp(),
         updatedAt: serverTimestamp(),
       });
@@ -663,6 +697,7 @@ async function syncRacionesRabasBravasIfNeeded() {
         unidadPrecio: '',
         orden: baseOrden,
         visible: true,
+        visibleReduced: false,
         createdAt: serverTimestamp(),
         updatedAt: serverTimestamp(),
       });
@@ -699,7 +734,7 @@ function renderActiveView() {
   else if (state.view === 'order') renderOrderView();
   else if (state.view === 'admin' && state.adminUnlocked) {
     renderAdminList();
-    renderAdminVisibilityList();
+    renderAdminReducedList();
   }
 }
 
@@ -708,14 +743,17 @@ function renderActiveView() {
 // ----------------------------------------------------------------------------
 function renderMenu() {
   const t = I18N[state.lang];
-  document.getElementById('menu-kicker').textContent = t.kicker;
   document.getElementById('menu-heading').textContent = t.heading;
   document.getElementById('menu-subtitle').textContent = t.subtitle;
   document.getElementById('menu-celiac-note').textContent = t.celiac;
   document.getElementById('menu-hours').innerHTML = t.hours;
   document.getElementById('menu-lang-toggle-label').textContent = t.langSwitchLabel;
 
-  const products = getActiveProducts().filter((p) => p.visible !== false);
+  const allProducts = getActiveProducts();
+  const products =
+    state.menuMode === 'reduced'
+      ? allProducts.filter((p) => p.visibleReduced === true)
+      : allProducts;
 
   // Build visible category list (hide categories with 0 visible products)
   const visibleCategories = CATEGORY_DEFINITIONS.filter((cat) => {
@@ -757,6 +795,16 @@ function renderMenu() {
 
   // Render sections
   const sectionsEl = document.getElementById('menu-sections');
+  if (visibleCategories.length === 0) {
+    sectionsEl.innerHTML = `
+      <div class="py-10 px-4 rounded-DEFAULT bg-[#141414] border border-[#2e2e2e] text-center text-[#eaeae6]/80 font-body-sm">
+        ${escapeHtml(t.reducedEmptyText)}
+      </div>
+    `;
+    updateOrderBar();
+    return;
+  }
+
   sectionsEl.innerHTML = visibleCategories
     .map((cat) => {
       const title = state.lang === 'eu' ? cat.eu : cat.es;
@@ -826,30 +874,23 @@ function renderMenuCard(item) {
     const isEntero = selected === 'entero';
     const hasSelection = isMedio || isEntero;
 
-    const pillBase = 'size-pill px-3.5 py-2 rounded-full font-label-md text-label-md active:scale-95 transition-all duration-150 tabular-nums border whitespace-nowrap';
-    const pillSelected = 'bg-[#DC2626] border-[#DC2626] text-white font-bold shadow-[0_0_16px_rgba(220,38,38,0.25)]';
+    const pillSelected = 'bg-[#DC2626] border-[#DC2626] text-white font-bold shadow-[0_0_12px_rgba(220,38,38,0.25)]';
     const pillNeutral = 'bg-[#1b1b1d] border-white/15 text-[#eaeae6] hover:border-white/35 hover:text-white';
 
-    const addBtnCls = hasSelection
-      ? 'add-dual-btn shrink-0 px-4 py-2 rounded-full bg-[#DC2626] text-white font-label-md text-label-md font-bold hover:bg-[#b91c1c] active:scale-95 transition-all duration-150 whitespace-nowrap'
-      : 'add-dual-btn shrink-0 px-4 py-2 rounded-full bg-[#1b1b1d] border border-white/10 text-white/45 font-label-md text-label-md font-semibold active:scale-95 transition-all duration-150 whitespace-nowrap';
-
     return `
-      <article class="menu-dual-card bg-[#141414] border border-[#2e2e2e] rounded-DEFAULT p-3 sm:p-3.5 space-y-2" data-product-id="${escapeHtml(item.id)}">
+      <article class="menu-dual-card bg-[#141414] border border-[#2e2e2e] rounded-DEFAULT p-2.5 sm:p-3 space-y-1.5" data-product-id="${escapeHtml(item.id)}">
         <div class="min-w-0">
           <h5 class="font-headline-sm text-sm sm:text-base text-white leading-snug">${escapeHtml(name)}</h5>
-          ${desc ? `<p class="font-body-sm text-xs sm:text-sm text-[#EAEAE6]/80 mt-0.5">${escapeHtml(desc)}</p>` : ''}
+          ${desc ? `<p class="font-body-sm text-[11px] sm:text-xs text-[#EAEAE6]/80 mt-0.5 leading-tight">${escapeHtml(desc)}</p>` : ''}
         </div>
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div class="flex flex-wrap items-center gap-1.5 size-pills-group">
-            <button type="button" data-size="medio" aria-pressed="${isMedio}" class="size-pill px-3 py-1.5 rounded-full text-xs sm:text-sm active:scale-95 transition-all duration-150 tabular-nums border whitespace-nowrap ${isMedio ? pillSelected : pillNeutral}">
-              ${escapeHtml(t.medioLabel)} · ${escapeHtml(formatEuro(item.precioMedio))}
-            </button>
-            <button type="button" data-size="entero" aria-pressed="${isEntero}" class="size-pill px-3 py-1.5 rounded-full text-xs sm:text-sm active:scale-95 transition-all duration-150 tabular-nums border whitespace-nowrap ${isEntero ? pillSelected : pillNeutral}">
-              ${escapeHtml(t.enteroLabel)} · ${escapeHtml(formatEuro(item.precioEntero))}
-            </button>
-          </div>
-          <button type="button" class="add-dual-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs sm:text-sm ${hasSelection ? 'bg-[#DC2626] text-white font-bold hover:bg-[#b91c1c] shadow-[0_0_12px_rgba(220,38,38,0.2)]' : 'bg-[#1b1b1d] border border-white/10 text-white/40 font-semibold'} active:scale-95 transition-all duration-150 whitespace-nowrap" ${hasSelection ? '' : 'aria-disabled="true"'}>
+        <div class="grid grid-cols-3 gap-1.5 pt-0.5 items-stretch size-pills-group">
+          <button type="button" data-size="medio" aria-pressed="${isMedio}" class="size-pill py-1.5 px-1 sm:px-2 rounded-full font-label-sm text-[11px] sm:text-xs text-center active:scale-95 transition-all duration-150 tabular-nums border whitespace-nowrap truncate ${isMedio ? pillSelected : pillNeutral}">
+            ${escapeHtml(t.medioTag)} · ${escapeHtml(formatEuro(item.precioMedio))}
+          </button>
+          <button type="button" data-size="entero" aria-pressed="${isEntero}" class="size-pill py-1.5 px-1 sm:px-2 rounded-full font-label-sm text-[11px] sm:text-xs text-center active:scale-95 transition-all duration-150 tabular-nums border whitespace-nowrap truncate ${isEntero ? pillSelected : pillNeutral}">
+            ${escapeHtml(t.enteroTag)} · ${escapeHtml(formatEuro(item.precioEntero))}
+          </button>
+          <button type="button" class="add-dual-btn py-1.5 px-1 sm:px-2 rounded-full font-label-sm text-[11px] sm:text-xs font-bold text-center active:scale-95 transition-all duration-150 whitespace-nowrap truncate ${hasSelection ? 'bg-[#DC2626] text-white hover:bg-[#b91c1c] shadow-[0_0_12px_rgba(220,38,38,0.25)]' : 'bg-[#1b1b1d] border border-white/10 text-white/40'}" ${hasSelection ? '' : 'aria-disabled="true"'}>
             ${escapeHtml(t.addBtn)}
           </button>
         </div>
@@ -863,19 +904,23 @@ function renderMenuCard(item) {
   const priceText = `${formatEuro(item.precioEntero)}${unitSuffix}`;
 
   return `
-    <article class="menu-single-card bg-[#141414] border border-[#2e2e2e] rounded-DEFAULT p-3 sm:p-3.5 flex items-center justify-between gap-3" data-product-id="${escapeHtml(item.id)}">
+    <article class="menu-single-card bg-[#141414] border border-[#2e2e2e] rounded-DEFAULT p-2.5 sm:p-3 flex items-center justify-between gap-3" data-product-id="${escapeHtml(item.id)}">
       <div class="min-w-0 flex-1">
         <h4 class="font-headline-sm text-sm sm:text-base text-white leading-snug">${escapeHtml(name)}</h4>
-        ${desc ? `<p class="font-body-sm text-xs sm:text-sm text-[#EAEAE6]/80 mt-0.5">${escapeHtml(desc)}</p>` : ''}
+        ${desc ? `<p class="font-body-sm text-[11px] sm:text-xs text-[#EAEAE6]/80 mt-0.5 leading-tight">${escapeHtml(desc)}</p>` : ''}
       </div>
-      <div class="shrink-0 flex flex-col items-end gap-1.5">
-        <span class="text-xs sm:text-sm font-bold text-[#DC2626] tabular-nums whitespace-nowrap">${escapeHtml(priceText)}</span>
-        ${isVinos ? '' : `
-          <button type="button" class="add-single-btn px-3.5 py-1.5 rounded-full bg-[#DC2626] text-white text-xs sm:text-sm font-semibold hover:bg-[#b91c1c] active:scale-95 transition-all duration-150 whitespace-nowrap">
+      ${isVinos ? `
+        <span class="shrink-0 text-xs sm:text-sm font-bold text-[#DC2626] tabular-nums whitespace-nowrap">
+          ${escapeHtml(priceText)}
+        </span>
+      ` : `
+        <div class="shrink-0 w-[92px] sm:w-[104px] flex flex-col items-center gap-1">
+          <span class="text-xs sm:text-sm font-bold text-white tabular-nums whitespace-nowrap leading-none">${escapeHtml(priceText)}</span>
+          <button type="button" class="add-single-btn w-full py-1 px-2.5 rounded-full bg-[#DC2626] hover:bg-[#b91c1c] text-white text-[11px] sm:text-xs font-bold text-center active:scale-95 transition-all duration-150 whitespace-nowrap">
             ${escapeHtml(t.addBtn)}
           </button>
-        `}
-      </div>
+        </div>
+      `}
     </article>
   `;
 }
@@ -900,18 +945,18 @@ function attachMenuCardListeners() {
         const active = btn.dataset.size === selected;
         btn.setAttribute('aria-pressed', active ? 'true' : 'false');
         btn.className = active
-          ? 'size-pill px-3.5 py-2 rounded-full font-label-md text-label-md active:scale-95 transition-all duration-150 tabular-nums border whitespace-nowrap bg-[#DC2626] border-[#DC2626] text-white font-bold shadow-[0_0_16px_rgba(220,38,38,0.25)]'
-          : 'size-pill px-3.5 py-2 rounded-full font-label-md text-label-md active:scale-95 transition-all duration-150 tabular-nums border whitespace-nowrap bg-[#1b1b1d] border-white/15 text-[#eaeae6] hover:border-white/35 hover:text-white';
+          ? 'size-pill py-1.5 px-1 sm:px-2 rounded-full font-label-sm text-[11px] sm:text-xs text-center active:scale-95 transition-all duration-150 tabular-nums border whitespace-nowrap truncate bg-[#DC2626] border-[#DC2626] text-white font-bold shadow-[0_0_12px_rgba(220,38,38,0.25)]'
+          : 'size-pill py-1.5 px-1 sm:px-2 rounded-full font-label-sm text-[11px] sm:text-xs text-center active:scale-95 transition-all duration-150 tabular-nums border whitespace-nowrap truncate bg-[#1b1b1d] border-white/15 text-[#eaeae6] hover:border-white/35 hover:text-white';
       });
 
       if (selected) {
         addBtn.removeAttribute('aria-disabled');
         addBtn.className =
-          'add-dual-btn shrink-0 px-4 py-2 rounded-full bg-[#DC2626] text-white font-label-md text-label-md font-bold hover:bg-[#b91c1c] active:scale-95 transition-all duration-150 whitespace-nowrap';
+          'add-dual-btn py-1.5 px-1 sm:px-2 rounded-full font-label-sm text-[11px] sm:text-xs font-bold text-center active:scale-95 transition-all duration-150 whitespace-nowrap truncate bg-[#DC2626] text-white hover:bg-[#b91c1c] shadow-[0_0_12px_rgba(220,38,38,0.25)]';
       } else {
         addBtn.setAttribute('aria-disabled', 'true');
         addBtn.className =
-          'add-dual-btn shrink-0 px-4 py-2 rounded-full bg-[#1b1b1d] border border-white/10 text-white/45 font-label-md text-label-md font-semibold active:scale-95 transition-all duration-150 whitespace-nowrap';
+          'add-dual-btn py-1.5 px-1 sm:px-2 rounded-full font-label-sm text-[11px] sm:text-xs font-semibold text-center active:scale-95 transition-all duration-150 whitespace-nowrap truncate bg-[#1b1b1d] border border-white/10 text-white/40';
       }
     }
 
@@ -988,9 +1033,6 @@ function addProductToOrder(product, size) {
 
   saveOrderToStorage();
   updateOrderBar();
-
-  // Scroll smoothly to top to show the order summary bar right below header/celiac note
-  window.scrollTo({ top: 0, behavior: 'smooth' });
 
   const t = I18N[state.lang];
   const baseName = state.lang === 'eu' ? product.nombreEu : product.nombreEs;
@@ -1115,7 +1157,7 @@ function renderAdminGateOrPanel() {
     updateAdminAuthBanner();
     syncAdminTabUI();
     renderAdminList();
-    renderAdminVisibilityList();
+    renderAdminReducedList();
   } else {
     lockScreen.classList.remove('hidden');
     panel.classList.add('hidden');
@@ -1124,42 +1166,55 @@ function renderAdminGateOrPanel() {
   }
 }
 
-function updateAdminHiddenCountPill() {
-  const pill = document.getElementById('admin-hidden-count-pill');
+function updateAdminReducedCountPill() {
+  const pill = document.getElementById('admin-reduced-count-pill');
   if (!pill) return;
-  const hiddenCount = getActiveProducts().filter((p) => p.visible === false).length;
-  pill.textContent = String(hiddenCount);
-  pill.classList.toggle('hidden', hiddenCount === 0);
+  const reducedCount = getActiveProducts().filter((p) => p.visibleReduced === true).length;
+  pill.textContent = String(reducedCount);
+  pill.classList.toggle('hidden', reducedCount === 0);
 }
 
 function syncAdminTabUI() {
   const tabProducts = document.getElementById('admin-tab-products');
-  const tabVisibility = document.getElementById('admin-tab-visibility');
-  const isVisibility = state.adminTab === 'visibility';
+  const tabReduced = document.getElementById('admin-tab-reduced');
+  const modeBadge = document.getElementById('admin-active-mode-badge');
+  const isReduced = state.adminTab === 'reduced';
 
-  if (tabProducts) tabProducts.classList.toggle('hidden', isVisibility);
-  if (tabVisibility) tabVisibility.classList.toggle('hidden', !isVisibility);
+  if (tabProducts) tabProducts.classList.toggle('hidden', isReduced);
+  if (tabReduced) tabReduced.classList.toggle('hidden', !isReduced);
 
   const activeCls =
-    'inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[#DC2626] text-white font-label-md text-xs font-bold transition-all';
+    'inline-flex items-center gap-1.5 px-3 sm:px-4 py-1.5 rounded-full bg-[#DC2626] text-white font-label-md text-[11px] sm:text-xs font-bold transition-all whitespace-nowrap';
   const inactiveCls =
-    'inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[#141414] border border-[#2e2e2e] text-[#eaeae6] hover:border-[#DC2626] hover:text-white font-label-md text-xs font-semibold transition-all';
+    'inline-flex items-center gap-1.5 px-3 sm:px-4 py-1.5 rounded-full bg-[#141414] border border-[#2e2e2e] text-[#eaeae6] hover:border-[#DC2626] hover:text-white font-label-md text-[11px] sm:text-xs font-semibold transition-all whitespace-nowrap';
 
   document.querySelectorAll('[data-admin-tab]').forEach((btn) => {
     const active = btn.dataset.adminTab === state.adminTab;
     btn.className = active ? activeCls : inactiveCls;
   });
 
-  updateAdminHiddenCountPill();
+  if (modeBadge) {
+    modeBadge.innerHTML =
+      state.menuMode === 'reduced'
+        ? 'Carta pública: <strong class="text-[#DC2626]">Reducida</strong>'
+        : 'Carta pública: <strong class="text-white">Completa</strong>';
+  }
+
+  updateAdminReducedCountPill();
 }
 
-function setAdminTab(tabName) {
-  state.adminTab = tabName === 'visibility' ? 'visibility' : 'products';
+async function setAdminTab(tabName) {
+  const nextTab = tabName === 'reduced' ? 'reduced' : 'products';
+  const nextMode = nextTab === 'reduced' ? 'reduced' : 'full';
+  state.adminTab = nextTab;
+  state.menuMode = nextMode;
   syncAdminTabUI();
-  if (state.adminTab === 'visibility') {
-    renderAdminVisibilityList();
+  if (state.adminTab === 'reduced') {
+    renderAdminReducedList();
   }
   window.scrollTo({ top: 0, behavior: 'auto' });
+
+  await saveMenuModeToFirestore(nextMode);
 }
 
 function updateAdminAuthBanner() {
@@ -1182,7 +1237,7 @@ function updateAdminAuthBanner() {
     const emailNote = state.adminEmail ? `Sesión local (${state.adminEmail}). ` : '';
     statusEl.textContent = state.isManualConfig
       ? `${emailNote}Firebase conectado con tu configuración manual.`
-      : `${emailNote}Paso necesario para guardar cambios: pulsa "Conectar Google Admin" con tu cuenta administradora (así nadie externo puede editar tu carta).`;
+      : `${emailNote}Pulsa "Conectar Google" a la derecha para sincronizar y guardar cambios en Firestore.`;
     if (bannerEl) {
       bannerEl.classList.toggle('border-[#DC2626]', !state.isManualConfig);
       bannerEl.classList.toggle('border-[#2e2e2e]', state.isManualConfig);
@@ -1316,105 +1371,100 @@ function renderAdminList() {
     }
 
     const posNumber = idx + 1;
-    const isHidden = product.visible === false;
-    const visibleCheckboxControl = `
-      <label class="flex flex-col items-center cursor-pointer select-none px-1.5" title="${isHidden ? 'Mostrar producto en la carta' : 'Ocultar producto de la carta'}">
-        <span class="text-[10px] font-label-sm text-[#eaeae6]/75 leading-none mb-1">Visible</span>
-        <span class="h-[34px] flex items-center justify-center">
-          <input type="checkbox" class="admin-row-visible-checkbox w-4 h-4 rounded border-[#525252] bg-[#0B0B0B] text-[#DC2626] focus:ring-[#DC2626] focus:ring-offset-0 cursor-pointer" ${!isHidden ? 'checked' : ''} aria-label="Visible en la carta" />
-        </span>
-      </label>
-    `;
-    const priceControls = product.tieneMedio
-      ? `
-        <div class="flex items-center gap-1.5 shrink-0 self-end sm:self-auto">
-          ${visibleCheckboxControl}
-          <div class="flex flex-col items-center">
-            <span class="text-[10px] font-label-sm text-[#eaeae6]/75 leading-none mb-1">Entero</span>
-            <input type="number" min="0" step="0.05" value="${Number(product.precioEntero).toFixed(2)}" aria-label="Precio Entero" class="admin-price-entero w-16 font-label-sm text-label-sm font-bold text-white px-2 py-1.5 rounded-lg bg-[#0B0B0B] border border-[#2e2e2e] focus:border-[#DC2626] focus:ring-0 focus:outline-none text-center tabular-nums" />
-          </div>
-          <div class="flex flex-col items-center">
-            <span class="text-[10px] font-label-sm text-[#eaeae6]/75 leading-none mb-1">1/2</span>
-            <input type="number" min="0" step="0.05" value="${Number(product.precioMedio).toFixed(2)}" aria-label="Precio Medio 1/2" class="admin-price-medio w-16 font-label-sm text-label-sm font-bold text-white px-2 py-1.5 rounded-lg bg-[#0B0B0B] border border-[#2e2e2e] focus:border-[#DC2626] focus:ring-0 focus:outline-none text-center tabular-nums" />
-          </div>
-          <button type="button" class="admin-save-prices-btn inline-flex items-center justify-center w-10 h-10 rounded-full bg-[#1f1f1f] text-[#eaeae6] hover:text-white hover:bg-[#DC2626] active:scale-95 transition-all duration-150" title="Guardar precios">
-            <span class="material-symbols-outlined text-[18px]">save</span>
-          </button>
-          <button type="button" class="admin-delete-btn inline-flex items-center justify-center w-10 h-10 rounded-full bg-[#DC2626] text-white hover:bg-[#b91c1c] active:scale-95 transition-all duration-150" title="Eliminar producto">
-            <span class="material-symbols-outlined text-[18px]">delete</span>
-          </button>
-        </div>
-      `
-      : `
-        <div class="flex items-center gap-1.5 shrink-0 self-end sm:self-auto">
-          ${visibleCheckboxControl}
-          <div class="flex flex-col items-center">
-            <span class="text-[10px] font-label-sm text-[#eaeae6]/75 leading-none mb-1">Precio${product.unidadPrecio ? ` (${escapeHtml(product.unidadPrecio)})` : ''}</span>
-            <input type="number" min="0" step="0.05" value="${Number(product.precioEntero).toFixed(2)}" aria-label="Precio único" class="admin-price-entero w-20 font-label-sm text-label-sm font-bold text-white px-2 py-1.5 rounded-lg bg-[#0B0B0B] border border-[#2e2e2e] focus:border-[#DC2626] focus:ring-0 focus:outline-none text-center tabular-nums" />
-          </div>
-          <button type="button" class="admin-save-prices-btn inline-flex items-center justify-center w-10 h-10 rounded-full bg-[#1f1f1f] text-[#eaeae6] hover:text-white hover:bg-[#DC2626] active:scale-95 transition-all duration-150" title="Guardar precio">
-            <span class="material-symbols-outlined text-[18px]">save</span>
-          </button>
-          <button type="button" class="admin-delete-btn inline-flex items-center justify-center w-10 h-10 rounded-full bg-[#DC2626] text-white hover:bg-[#b91c1c] active:scale-95 transition-all duration-150" title="Eliminar producto">
-            <span class="material-symbols-outlined text-[18px]">delete</span>
-          </button>
-        </div>
-      `;
-
-    rowsHtml.push(`
-      <article class="product-row bg-[#141414] rounded-DEFAULT border ${isHidden ? 'border-[#2e2e2e]/60 opacity-60' : 'border-[#2e2e2e]'} px-3.5 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3 hover:border-[#525252] transition-colors" data-product-id="${escapeHtml(product.id)}" data-category="${escapeHtml(product.categoria)}" draggable="true">
-        <div class="flex items-center gap-2.5 min-w-0 flex-1">
-          <span class="drag-handle material-symbols-outlined text-[#eaeae6]/70 hover:text-white cursor-grab active:cursor-grabbing select-none shrink-0 p-1 -ml-1" title="Arrastrar para reordenar">drag_indicator</span>
-          <div class="min-w-0 flex-1">
-            <div class="flex items-center gap-2 min-w-0">
-              <span class="font-label-sm text-label-sm text-[#DC2626] tabular-nums shrink-0">#${posNumber}</span>
-              <h3 class="font-headline-sm text-body-md font-semibold text-white truncate">${escapeHtml(product.nombreEs)}</h3>
-              ${isHidden ? '<span class="px-2 py-0.5 rounded-full bg-[#DC2626]/20 border border-[#DC2626]/40 text-[#ff9f95] font-label-sm text-[10px] font-semibold uppercase tracking-wide shrink-0">Oculto</span>' : ''}
+    if (product.tieneMedio) {
+      rowsHtml.push(`
+        <article class="product-row bg-[#141414] rounded-DEFAULT border border-[#2e2e2e] px-3 py-2.5 sm:px-3.5 sm:py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-3 hover:border-[#525252] transition-colors" data-product-id="${escapeHtml(product.id)}" data-category="${escapeHtml(product.categoria)}" draggable="true">
+          <div class="flex items-center gap-2 min-w-0 flex-1">
+            <span class="drag-handle material-symbols-outlined text-[#eaeae6]/60 hover:text-white cursor-grab active:cursor-grabbing select-none shrink-0 p-0.5 text-[20px]" title="Arrastrar para reordenar">drag_indicator</span>
+            <span class="font-label-sm text-xs sm:text-sm text-[#DC2626] tabular-nums shrink-0 font-bold">#${posNumber}</span>
+            <div class="min-w-0 flex-1">
+              <h3 class="font-headline-sm text-xs sm:text-sm font-semibold text-white truncate leading-tight">${escapeHtml(product.nombreEs)}</h3>
+              <p class="font-label-sm text-[10px] sm:text-xs text-[#eaeae6]/60 truncate leading-tight">${escapeHtml(product.nombreEu)} · ${escapeHtml(product.categoria)}</p>
             </div>
-            <p class="font-label-sm text-label-sm text-[#eaeae6]/60 truncate">${escapeHtml(product.nombreEu)} · ${escapeHtml(product.categoria)}</p>
           </div>
-        </div>
-        ${priceControls}
-      </article>
-    `);
+          <div class="flex items-center gap-1.5 shrink-0 self-end sm:self-auto">
+            <div class="flex flex-col items-center">
+              <span class="text-[9px] font-label-sm text-[#eaeae6]/75 leading-none mb-0.5">Entero</span>
+              <input type="number" min="0" step="0.05" value="${Number(product.precioEntero).toFixed(2)}" aria-label="Precio Entero" class="admin-price-entero w-14 sm:w-16 font-label-sm text-xs sm:text-sm font-bold text-white px-1.5 py-1 sm:py-1.5 rounded-lg bg-[#0B0B0B] border border-[#2e2e2e] focus:border-[#DC2626] focus:ring-0 focus:outline-none text-center tabular-nums" />
+            </div>
+            <div class="flex flex-col items-center">
+              <span class="text-[9px] font-label-sm text-[#eaeae6]/75 leading-none mb-0.5">1/2</span>
+              <input type="number" min="0" step="0.05" value="${Number(product.precioMedio).toFixed(2)}" aria-label="Precio Medio 1/2" class="admin-price-medio w-14 sm:w-16 font-label-sm text-xs sm:text-sm font-bold text-white px-1.5 py-1 sm:py-1.5 rounded-lg bg-[#0B0B0B] border border-[#2e2e2e] focus:border-[#DC2626] focus:ring-0 focus:outline-none text-center tabular-nums" />
+            </div>
+            <button type="button" class="admin-save-prices-btn inline-flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#1f1f1f] text-[#eaeae6] hover:text-white hover:bg-[#DC2626] active:scale-95 transition-all duration-150 shrink-0" title="Guardar precios">
+              <span class="material-symbols-outlined text-[16px] sm:text-[18px]">save</span>
+            </button>
+            <button type="button" class="admin-delete-btn inline-flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#DC2626] text-white hover:bg-[#b91c1c] active:scale-95 transition-all duration-150 shrink-0" title="Eliminar producto">
+              <span class="material-symbols-outlined text-[16px] sm:text-[18px]">delete</span>
+            </button>
+          </div>
+        </article>
+      `);
+    } else {
+      rowsHtml.push(`
+        <article class="product-row bg-[#141414] rounded-DEFAULT border border-[#2e2e2e] px-2.5 py-2 sm:px-3 sm:py-2.5 flex items-center justify-between gap-2 hover:border-[#525252] transition-colors" data-product-id="${escapeHtml(product.id)}" data-category="${escapeHtml(product.categoria)}" draggable="true">
+          <div class="flex items-center gap-1.5 sm:gap-2 min-w-0 flex-1">
+            <span class="drag-handle material-symbols-outlined text-[#eaeae6]/60 hover:text-white cursor-grab active:cursor-grabbing select-none shrink-0 p-0.5 text-[18px] sm:text-[20px]" title="Arrastrar para reordenar">drag_indicator</span>
+            <span class="font-label-sm text-xs sm:text-sm text-[#DC2626] tabular-nums shrink-0 font-bold">#${posNumber}</span>
+            <div class="min-w-0 flex-1">
+              <h3 class="font-headline-sm text-xs sm:text-sm font-semibold text-white truncate leading-tight">${escapeHtml(product.nombreEs)}</h3>
+              <p class="font-label-sm text-[10px] text-[#eaeae6]/60 truncate leading-tight">${escapeHtml(product.nombreEu)}${product.unidadPrecio ? ` · (${escapeHtml(product.unidadPrecio)})` : ''}</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-1 sm:gap-1.5 shrink-0">
+            <input type="number" min="0" step="0.05" value="${Number(product.precioEntero).toFixed(2)}" aria-label="Precio" class="admin-price-entero w-14 sm:w-18 font-label-sm text-xs sm:text-sm font-bold text-white px-1.5 py-1 sm:py-1.5 rounded-lg bg-[#0B0B0B] border border-[#2e2e2e] focus:border-[#DC2626] focus:ring-0 focus:outline-none text-center tabular-nums" />
+            <button type="button" class="admin-save-prices-btn inline-flex items-center justify-center w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#1f1f1f] text-[#eaeae6] hover:text-white hover:bg-[#DC2626] active:scale-95 transition-all duration-150 shrink-0" title="Guardar precio">
+              <span class="material-symbols-outlined text-[15px] sm:text-[17px]">save</span>
+            </button>
+            <button type="button" class="admin-delete-btn inline-flex items-center justify-center w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#DC2626] text-white hover:bg-[#b91c1c] active:scale-95 transition-all duration-150 shrink-0" title="Eliminar producto">
+              <span class="material-symbols-outlined text-[15px] sm:text-[17px]">delete</span>
+            </button>
+          </div>
+        </article>
+      `);
+    }
   });
 
   listEl.innerHTML = rowsHtml.join('');
   attachAdminRowListeners(listEl);
-  updateAdminHiddenCountPill();
+  updateAdminReducedCountPill();
 }
 
-function renderAdminVisibilityList() {
-  const listEl = document.getElementById('admin-visibility-list');
-  const summaryEl = document.getElementById('admin-visibility-summary');
-  const showAllBtn = document.getElementById('admin-show-all-btn');
+function renderAdminReducedList() {
+  const listEl = document.getElementById('admin-reduced-list');
+  const summaryEl = document.getElementById('admin-reduced-summary');
+  const uncheckAllBtn = document.getElementById('admin-uncheck-all-btn');
   if (!listEl) return;
 
   const allProducts = getSortedAdminProducts();
-  const visibleCount = allProducts.filter((p) => p.visible !== false).length;
-  const hiddenCount = allProducts.length - visibleCount;
+  const selectedCount = allProducts.filter((p) => p.visibleReduced === true).length;
 
   if (summaryEl) {
-    summaryEl.textContent = `${visibleCount} visibles · ${hiddenCount} ocultos`;
+    summaryEl.textContent = `${selectedCount} seleccionados · ${allProducts.length} totales`;
   }
-  if (showAllBtn) {
-    showAllBtn.disabled = hiddenCount === 0;
-    showAllBtn.classList.toggle('opacity-50', hiddenCount === 0);
-    showAllBtn.classList.toggle('cursor-not-allowed', hiddenCount === 0);
+  if (uncheckAllBtn) {
+    uncheckAllBtn.disabled = selectedCount === 0;
+    uncheckAllBtn.classList.toggle('opacity-50', selectedCount === 0);
+    uncheckAllBtn.classList.toggle('cursor-not-allowed', selectedCount === 0);
   }
-  updateAdminHiddenCountPill();
+  updateAdminReducedCountPill();
 
-  if (allProducts.length === 0) {
+  const filteredProducts =
+    state.adminReducedFilter === 'ALL'
+      ? allProducts
+      : allProducts.filter((p) => p.categoria === state.adminReducedFilter);
+
+  if (filteredProducts.length === 0) {
     listEl.innerHTML = `
       <div class="p-6 rounded-DEFAULT bg-[#141414] border border-[#2e2e2e] text-center text-[#eaeae6]/70 font-body-sm">
-        No hay productos disponibles.
+        No hay productos disponibles en esta categoría.
       </div>
     `;
     return;
   }
 
   const grouped = new Map();
-  for (const product of allProducts) {
+  for (const product of filteredProducts) {
     if (!grouped.has(product.categoria)) {
       grouped.set(product.categoria, []);
     }
@@ -1423,39 +1473,42 @@ function renderAdminVisibilityList() {
 
   const sectionsHtml = [];
   for (const [categoria, items] of grouped.entries()) {
-    const catVisibleCount = items.filter((p) => p.visible !== false).length;
+    const catSelectedCount = items.filter((p) => p.visibleReduced === true).length;
     const cardsHtml = items
       .map((product) => {
-        const isVisible = product.visible !== false;
+        const isChecked = product.visibleReduced === true;
         const priceLabel = product.tieneMedio
           ? `${formatEuro(product.precioMedio)} / ${formatEuro(product.precioEntero)}`
           : `${formatEuro(product.precioEntero)}${product.unidadPrecio || ''}`;
         return `
-          <label class="flex items-center gap-3 p-3 rounded-DEFAULT bg-[#141414] border ${isVisible ? 'border-[#2e2e2e] hover:border-[#DC2626]/60' : 'border-[#2e2e2e]/60 opacity-60 hover:opacity-90'} cursor-pointer select-none transition-all">
-            <input
-              type="checkbox"
-              class="visibility-checkbox w-4 h-4 shrink-0 rounded border-[#525252] bg-[#0B0B0B] text-[#DC2626] focus:ring-[#DC2626] focus:ring-offset-0 cursor-pointer"
-              data-product-id="${escapeHtml(product.id)}"
-              ${isVisible ? 'checked' : ''}
-            />
-            <div class="min-w-0 flex-1">
-              <p class="font-headline-sm text-sm text-white truncate">${escapeHtml(product.nombreEs)}</p>
-              <p class="font-label-sm text-[11px] text-[#eaeae6]/60 truncate">${escapeHtml(product.nombreEu)}</p>
+          <div class="reduced-product-row flex items-center justify-between gap-2 px-2.5 py-2 sm:px-3 sm:py-2.5 rounded-DEFAULT bg-[#141414] border ${isChecked ? 'border-[#DC2626]/70 bg-[#1a1212]' : 'border-[#2e2e2e] hover:border-[#DC2626]/50'} select-none transition-all hover:border-[#525252]" data-product-id="${escapeHtml(product.id)}" data-category="${escapeHtml(product.categoria)}" draggable="true">
+            <div class="flex items-center gap-2 min-w-0 flex-1">
+              <span class="drag-handle material-symbols-outlined text-[#eaeae6]/60 hover:text-white cursor-grab active:cursor-grabbing select-none shrink-0 p-0.5 text-[18px] sm:text-[20px]" title="Arrastrar para reordenar">drag_indicator</span>
+              <input
+                type="checkbox"
+                class="reduced-checkbox w-4 h-4 shrink-0 rounded border-[#525252] bg-[#0B0B0B] text-[#DC2626] focus:ring-[#DC2626] focus:ring-offset-0 cursor-pointer"
+                data-product-id="${escapeHtml(product.id)}"
+                ${isChecked ? 'checked' : ''}
+              />
+              <div class="reduced-title-clickable min-w-0 flex-1 cursor-pointer">
+                <p class="font-headline-sm text-xs sm:text-sm text-white truncate leading-tight font-medium">${escapeHtml(product.nombreEs)}</p>
+                <p class="font-label-sm text-[10px] sm:text-xs text-[#eaeae6]/60 truncate leading-tight">${escapeHtml(product.nombreEu)}</p>
+              </div>
             </div>
-            <span class="font-label-sm text-xs text-[#eaeae6]/80 tabular-nums shrink-0">${escapeHtml(priceLabel)}</span>
-          </label>
+            <span class="font-label-sm text-xs text-[#eaeae6]/80 tabular-nums shrink-0 font-semibold">${escapeHtml(priceLabel)}</span>
+          </div>
         `;
       })
       .join('');
 
     sectionsHtml.push(`
-      <div class="space-y-2">
+      <div class="space-y-1.5 reduced-category-block" data-category="${escapeHtml(categoria)}">
         <div class="flex items-center gap-3 pt-1">
           <h3 class="font-label-bilingual text-label-bilingual text-[#DC2626] uppercase tracking-widest shrink-0">${escapeHtml(categoria)}</h3>
           <div class="h-px flex-1 bg-[#2e2e2e]"></div>
-          <span class="font-label-sm text-[11px] text-[#eaeae6]/65 tabular-nums shrink-0">${catVisibleCount}/${items.length}</span>
+          <span class="font-label-sm text-[11px] text-[#eaeae6]/65 tabular-nums shrink-0">${catSelectedCount}/${items.length}</span>
         </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
+        <div class="space-y-1.5 reduced-items-container">
           ${cardsHtml}
         </div>
       </div>
@@ -1463,12 +1516,134 @@ function renderAdminVisibilityList() {
   }
 
   listEl.innerHTML = sectionsHtml.join('');
+  attachAdminReducedListeners(listEl);
+}
 
-  listEl.querySelectorAll('.visibility-checkbox').forEach((checkbox) => {
-    checkbox.addEventListener('change', async () => {
-      const productId = checkbox.dataset.productId;
-      await updateProductVisibilityInFirestore(productId, checkbox.checked, checkbox);
+function attachAdminReducedListeners(listEl) {
+  let draggedRow = null;
+
+  function persistCurrentOrderFromDOM() {
+    const rows = [...listEl.querySelectorAll('.reduced-product-row')];
+    const domIds = rows.map((r) => r.dataset.productId);
+    saveReorderedProducts(domIds);
+  }
+
+  function getDragAfterElement(container, y) {
+    const draggableElements = [...container.querySelectorAll('.reduced-product-row:not(.dragging)')];
+    return draggableElements.reduce(
+      (closest, child) => {
+        const box = child.getBoundingClientRect();
+        const offset = y - box.top - box.height / 2;
+        if (offset < 0 && offset > closest.offset) {
+          return { offset, element: child };
+        }
+        return closest;
+      },
+      { offset: Number.NEGATIVE_INFINITY, element: null }
+    ).element;
+  }
+
+  listEl.querySelectorAll('.reduced-items-container').forEach((container) => {
+    container.ondragover = (e) => {
+      e.preventDefault();
+      if (!draggedRow) return;
+      const afterElement = getDragAfterElement(container, e.clientY);
+      if (afterElement == null) {
+        container.appendChild(draggedRow);
+      } else {
+        container.insertBefore(draggedRow, afterElement);
+      }
+    };
+  });
+
+  listEl.querySelectorAll('.reduced-product-row').forEach((row) => {
+    const productId = row.dataset.productId;
+    const dragHandle = row.querySelector('.drag-handle');
+    const checkbox = row.querySelector('.reduced-checkbox');
+    const titleClickable = row.querySelector('.reduced-title-clickable');
+
+    if (checkbox) {
+      checkbox.addEventListener('mousedown', (e) => {
+        e.stopPropagation();
+        row.setAttribute('draggable', 'false');
+      });
+      checkbox.addEventListener('blur', () => {
+        row.setAttribute('draggable', 'true');
+      });
+      checkbox.addEventListener('change', async () => {
+        await updateProductReducedVisibilityInFirestore(productId, checkbox.checked, checkbox);
+      });
+    }
+
+    if (titleClickable && checkbox) {
+      titleClickable.addEventListener('click', () => {
+        checkbox.checked = !checkbox.checked;
+        checkbox.dispatchEvent(new Event('change'));
+      });
+    }
+
+    row.addEventListener('dragstart', (e) => {
+      draggedRow = row;
+      row.classList.add('dragging', 'opacity-50');
+      if (e.dataTransfer) {
+        e.dataTransfer.effectAllowed = 'move';
+        e.dataTransfer.setData('text/plain', productId);
+      }
     });
+
+    row.addEventListener('dragend', () => {
+      row.classList.remove('dragging', 'opacity-50');
+      if (draggedRow) {
+        draggedRow = null;
+        persistCurrentOrderFromDOM();
+      }
+    });
+
+    if (dragHandle) {
+      let touchDragging = false;
+      let currentContainer = null;
+
+      dragHandle.addEventListener(
+        'touchstart',
+        (e) => {
+          touchDragging = true;
+          draggedRow = row;
+          currentContainer = row.closest('.reduced-items-container');
+          row.classList.add('dragging', 'opacity-50');
+          e.preventDefault();
+        },
+        { passive: false }
+      );
+
+      dragHandle.addEventListener(
+        'touchmove',
+        (e) => {
+          if (!touchDragging || !draggedRow) return;
+          const touch = e.touches[0];
+          const container = currentContainer || draggedRow.closest('.reduced-items-container');
+          if (!container) return;
+          const afterElement = getDragAfterElement(container, touch.clientY);
+          if (afterElement == null) {
+            container.appendChild(draggedRow);
+          } else {
+            container.insertBefore(draggedRow, afterElement);
+          }
+          e.preventDefault();
+        },
+        { passive: false }
+      );
+
+      const finishTouch = () => {
+        if (!touchDragging) return;
+        touchDragging = false;
+        row.classList.remove('dragging', 'opacity-50');
+        draggedRow = null;
+        currentContainer = null;
+        persistCurrentOrderFromDOM();
+      };
+      dragHandle.addEventListener('touchend', finishTouch);
+      dragHandle.addEventListener('touchcancel', finishTouch);
+    }
   });
 }
 
@@ -1513,21 +1688,11 @@ function attachAdminRowListeners(listEl) {
 
   listEl.querySelectorAll('.product-row').forEach((row) => {
     const productId = row.dataset.productId;
-    const visibleCheckbox = row.querySelector('.admin-row-visible-checkbox');
     const enteroInput = row.querySelector('.admin-price-entero');
     const medioInput = row.querySelector('.admin-price-medio');
     const saveBtn = row.querySelector('.admin-save-prices-btn');
     const deleteBtn = row.querySelector('.admin-delete-btn');
     const dragHandle = row.querySelector('.drag-handle');
-
-    if (visibleCheckbox) {
-      visibleCheckbox.addEventListener('mousedown', (e) => {
-        e.stopPropagation();
-      });
-      visibleCheckbox.addEventListener('change', async () => {
-        await updateProductVisibilityInFirestore(productId, visibleCheckbox.checked, visibleCheckbox);
-      });
-    }
 
     // Prevent drag interference when editing price inputs
     [enteroInput, medioInput].forEach((inp) => {
@@ -1675,6 +1840,7 @@ async function saveNewProductToFirestore(payload) {
     unidadPrecio: '',
     orden: newOrden,
     visible: true,
+    visibleReduced: false,
     createdAt: serverTimestamp(),
     updatedAt: serverTimestamp(),
   };
@@ -1709,34 +1875,61 @@ async function updateProductPricesInFirestore(productId, precioEntero, precioMed
   }
 }
 
-async function updateProductVisibilityInFirestore(productId, isVisible, checkboxEl) {
+async function saveMenuModeToFirestore(menuMode) {
   if (!db) {
-    if (checkboxEl) checkboxEl.checked = !isVisible;
+    syncAdminTabUI();
+    return;
+  }
+  if (!state.authUser && !state.isManualConfig) {
+    syncAdminTabUI();
+    showToast('Conecta Google Admin para guardar el cambio de carta en la web', true);
+    return;
+  }
+
+  try {
+    await setDoc(doc(db, 'config', 'menu'), {
+      menuMode: menuMode === 'reduced' ? 'reduced' : 'full',
+      updatedAt: serverTimestamp(),
+    });
+    showToast(
+      menuMode === 'reduced'
+        ? 'Carta reducida activada en la web'
+        : 'Carta completa (Productos y Precios) activada en la web'
+    );
+  } catch (error) {
+    handleFirestoreError(error, OperationType.WRITE, 'config/menu');
+    showToast(getPermissionErrorMessage('Error cambiando el modo de carta en Firestore'), true);
+  }
+}
+
+async function updateProductReducedVisibilityInFirestore(productId, isSelected, checkboxEl) {
+  if (!db) {
+    if (checkboxEl) checkboxEl.checked = !isSelected;
     showToast('Firebase no está inicializado', true);
     return;
   }
   if (!(await ensureAdminWriteAuth())) {
-    if (checkboxEl) checkboxEl.checked = !isVisible;
+    if (checkboxEl) checkboxEl.checked = !isSelected;
     return;
   }
 
   if (checkboxEl) checkboxEl.disabled = true;
   try {
     await updateDoc(doc(db, 'productos', productId), {
-      visible: Boolean(isVisible),
+      visibleReduced: Boolean(isSelected),
       updatedAt: serverTimestamp(),
     });
-    showToast(isVisible ? 'Producto visible en la carta' : 'Producto oculto de la carta');
+    showToast(isSelected ? 'Incluido en carta reducida' : 'Quitado de carta reducida');
   } catch (error) {
-    if (checkboxEl) checkboxEl.checked = !isVisible;
+    if (checkboxEl) checkboxEl.checked = !isSelected;
     handleFirestoreError(error, OperationType.UPDATE, `productos/${productId}`);
-    showToast(getPermissionErrorMessage('Error actualizando visibilidad en Firestore'), true);
+    showToast(getPermissionErrorMessage('Error actualizando carta reducida en Firestore'), true);
   } finally {
     if (checkboxEl) checkboxEl.disabled = false;
   }
 }
 
-async function showAllProductsInFirestore() {
+async function uncheckAllReducedProductsInFirestore() {
   if (!db) {
     showToast('Firebase no está inicializado', true);
     return;
@@ -1745,25 +1938,25 @@ async function showAllProductsInFirestore() {
     return;
   }
 
-  const hiddenItems = state.products.filter((p) => p.visible === false);
-  if (hiddenItems.length === 0) {
-    showToast('Todos los productos ya están visibles');
+  const selectedItems = state.products.filter((p) => p.visibleReduced === true);
+  if (selectedItems.length === 0) {
+    showToast('Todos los productos ya están desmarcados');
     return;
   }
 
   try {
     const batch = writeBatch(db);
-    for (const item of hiddenItems) {
+    for (const item of selectedItems) {
       batch.update(doc(db, 'productos', item.id), {
-        visible: true,
+        visibleReduced: false,
         updatedAt: serverTimestamp(),
       });
     }
     await batch.commit();
-    showToast('Todos los productos están visibles en la carta');
+    showToast('Todos los productos han sido desmarcados');
   } catch (error) {
     handleFirestoreError(error, OperationType.UPDATE, 'productos');
-    showToast(getPermissionErrorMessage('Error marcando productos como visibles'), true);
+    showToast(getPermissionErrorMessage('Error desmarcando productos'), true);
   }
 }
 
@@ -1788,20 +1981,29 @@ async function saveReorderedProducts(reorderedVisibleIds) {
     showToast('Pulsa "Conectar Google Admin" arriba para guardar el orden en Firestore', true);
     const bannerEl = document.getElementById('admin-auth-banner');
     if (bannerEl) bannerEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    renderAdminList();
+    if (state.adminTab === 'reduced') {
+      renderAdminReducedList();
+    } else {
+      renderAdminList();
+    }
     return;
   }
   if (state.products.length === 0) {
     showToast('Primero carga la carta inicial en Firestore', true);
-    renderAdminList();
+    if (state.adminTab === 'reduced') {
+      renderAdminReducedList();
+    } else {
+      renderAdminList();
+    }
     return;
   }
 
   const byId = new Map(state.products.map((p) => [p.id, p]));
 
   // Compute new orden values preserving global order across filters
+  const activeFilter = state.adminTab === 'reduced' ? state.adminReducedFilter : state.adminFilter;
   let updates = [];
-  if (state.adminFilter === 'ALL') {
+  if (activeFilter === 'ALL') {
     reorderedVisibleIds.forEach((id, index) => {
       const targetOrden = (index + 1) * 10;
       const item = byId.get(id);
@@ -2032,29 +2234,42 @@ function bindStaticEvents() {
     }
   });
 
-  // Admin Mode Tabs (Productos y Precios / Visibilidad)
+  // Admin Mode Tabs (Productos y Precios / Carta Reducida)
   document.querySelectorAll('[data-admin-tab]').forEach((btn) => {
     btn.addEventListener('click', () => {
       setAdminTab(btn.dataset.adminTab);
     });
   });
 
-  const showAllBtn = document.getElementById('admin-show-all-btn');
-  if (showAllBtn) {
-    showAllBtn.addEventListener('click', showAllProductsInFirestore);
+  const uncheckAllBtn = document.getElementById('admin-uncheck-all-btn');
+  if (uncheckAllBtn) {
+    uncheckAllBtn.addEventListener('click', uncheckAllReducedProductsInFirestore);
   }
 
   // Admin Category Filter Chips
+  const activeChipCls =
+    'filter-chip px-1.5 py-1 sm:px-3 sm:py-1 rounded-full bg-[#DC2626] text-white font-label-sm text-[10px] sm:text-xs truncate text-center transition-all font-medium';
+  const inactiveChipCls =
+    'filter-chip px-1.5 py-1 sm:px-3 sm:py-1 rounded-full bg-[#141414] text-[#eaeae6] border border-[#2e2e2e] hover:border-[#DC2626] font-label-sm text-[10px] sm:text-xs truncate text-center transition-all font-medium';
+
   document.querySelectorAll('#admin-category-filters .filter-chip').forEach((chip) => {
     chip.addEventListener('click', () => {
       state.adminFilter = chip.dataset.filter;
       document.querySelectorAll('#admin-category-filters .filter-chip').forEach((c) => {
-        const active = c.dataset.filter === state.adminFilter;
-        c.className = active
-          ? 'filter-chip px-3.5 py-1.5 rounded-full bg-[#DC2626] text-white font-label-sm text-label-sm transition-all'
-          : 'filter-chip px-3.5 py-1.5 rounded-full bg-[#141414] text-[#eaeae6] border border-[#2e2e2e] hover:border-[#DC2626] font-label-sm text-label-sm transition-all';
+        c.className = c.dataset.filter === state.adminFilter ? activeChipCls : inactiveChipCls;
       });
       renderAdminList();
+    });
+  });
+
+  // Admin Carta Reducida Category Filter Chips
+  document.querySelectorAll('#admin-reduced-filters .filter-chip').forEach((chip) => {
+    chip.addEventListener('click', () => {
+      state.adminReducedFilter = chip.dataset.filter;
+      document.querySelectorAll('#admin-reduced-filters .filter-chip').forEach((c) => {
+        c.className = c.dataset.filter === state.adminReducedFilter ? activeChipCls : inactiveChipCls;
+      });
+      renderAdminReducedList();
     });
   });
   document.addEventListener('visibilitychange', () => {

@@ -69,6 +69,10 @@
           "type": "boolean",
           "description": "Indica si el producto es visible actualmente en la carta pública (true por defecto)."
         },
+        "visibleReduced": {
+          "type": "boolean",
+          "description": "Indica si el producto está marcado para mostrarse en el modo Carta Reducida (false por defecto)."
+        },
         "createdAt": {
           "type": "string",
           "format": "date-time",
@@ -133,12 +137,33 @@
         }
       },
       "required": ["seeded", "count", "updatedAt"]
+    },
+    "MenuConfig": {
+      "title": "MenuConfig",
+      "description": "Configuración pública del modo de carta activo (completa o reducida).",
+      "type": "object",
+      "properties": {
+        "menuMode": {
+          "type": "string",
+          "enum": ["full", "reduced"],
+          "description": "Modo de carta activo: 'full' (Productos y Precios) o 'reduced' (Carta Reducida)."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["menuMode", "updatedAt"]
     }
   },
   "firestore": {
     "/productos/{productoId}": {
       "schema": { "$ref": "#/entities/Producto" },
       "description": "Colección pública de lectura en tiempo real con todos los productos de la carta."
+    },
+    "/config/{configId}": {
+      "schema": { "$ref": "#/entities/MenuConfig" },
+      "description": "Configuración pública del modo activo de carta (/config/menu)."
     },
     "/admins/{adminUid}": {
       "schema": { "$ref": "#/entities/AdminUser" },
