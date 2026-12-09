@@ -28,8 +28,8 @@ import {
   serverTimestamp,
 } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 
-import { getActiveFirebaseConfig, ADMIN_PASSWORD, ADMIN_ALLOWED_EMAILS, GOOGLE_REVIEW_URL } from '/firebase-config.js';
-import { CATEGORY_DEFINITIONS, INITIAL_PRODUCTS } from '/seed-data.js';
+import { getActiveFirebaseConfig, ADMIN_PASSWORD, ADMIN_ALLOWED_EMAILS, GOOGLE_REVIEW_URL } from './firebase-config.js';
+import { CATEGORY_DEFINITIONS, INITIAL_PRODUCTS } from './seed-data.js';
 
 // ----------------------------------------------------------------------------
 // Error Handling (Canonical FirestoreErrorInfo)
