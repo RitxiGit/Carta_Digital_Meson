@@ -179,6 +179,7 @@ const state = {
   adminUnlocked: isStoredAdminSessionValid,
   adminEmail: isStoredAdminSessionValid ? storedAdminEmail.trim().toLowerCase() : '',
   adminFilter: 'ALL',
+  adminTab: 'products', // 'products' | 'visibility'
   authReady: false,
   authUser: null,
   isManualConfig: false,
@@ -471,6 +472,7 @@ async function seedInitialProductsIfEmpty(silent = false) {
         precioMedio: Number(item.precioMedio || 0),
         unidadPrecio: (item.unidadPrecio || '').slice(0, 16),
         orden: Number(item.orden),
+        visible: true,
         createdAt: serverTimestamp(),
         updatedAt: serverTimestamp(),
       });
@@ -534,6 +536,7 @@ async function syncPostresSeedIfNeeded() {
         precioMedio: 0,
         unidadPrecio: '',
         orden: d.orden,
+        visible: true,
         createdAt: serverTimestamp(),
         updatedAt: serverTimestamp(),
       });
@@ -583,6 +586,7 @@ async function syncVinosSeedIfNeeded() {
         precioMedio: 0,
         unidadPrecio: '',
         orden: d.orden,
+        visible: true,
         createdAt: serverTimestamp(),
         updatedAt: serverTimestamp(),
       });
@@ -633,6 +637,7 @@ async function syncRacionesRabasBravasIfNeeded() {
         precioMedio: 7.50,
         unidadPrecio: '',
         orden: baseOrden - 5,
+        visible: true,
         createdAt: serverTimestamp(),
         updatedAt: serverTimestamp(),
       });
@@ -657,6 +662,7 @@ async function syncRacionesRabasBravasIfNeeded() {
         precioMedio: 7.50,
         unidadPrecio: '',
         orden: baseOrden,
+        visible: true,
         createdAt: serverTimestamp(),
         updatedAt: serverTimestamp(),
       });
@@ -691,7 +697,10 @@ async function syncRacionesRabasBravasIfNeeded() {
 function renderActiveView() {
   if (state.view === 'menu') renderMenu();
   else if (state.view === 'order') renderOrderView();
-  else if (state.view === 'admin' && state.adminUnlocked) renderAdminList();
+  else if (state.view === 'admin' && state.adminUnlocked) {
+    renderAdminList();
+    renderAdminVisibilityList();
+  }
 }
 
 // ----------------------------------------------------------------------------
@@ -706,15 +715,14 @@ function renderMenu() {
   document.getElementById('menu-hours').innerHTML = t.hours;
   document.getElementById('menu-lang-toggle-label').textContent = t.langSwitchLabel;
 
-  const products = getActiveProducts();
+  const products = getActiveProducts().filter((p) => p.visible !== false);
 
-  // Build visible category list
+  // Build visible category list (hide categories with 0 visible products)
   const visibleCategories = CATEGORY_DEFINITIONS.filter((cat) => {
     if (cat.key === 'Bocatas') {
       return products.some((p) => p.categoria === 'Bocatas Tortillas' || p.categoria === 'Bocatas Otros');
     }
-    const hasItems = products.some((p) => p.categoria === cat.key);
-    return !cat.optional || hasItems;
+    return products.some((p) => p.categoria === cat.key);
   });
 
   // Render quick-jump category nav pills (6 buttons in 2x3 grid on mobile)
@@ -1105,13 +1113,53 @@ function renderAdminGateOrPanel() {
     lockScreen.classList.add('hidden');
     panel.classList.remove('hidden');
     updateAdminAuthBanner();
+    syncAdminTabUI();
     renderAdminList();
+    renderAdminVisibilityList();
   } else {
     lockScreen.classList.remove('hidden');
     panel.classList.add('hidden');
     const pwError = document.getElementById('admin-password-error');
     if (pwError) pwError.classList.add('hidden');
   }
+}
+
+function updateAdminHiddenCountPill() {
+  const pill = document.getElementById('admin-hidden-count-pill');
+  if (!pill) return;
+  const hiddenCount = getActiveProducts().filter((p) => p.visible === false).length;
+  pill.textContent = String(hiddenCount);
+  pill.classList.toggle('hidden', hiddenCount === 0);
+}
+
+function syncAdminTabUI() {
+  const tabProducts = document.getElementById('admin-tab-products');
+  const tabVisibility = document.getElementById('admin-tab-visibility');
+  const isVisibility = state.adminTab === 'visibility';
+
+  if (tabProducts) tabProducts.classList.toggle('hidden', isVisibility);
+  if (tabVisibility) tabVisibility.classList.toggle('hidden', !isVisibility);
+
+  const activeCls =
+    'inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[#DC2626] text-white font-label-md text-xs font-bold transition-all';
+  const inactiveCls =
+    'inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[#141414] border border-[#2e2e2e] text-[#eaeae6] hover:border-[#DC2626] hover:text-white font-label-md text-xs font-semibold transition-all';
+
+  document.querySelectorAll('[data-admin-tab]').forEach((btn) => {
+    const active = btn.dataset.adminTab === state.adminTab;
+    btn.className = active ? activeCls : inactiveCls;
+  });
+
+  updateAdminHiddenCountPill();
+}
+
+function setAdminTab(tabName) {
+  state.adminTab = tabName === 'visibility' ? 'visibility' : 'products';
+  syncAdminTabUI();
+  if (state.adminTab === 'visibility') {
+    renderAdminVisibilityList();
+  }
+  window.scrollTo({ top: 0, behavior: 'auto' });
 }
 
 function updateAdminAuthBanner() {
@@ -1223,11 +1271,8 @@ const ADMIN_CATEGORY_ORDER = [
   'Vinos / Ardoak',
 ];
 
-function renderAdminList() {
-  const listEl = document.getElementById('admin-product-list');
-  if (!listEl) return;
-
-  const allProducts = [...getActiveProducts()].sort((a, b) => {
+function getSortedAdminProducts() {
+  return [...getActiveProducts()].sort((a, b) => {
     const idxA = ADMIN_CATEGORY_ORDER.indexOf(a.categoria);
     const idxB = ADMIN_CATEGORY_ORDER.indexOf(b.categoria);
     const rankA = idxA === -1 ? ADMIN_CATEGORY_ORDER.length : idxA;
@@ -1235,6 +1280,13 @@ function renderAdminList() {
     if (rankA !== rankB) return rankA - rankB;
     return Number(a.orden || 0) - Number(b.orden || 0);
   });
+}
+
+function renderAdminList() {
+  const listEl = document.getElementById('admin-product-list');
+  if (!listEl) return;
+
+  const allProducts = getSortedAdminProducts();
   const filtered =
     state.adminFilter === 'ALL'
       ? allProducts
@@ -1264,9 +1316,19 @@ function renderAdminList() {
     }
 
     const posNumber = idx + 1;
+    const isHidden = product.visible === false;
+    const visibleCheckboxControl = `
+      <label class="flex flex-col items-center cursor-pointer select-none px-1.5" title="${isHidden ? 'Mostrar producto en la carta' : 'Ocultar producto de la carta'}">
+        <span class="text-[10px] font-label-sm text-[#eaeae6]/75 leading-none mb-1">Visible</span>
+        <span class="h-[34px] flex items-center justify-center">
+          <input type="checkbox" class="admin-row-visible-checkbox w-4 h-4 rounded border-[#525252] bg-[#0B0B0B] text-[#DC2626] focus:ring-[#DC2626] focus:ring-offset-0 cursor-pointer" ${!isHidden ? 'checked' : ''} aria-label="Visible en la carta" />
+        </span>
+      </label>
+    `;
     const priceControls = product.tieneMedio
       ? `
         <div class="flex items-center gap-1.5 shrink-0 self-end sm:self-auto">
+          ${visibleCheckboxControl}
           <div class="flex flex-col items-center">
             <span class="text-[10px] font-label-sm text-[#eaeae6]/75 leading-none mb-1">Entero</span>
             <input type="number" min="0" step="0.05" value="${Number(product.precioEntero).toFixed(2)}" aria-label="Precio Entero" class="admin-price-entero w-16 font-label-sm text-label-sm font-bold text-white px-2 py-1.5 rounded-lg bg-[#0B0B0B] border border-[#2e2e2e] focus:border-[#DC2626] focus:ring-0 focus:outline-none text-center tabular-nums" />
@@ -1285,6 +1347,7 @@ function renderAdminList() {
       `
       : `
         <div class="flex items-center gap-1.5 shrink-0 self-end sm:self-auto">
+          ${visibleCheckboxControl}
           <div class="flex flex-col items-center">
             <span class="text-[10px] font-label-sm text-[#eaeae6]/75 leading-none mb-1">Precio${product.unidadPrecio ? ` (${escapeHtml(product.unidadPrecio)})` : ''}</span>
             <input type="number" min="0" step="0.05" value="${Number(product.precioEntero).toFixed(2)}" aria-label="Precio único" class="admin-price-entero w-20 font-label-sm text-label-sm font-bold text-white px-2 py-1.5 rounded-lg bg-[#0B0B0B] border border-[#2e2e2e] focus:border-[#DC2626] focus:ring-0 focus:outline-none text-center tabular-nums" />
@@ -1299,13 +1362,14 @@ function renderAdminList() {
       `;
 
     rowsHtml.push(`
-      <article class="product-row bg-[#141414] rounded-DEFAULT border border-[#2e2e2e] px-3.5 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3 hover:border-[#525252] transition-colors" data-product-id="${escapeHtml(product.id)}" data-category="${escapeHtml(product.categoria)}" draggable="true">
+      <article class="product-row bg-[#141414] rounded-DEFAULT border ${isHidden ? 'border-[#2e2e2e]/60 opacity-60' : 'border-[#2e2e2e]'} px-3.5 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3 hover:border-[#525252] transition-colors" data-product-id="${escapeHtml(product.id)}" data-category="${escapeHtml(product.categoria)}" draggable="true">
         <div class="flex items-center gap-2.5 min-w-0 flex-1">
           <span class="drag-handle material-symbols-outlined text-[#eaeae6]/70 hover:text-white cursor-grab active:cursor-grabbing select-none shrink-0 p-1 -ml-1" title="Arrastrar para reordenar">drag_indicator</span>
           <div class="min-w-0 flex-1">
-            <div class="flex items-baseline gap-2 min-w-0">
+            <div class="flex items-center gap-2 min-w-0">
               <span class="font-label-sm text-label-sm text-[#DC2626] tabular-nums shrink-0">#${posNumber}</span>
               <h3 class="font-headline-sm text-body-md font-semibold text-white truncate">${escapeHtml(product.nombreEs)}</h3>
+              ${isHidden ? '<span class="px-2 py-0.5 rounded-full bg-[#DC2626]/20 border border-[#DC2626]/40 text-[#ff9f95] font-label-sm text-[10px] font-semibold uppercase tracking-wide shrink-0">Oculto</span>' : ''}
             </div>
             <p class="font-label-sm text-label-sm text-[#eaeae6]/60 truncate">${escapeHtml(product.nombreEu)} · ${escapeHtml(product.categoria)}</p>
           </div>
@@ -1317,6 +1381,95 @@ function renderAdminList() {
 
   listEl.innerHTML = rowsHtml.join('');
   attachAdminRowListeners(listEl);
+  updateAdminHiddenCountPill();
+}
+
+function renderAdminVisibilityList() {
+  const listEl = document.getElementById('admin-visibility-list');
+  const summaryEl = document.getElementById('admin-visibility-summary');
+  const showAllBtn = document.getElementById('admin-show-all-btn');
+  if (!listEl) return;
+
+  const allProducts = getSortedAdminProducts();
+  const visibleCount = allProducts.filter((p) => p.visible !== false).length;
+  const hiddenCount = allProducts.length - visibleCount;
+
+  if (summaryEl) {
+    summaryEl.textContent = `${visibleCount} visibles · ${hiddenCount} ocultos`;
+  }
+  if (showAllBtn) {
+    showAllBtn.disabled = hiddenCount === 0;
+    showAllBtn.classList.toggle('opacity-50', hiddenCount === 0);
+    showAllBtn.classList.toggle('cursor-not-allowed', hiddenCount === 0);
+  }
+  updateAdminHiddenCountPill();
+
+  if (allProducts.length === 0) {
+    listEl.innerHTML = `
+      <div class="p-6 rounded-DEFAULT bg-[#141414] border border-[#2e2e2e] text-center text-[#eaeae6]/70 font-body-sm">
+        No hay productos disponibles.
+      </div>
+    `;
+    return;
+  }
+
+  const grouped = new Map();
+  for (const product of allProducts) {
+    if (!grouped.has(product.categoria)) {
+      grouped.set(product.categoria, []);
+    }
+    grouped.get(product.categoria).push(product);
+  }
+
+  const sectionsHtml = [];
+  for (const [categoria, items] of grouped.entries()) {
+    const catVisibleCount = items.filter((p) => p.visible !== false).length;
+    const cardsHtml = items
+      .map((product) => {
+        const isVisible = product.visible !== false;
+        const priceLabel = product.tieneMedio
+          ? `${formatEuro(product.precioMedio)} / ${formatEuro(product.precioEntero)}`
+          : `${formatEuro(product.precioEntero)}${product.unidadPrecio || ''}`;
+        return `
+          <label class="flex items-center gap-3 p-3 rounded-DEFAULT bg-[#141414] border ${isVisible ? 'border-[#2e2e2e] hover:border-[#DC2626]/60' : 'border-[#2e2e2e]/60 opacity-60 hover:opacity-90'} cursor-pointer select-none transition-all">
+            <input
+              type="checkbox"
+              class="visibility-checkbox w-4 h-4 shrink-0 rounded border-[#525252] bg-[#0B0B0B] text-[#DC2626] focus:ring-[#DC2626] focus:ring-offset-0 cursor-pointer"
+              data-product-id="${escapeHtml(product.id)}"
+              ${isVisible ? 'checked' : ''}
+            />
+            <div class="min-w-0 flex-1">
+              <p class="font-headline-sm text-sm text-white truncate">${escapeHtml(product.nombreEs)}</p>
+              <p class="font-label-sm text-[11px] text-[#eaeae6]/60 truncate">${escapeHtml(product.nombreEu)}</p>
+            </div>
+            <span class="font-label-sm text-xs text-[#eaeae6]/80 tabular-nums shrink-0">${escapeHtml(priceLabel)}</span>
+          </label>
+        `;
+      })
+      .join('');
+
+    sectionsHtml.push(`
+      <div class="space-y-2">
+        <div class="flex items-center gap-3 pt-1">
+          <h3 class="font-label-bilingual text-label-bilingual text-[#DC2626] uppercase tracking-widest shrink-0">${escapeHtml(categoria)}</h3>
+          <div class="h-px flex-1 bg-[#2e2e2e]"></div>
+          <span class="font-label-sm text-[11px] text-[#eaeae6]/65 tabular-nums shrink-0">${catVisibleCount}/${items.length}</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
+          ${cardsHtml}
+        </div>
+      </div>
+    `);
+  }
+
+  listEl.innerHTML = sectionsHtml.join('');
+
+  listEl.querySelectorAll('.visibility-checkbox').forEach((checkbox) => {
+    checkbox.addEventListener('change', async () => {
+      const productId = checkbox.dataset.productId;
+      await updateProductVisibilityInFirestore(productId, checkbox.checked, checkbox);
+    });
+  });
 }
 
 function attachAdminRowListeners(listEl) {
@@ -1360,11 +1513,21 @@ function attachAdminRowListeners(listEl) {
 
   listEl.querySelectorAll('.product-row').forEach((row) => {
     const productId = row.dataset.productId;
+    const visibleCheckbox = row.querySelector('.admin-row-visible-checkbox');
     const enteroInput = row.querySelector('.admin-price-entero');
     const medioInput = row.querySelector('.admin-price-medio');
     const saveBtn = row.querySelector('.admin-save-prices-btn');
     const deleteBtn = row.querySelector('.admin-delete-btn');
     const dragHandle = row.querySelector('.drag-handle');
+
+    if (visibleCheckbox) {
+      visibleCheckbox.addEventListener('mousedown', (e) => {
+        e.stopPropagation();
+      });
+      visibleCheckbox.addEventListener('change', async () => {
+        await updateProductVisibilityInFirestore(productId, visibleCheckbox.checked, visibleCheckbox);
+      });
+    }
 
     // Prevent drag interference when editing price inputs
     [enteroInput, medioInput].forEach((inp) => {
@@ -1511,6 +1674,7 @@ async function saveNewProductToFirestore(payload) {
     precioMedio: Number(payload.precioMedio || 0),
     unidadPrecio: '',
     orden: newOrden,
+    visible: true,
     createdAt: serverTimestamp(),
     updatedAt: serverTimestamp(),
   };
@@ -1542,6 +1706,64 @@ async function updateProductPricesInFirestore(productId, precioEntero, precioMed
   } catch (error) {
     handleFirestoreError(error, OperationType.UPDATE, `productos/${productId}`);
     showToast(getPermissionErrorMessage('Error actualizando precios en Firestore'), true);
+  }
+}
+
+async function updateProductVisibilityInFirestore(productId, isVisible, checkboxEl) {
+  if (!db) {
+    if (checkboxEl) checkboxEl.checked = !isVisible;
+    showToast('Firebase no está inicializado', true);
+    return;
+  }
+  if (!(await ensureAdminWriteAuth())) {
+    if (checkboxEl) checkboxEl.checked = !isVisible;
+    return;
+  }
+
+  if (checkboxEl) checkboxEl.disabled = true;
+  try {
+    await updateDoc(doc(db, 'productos', productId), {
+      visible: Boolean(isVisible),
+      updatedAt: serverTimestamp(),
+    });
+    showToast(isVisible ? 'Producto visible en la carta' : 'Producto oculto de la carta');
+  } catch (error) {
+    if (checkboxEl) checkboxEl.checked = !isVisible;
+    handleFirestoreError(error, OperationType.UPDATE, `productos/${productId}`);
+    showToast(getPermissionErrorMessage('Error actualizando visibilidad en Firestore'), true);
+  } finally {
+    if (checkboxEl) checkboxEl.disabled = false;
+  }
+}
+
+async function showAllProductsInFirestore() {
+  if (!db) {
+    showToast('Firebase no está inicializado', true);
+    return;
+  }
+  if (!(await ensureAdminWriteAuth())) {
+    return;
+  }
+
+  const hiddenItems = state.products.filter((p) => p.visible === false);
+  if (hiddenItems.length === 0) {
+    showToast('Todos los productos ya están visibles');
+    return;
+  }
+
+  try {
+    const batch = writeBatch(db);
+    for (const item of hiddenItems) {
+      batch.update(doc(db, 'productos', item.id), {
+        visible: true,
+        updatedAt: serverTimestamp(),
+      });
+    }
+    await batch.commit();
+    showToast('Todos los productos están visibles en la carta');
+  } catch (error) {
+    handleFirestoreError(error, OperationType.UPDATE, 'productos');
+    showToast(getPermissionErrorMessage('Error marcando productos como visibles'), true);
   }
 }
 
@@ -1809,6 +2031,18 @@ function bindStaticEvents() {
       updateAdminPriceFieldsVisibility();
     }
   });
+
+  // Admin Mode Tabs (Productos y Precios / Visibilidad)
+  document.querySelectorAll('[data-admin-tab]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      setAdminTab(btn.dataset.adminTab);
+    });
+  });
+
+  const showAllBtn = document.getElementById('admin-show-all-btn');
+  if (showAllBtn) {
+    showAllBtn.addEventListener('click', showAllProductsInFirestore);
+  }
 
   // Admin Category Filter Chips
   document.querySelectorAll('#admin-category-filters .filter-chip').forEach((chip) => {

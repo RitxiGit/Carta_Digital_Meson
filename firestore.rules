@@ -74,6 +74,7 @@ service cloud.firestore {
           'precioMedio',
           'unidadPrecio',
           'orden',
+          'visible',
           'createdAt',
           'updatedAt'
         ])
@@ -87,6 +88,7 @@ service cloud.firestore {
         && data.precioMedio is number && data.precioMedio >= 0 && data.precioMedio <= 1000
         && data.unidadPrecio is string && data.unidadPrecio.size() <= 16
         && data.orden is number && data.orden >= -1000000 && data.orden <= 1000000
+        && (!('visible' in data) || data.visible is bool)
         && data.createdAt is timestamp
         && data.updatedAt is timestamp;
     }
@@ -124,9 +126,10 @@ service cloud.firestore {
         && (
           incoming().diff(existing()).affectedKeys().hasOnly(['precioEntero', 'precioMedio', 'updatedAt']) ||
           incoming().diff(existing()).affectedKeys().hasOnly(['orden', 'updatedAt']) ||
+          incoming().diff(existing()).affectedKeys().hasOnly(['visible', 'updatedAt']) ||
           incoming().diff(existing()).affectedKeys().hasOnly([
             'nombreEs', 'nombreEu', 'descripcionEs', 'descripcionEu',
-            'categoria', 'tieneMedio', 'precioEntero', 'precioMedio', 'unidadPrecio', 'orden', 'updatedAt'
+            'categoria', 'tieneMedio', 'precioEntero', 'precioMedio', 'unidadPrecio', 'orden', 'visible', 'updatedAt'
           ])
         );
       allow delete: if isAdmin() && isValidId(productoId);

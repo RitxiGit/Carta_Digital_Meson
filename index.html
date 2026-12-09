@@ -1,8 +1,5 @@
 <!DOCTYPE html>
 <html class="dark" lang="es">
-<link rel="icon" type="image/png" href="./assets/aistudio/meson_48f4cbfa.png" />
-<link rel="apple-touch-icon" href="./assets/aistudio/meson_48f4cbfa.png" />
-<meta name="apple-mobile-web-app-title" content="Carta Mesón" />
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -96,6 +93,13 @@
     };
   </script>
   <style>
+    @font-face {
+      font-family: 'Vasca';
+      src: url('./Vasca.ttf') format('truetype');
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: swap;
+    }
     html {
       scroll-behavior: smooth;
       background-color: #0b0b0b;
@@ -170,8 +174,8 @@
         <p class="font-label-md text-xs text-[#eaeae6]/80 uppercase tracking-wider">
           Carta Digital · Karta Digitala
         </p>
-        <h1 class="text-xl sm:text-3xl md:text-4xl font-extrabold uppercase tracking-tight text-white max-w-2xl break-words" style="text-wrap: balance; font-family: 'Syne', sans-serif;">
-          Mesón de la Nabarrería
+        <h1 class="text-xl sm:text-3xl md:text-4xl font-extrabold uppercase tracking-tight text-white max-w-2xl break-words" style="text-wrap: balance; font-family: 'Vasca', 'Syne', sans-serif;">
+          Meson de la Nabarreria
         </h1>
         <p class="font-body-sm text-xs sm:text-sm text-[#eaeae6] max-w-lg">
           Elige tu idioma para ver la carta y preparar tu pedido desde la mesa o la barra. / Aukeratu hizkuntza karta ikusteko eta zure eskaria prestatzeko.
@@ -442,6 +446,18 @@
             </button>
           </div>
         </div>
+        <!-- Admin Mode Tabs (Sticky: Productos / Visibilidad) -->
+        <div id="admin-mode-tabs" class="max-w-7xl mx-auto px-4 md:px-12 py-2 border-t border-[#2e2e2e]/50 flex items-center gap-2">
+          <button type="button" data-admin-tab="products" class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[#DC2626] text-white font-label-md text-xs font-bold transition-all">
+            <span class="material-symbols-outlined text-[16px]">edit_note</span>
+            <span>Productos y Precios</span>
+          </button>
+          <button type="button" data-admin-tab="visibility" class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[#141414] border border-[#2e2e2e] text-[#eaeae6] hover:border-[#DC2626] hover:text-white font-label-md text-xs font-semibold transition-all">
+            <span class="material-symbols-outlined text-[16px]">visibility</span>
+            <span>Visibilidad</span>
+            <span id="admin-hidden-count-pill" class="hidden ml-0.5 px-1.5 py-0.5 rounded-full bg-[#DC2626]/20 text-[#ff9f95] text-[10px] font-bold tabular-nums">0</span>
+          </button>
+        </div>
       </header>
 
       <main class="max-w-7xl mx-auto px-3 sm:px-4 md:px-12 pt-3 sm:pt-4 space-y-3 sm:space-y-4">
@@ -469,6 +485,7 @@
           </div>
         </section>
 
+        <div id="admin-tab-products" class="space-y-3 sm:space-y-4">
         <!-- Top Section: Añadir nuevo producto (Compacto para primera pantalla) -->
         <section aria-labelledby="add-product-heading" class="bg-[#141414] rounded-DEFAULT border border-[#2e2e2e] p-3.5 sm:p-5">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5 sm:mb-3">
@@ -614,6 +631,31 @@
 
           <!-- Draggable Product Rows Container -->
           <div id="admin-product-list" class="space-y-2.5"></div>
+        </section>
+        </div>
+
+        <!-- Visibility Tab: Checklist de visibilidad para carta reducida -->
+        <section id="admin-tab-visibility" aria-labelledby="visibility-heading" class="hidden space-y-3 sm:space-y-4">
+          <div class="bg-[#141414] rounded-DEFAULT border border-[#2e2e2e] p-3.5 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="space-y-0.5">
+              <span class="font-label-bilingual text-[10px] text-[#DC2626] uppercase tracking-widest">CARTA REDUCIDA / KARTA MURRIZTUA</span>
+              <h2 id="visibility-heading" class="font-headline-md text-lg sm:text-xl text-white leading-tight">
+                Visibilidad en la Carta
+              </h2>
+              <p class="font-body-sm text-xs text-[#eaeae6]/75">
+                Marca o desmarca los productos visibles para los clientes. Los cambios afectan al instante a la carta y al listado.
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+              <span id="admin-visibility-summary" class="font-label-sm text-xs text-[#eaeae6] tabular-nums">0 visibles · 0 ocultos</span>
+              <button id="admin-show-all-btn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#0B0B0B] border border-[#2e2e2e] hover:border-[#DC2626] text-white font-label-md text-xs font-semibold active:scale-95 transition-all">
+                <span class="material-symbols-outlined text-[16px] text-[#DC2626]">done_all</span>
+                <span>Marcar todos visibles</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="admin-visibility-list" class="space-y-4"></div>
         </section>
       </main>
 
