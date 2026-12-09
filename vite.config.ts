@@ -13,6 +13,7 @@ const STATIC_ROOT_FILES = [
 
 export default defineConfig(() => {
   return {
+    base: '/Carta_Digital_Meson/',
     plugins: [
       react(),
       tailwindcss(),
