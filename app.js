@@ -134,6 +134,7 @@ const I18N = {
 // Application State
 // ----------------------------------------------------------------------------
 const ORDER_STORAGE_KEY = 'nabarreria_order_v2';
+const ORDER_TTL_MS = 4 * 60 * 60 * 1000; // 4 horas
 const LANG_STORAGE_KEY = 'nabarreria_lang';
 const ADMIN_SESSION_KEY = 'nabarreria_admin_unlocked';
 const ADMIN_EMAIL_KEY = 'nabarreria_admin_email';
@@ -148,6 +149,8 @@ const storedAdminEmail = sessionStorage.getItem(ADMIN_EMAIL_KEY) || '';
 const isStoredAdminSessionValid =
   sessionStorage.getItem(ADMIN_SESSION_KEY) === 'true' && isAllowedAdminEmail(storedAdminEmail);
 
+const initialOrderData = loadOrderFromStorage();
+
 const state = {
   view: 'lang', // 'lang' | 'menu' | 'order' | 'admin'
   lang: localStorage.getItem(LANG_STORAGE_KEY) === 'eu' ? 'eu' : 'es',
@@ -155,7 +158,8 @@ const state = {
   firestoreEmpty: false,
   firestoreLoaded: false,
   selectedSizes: new Map(), // productId -> 'medio' | 'entero'
-  order: loadOrderFromStorage(),
+  order: initialOrderData.items,
+  orderExpiresAt: initialOrderData.expiresAt,
   adminUnlocked: isStoredAdminSessionValid,
   adminEmail: isStoredAdminSessionValid ? storedAdminEmail.trim().toLowerCase() : '',
   adminFilter: 'ALL',
@@ -210,20 +214,68 @@ function showToast(message, isError = false) {
 function loadOrderFromStorage() {
   try {
     const raw = localStorage.getItem(ORDER_STORAGE_KEY);
-    if (!raw) return [];
+    if (!raw) return { items: [], expiresAt: 0 };
     const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) ? parsed : [];
+
+    // Formato antiguo sin caducidad: limpiarlo para evitar pedidos antiguos atascados
+    if (Array.isArray(parsed)) {
+      localStorage.removeItem(ORDER_STORAGE_KEY);
+      return { items: [], expiresAt: 0 };
+    }
+
+    if (
+      parsed &&
+      Array.isArray(parsed.items) &&
+      typeof parsed.expiresAt === 'number' &&
+      Date.now() <= parsed.expiresAt
+    ) {
+      return { items: parsed.items, expiresAt: parsed.expiresAt };
+    }
+
+    localStorage.removeItem(ORDER_STORAGE_KEY);
+    return { items: [], expiresAt: 0 };
   } catch {
-    return [];
+    return { items: [], expiresAt: 0 };
   }
 }
 
 function saveOrderToStorage() {
   try {
-    localStorage.setItem(ORDER_STORAGE_KEY, JSON.stringify(state.order));
+    if (!state.order || state.order.length === 0) {
+      state.orderExpiresAt = 0;
+      localStorage.removeItem(ORDER_STORAGE_KEY);
+      return;
+    }
+    const expiresAt = Date.now() + ORDER_TTL_MS;
+    state.orderExpiresAt = expiresAt;
+    localStorage.setItem(
+      ORDER_STORAGE_KEY,
+      JSON.stringify({
+        items: state.order,
+        expiresAt,
+      })
+    );
   } catch {
     // Ignore storage quota errors
   }
+}
+
+function expireOrderIfNeeded() {
+  if (state.order.length > 0 && (!state.orderExpiresAt || Date.now() > state.orderExpiresAt)) {
+    state.order = [];
+    state.orderExpiresAt = 0;
+    try {
+      localStorage.removeItem(ORDER_STORAGE_KEY);
+    } catch {
+      // Ignore storage errors
+    }
+    updateOrderBar();
+    if (state.view === 'order') {
+      renderOrderView();
+    }
+    return true;
+  }
+  return false;
 }
 
 function getActiveProducts() {
@@ -246,6 +298,7 @@ function generateSlugId(text) {
 // View Routing
 // ----------------------------------------------------------------------------
 function setView(viewName) {
+  expireOrderIfNeeded();
   state.view = viewName;
   const views = ['lang', 'menu', 'order', 'admin'];
   for (const v of views) {
@@ -793,6 +846,7 @@ function attachMenuCardListeners() {
 // Order State & «Tu Pedido» View
 // ----------------------------------------------------------------------------
 function addProductToOrder(product, size) {
+  expireOrderIfNeeded();
   const unitPrice = size === 'medio' ? Number(product.precioMedio) : Number(product.precioEntero);
   const lineKey = `${product.id}__${size}`;
 
@@ -1659,6 +1713,15 @@ function bindStaticEvents() {
       renderAdminList();
     });
   });
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) {
+      expireOrderIfNeeded();
+    }
+  });
+  window.addEventListener('focus', () => {
+    expireOrderIfNeeded();
+  });
+  setInterval(expireOrderIfNeeded, 60 * 1000);
 }
 
 document.addEventListener('DOMContentLoaded', () => {
