@@ -157,7 +157,7 @@
   <!-- ======================================================================= -->
   <!-- VIEW 1: PANTALLA DE SELECCIÓN DE IDIOMA (CASTELLANO / EUSKERA)          -->
   <!-- ======================================================================= -->
-  <section id="view-lang" class="h-[100dvh] max-h-[100dvh] flex flex-col justify-between px-4 sm:px-8 md:px-16 lg:px-24 py-2 sm:py-4 max-w-6xl mx-auto w-full overflow-hidden">
+  <section id="view-lang" class="min-h-[100dvh] sm:h-[100dvh] flex flex-col justify-between px-4 sm:px-8 md:px-16 lg:px-24 py-2 sm:py-4 max-w-6xl mx-auto w-full">
     <header class="flex items-center justify-between gap-2 pb-2 sm:pb-3 border-b border-[#222222] w-full shrink-0">
       <div class="flex items-center gap-2 sm:gap-3 shrink-0">
         <img src="./logo-meson.png" alt="Logo Mesón de la Nabarrería" class="h-8 sm:h-11 w-auto object-contain shrink-0" />
@@ -172,68 +172,66 @@
       </button>
     </header>
 
-    <div class="my-auto space-y-3 sm:space-y-4 text-center sm:text-left w-full py-1">
+    <div class="flex-1 flex flex-col justify-evenly sm:justify-center sm:gap-6 text-center sm:text-left w-full py-1">
       <div class="space-y-1.5 flex flex-col items-center sm:items-start max-w-3xl">
-        <span class="font-label-md text-xs sm:text-sm text-[#DC2626] font-bold uppercase tracking-wider">
+        <span class="font-label-md text-[11px] sm:text-sm text-[#DC2626] font-bold uppercase tracking-wider">
           Carta Digital · Karta Digitala
         </span>
-        <h1 class="text-lg sm:text-3xl md:text-5xl font-extrabold uppercase tracking-tight text-white break-words leading-tight" style="text-wrap: balance; font-family: 'Vasca', 'Syne', sans-serif;">
-          Meson de la Nabarreria
+        <h1 class="font-extrabold uppercase tracking-tight text-white leading-[1.06] flex flex-col items-center sm:items-start" style="font-family: 'Vasca', 'Syne', sans-serif; font-size: clamp(27px, 7.6vw, 54px);">
+          <span class="whitespace-nowrap">Meson de la</span>
+          <span class="whitespace-nowrap">Nabarreria</span>
         </h1>
-        <p class="font-body-sm text-xs sm:text-base text-[#eaeae6]/90 max-w-2xl leading-relaxed">
+        <p class="font-body-sm text-xs sm:text-base text-[#eaeae6]/90 max-w-2xl leading-snug sm:leading-relaxed">
           Elige tu idioma para ver la carta y preparar tu pedido desde la mesa o la barra. / Aukeratu hizkuntza karta ikusteko eta zure eskaria prestatzeko.
         </p>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-5 w-full max-w-4xl">
-        <button type="button" data-select-lang="es" class="group text-left p-3.5 sm:p-5 rounded-DEFAULT bg-[#141414] border border-[#2e2e2e] hover:border-[#DC2626] hover:shadow-[0_0_24px_rgba(220,38,38,0.25)] active:scale-[0.99] transition-all duration-150 flex flex-col justify-between gap-2">
+        <button type="button" data-select-lang="es" class="group text-left p-4 sm:p-6 rounded-DEFAULT bg-[#141414] border border-[#2e2e2e] hover:border-[#DC2626] hover:shadow-[0_0_24px_rgba(220,38,38,0.25)] active:scale-[0.99] transition-all duration-150 flex flex-col justify-between gap-2 sm:gap-3">
           <div class="flex items-center justify-between">
             <span class="font-label-bilingual text-xs sm:text-sm text-[#DC2626] font-bold uppercase tracking-widest">CASTELLANO</span>
             <span class="material-symbols-outlined text-base sm:text-lg text-[#eaeae6] group-hover:text-[#DC2626] transition-colors">arrow_forward</span>
           </div>
           <div>
-            <h2 class="font-headline-md text-base sm:text-2xl text-white uppercase tracking-tight font-bold">Ver la Carta</h2>
-            <p class="font-body-sm text-[11px] sm:text-sm text-[#eaeae6]/75 mt-0.5">Fritos, raciones, ensaladas, bocatas, especiales, postres y vinos.</p>
+            <h2 class="font-headline-md text-lg sm:text-2xl text-white uppercase tracking-tight font-bold">Ver la Carta</h2>
+            <p class="font-body-sm text-xs sm:text-sm text-[#eaeae6]/75 mt-1">Fritos, raciones, ensaladas, bocatas, especiales, postres y vinos.</p>
           </div>
         </button>
 
-        <button type="button" data-select-lang="eu" class="group text-left p-3.5 sm:p-5 rounded-DEFAULT bg-[#141414] border border-[#2e2e2e] hover:border-[#DC2626] hover:shadow-[0_0_24px_rgba(220,38,38,0.25)] active:scale-[0.99] transition-all duration-150 flex flex-col justify-between gap-2">
+        <button type="button" data-select-lang="eu" class="group text-left p-4 sm:p-6 rounded-DEFAULT bg-[#141414] border border-[#2e2e2e] hover:border-[#DC2626] hover:shadow-[0_0_24px_rgba(220,38,38,0.25)] active:scale-[0.99] transition-all duration-150 flex flex-col justify-between gap-2 sm:gap-3">
           <div class="flex items-center justify-between">
             <span class="font-label-bilingual text-xs sm:text-sm text-[#DC2626] font-bold uppercase tracking-widest">EUSKARA</span>
             <span class="material-symbols-outlined text-base sm:text-lg text-[#eaeae6] group-hover:text-[#DC2626] transition-colors">arrow_forward</span>
           </div>
           <div>
-            <h2 class="font-headline-md text-base sm:text-2xl text-white uppercase tracking-tight font-bold">Ikusi Karta</h2>
-            <p class="font-body-sm text-[11px] sm:text-sm text-[#eaeae6]/75 mt-0.5">Fritoak, bestelakoak, entsaladak, bokatak, bereziak, postreak eta ardoak.</p>
+            <h2 class="font-headline-md text-lg sm:text-2xl text-white uppercase tracking-tight font-bold">Ikusi Karta</h2>
+            <p class="font-body-sm text-xs sm:text-sm text-[#eaeae6]/75 mt-1">Fritoak, bestelakoak, entsaladak, bokatak, bereziak, postreak eta ardoak.</p>
           </div>
         </button>
       </div>
 
-      <div class="pt-0.5 flex flex-wrap items-center justify-center sm:justify-start gap-2">
-        <a id="google-review-btn" href="https://www.google.com/maps/search/?api=1&query=Meson+de+la+Nabarreria+Pamplona" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#141414] border border-[#2e2e2e] hover:border-[#DC2626] text-[#eaeae6] hover:text-white text-xs font-label-sm active:scale-95 transition-all">
-          <span class="material-symbols-outlined text-[15px] text-[#ffb95f]" style="font-variation-settings: 'FILL' 1;">star</span>
-          <span>Deja tu reseña en Google</span>
-          <span class="material-symbols-outlined text-[13px] text-[#eaeae6]/60">open_in_new</span>
+      <div class="grid grid-cols-2 gap-2.5 sm:gap-4 w-full max-w-4xl">
+        <a id="google-review-btn" href="https://www.google.com/maps/search/?api=1&query=Meson+de+la+Nabarreria+Pamplona" target="_blank" rel="noopener noreferrer" class="w-full h-10 sm:h-11 inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-4 rounded-full bg-[#141414] border border-[#2e2e2e] hover:border-[#DC2626] text-[#eaeae6] hover:text-white text-[10.5px] sm:text-xs font-label-sm active:scale-95 transition-all whitespace-nowrap overflow-hidden">
+          <span class="material-symbols-outlined text-[14px] sm:text-[15px] text-[#ffb95f] shrink-0" style="font-variation-settings: 'FILL' 1;">star</span>
+          <span class="truncate">Deja tu reseña</span>
+          <span class="material-symbols-outlined text-[12px] sm:text-[13px] text-[#eaeae6]/60 shrink-0">open_in_new</span>
         </a>
-        <button id="pwa-install-btn" type="button" data-pwa-install class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#141414] border border-[#DC2626]/70 hover:border-[#DC2626] hover:bg-[#DC2626]/15 text-white text-xs font-label-sm active:scale-95 transition-all">
-          <span class="material-symbols-outlined text-[16px] text-[#DC2626]">install_mobile</span>
-          <span>Acceso directo móvil</span>
+        <button id="pwa-install-btn" type="button" data-pwa-install class="w-full h-10 sm:h-11 inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-4 rounded-full bg-[#141414] border border-[#DC2626]/70 hover:border-[#DC2626] hover:bg-[#DC2626]/15 text-white text-[10.5px] sm:text-xs font-label-sm active:scale-95 transition-all whitespace-nowrap overflow-hidden">
+          <span class="material-symbols-outlined text-[15px] sm:text-[16px] text-[#DC2626] shrink-0">install_mobile</span>
+          <span class="truncate">Acceso directo móvil</span>
         </button>
       </div>
     </div>
 
-    <footer class="py-1.5 sm:py-2 border-t border-[#222222] flex flex-col items-center justify-center gap-1 text-center w-full shrink-0">
-      <div class="flex flex-col sm:flex-row items-center justify-between gap-1 w-full text-[10.5px] sm:text-xs">
-        <p class="font-label-bilingual text-[#DC2626] uppercase tracking-widest font-semibold">
-          CASCO ANTIGUO · PAMPLONA / ALDE ZAHARRA · IRUÑEA
-        </p>
-        <p class="font-label-sm text-[#eaeae6]/70">
-          Pan para celíacos disponible · Zeliakoentzako ogia dugu
-        </p>
-      </div>
-      <p id="home-hours-text" class="font-label-md text-[10.5px] sm:text-xs text-[#eaeae6] text-center w-full font-medium tracking-wide pt-1 border-t border-[#222222]/80">
-        <span class="text-[#DC2626] font-bold">HORARIO DE COCINA:</span> Mediodía: Hasta 15:30h | Tarde: De domingo a miércoles hasta 22:00h · De jueves a sábados hasta 23:00h
+    <footer class="pt-1 pb-2 sm:pb-3 flex flex-col items-center justify-center gap-1 text-center w-full shrink-0">
+      <p class="font-label-bilingual text-[10.5px] sm:text-xs text-[#DC2626] uppercase tracking-widest font-semibold leading-snug">
+        ALDE ZAHARRA, CALLE NABARRERÍA 15, IRUÑEA
       </p>
+      <div id="home-hours-text" class="font-label-md text-[10.5px] sm:text-xs text-[#eaeae6] text-center w-full font-medium tracking-wide space-y-0.5 leading-tight">
+        <p class="text-[#DC2626] font-bold uppercase tracking-wider">HORARIO DE COCINA:</p>
+        <p><strong class="text-white">Mediodía:</strong> Hasta 15:30h</p>
+        <p><strong class="text-white">Tarde:</strong> Dom-Mié hasta 22:00h · Jue-Sáb hasta 23:00h</p>
+      </div>
     </footer>
   </section>
 
@@ -269,17 +267,13 @@
 
     <!-- Main Continuous Scroll Menu -->
     <main class="max-w-4xl mx-auto px-4 md:px-12 pt-[110px] sm:pt-[102px] pb-20 sm:pb-24 space-y-5">
-      <!-- Editorial Intro & Celiac Note -->
+      <!-- Editorial Intro -->
       <section class="pt-1 pb-1 space-y-2">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-1.5">
           <div>
             <h2 id="menu-heading" class="font-headline-md text-xl sm:text-2xl text-white uppercase tracking-tight">Nuestra Carta</h2>
             <p id="menu-subtitle" class="font-body-sm text-xs sm:text-sm text-[#EAEAE6] mt-0.5">Selección directa de barra y cocina. Pide desde tu mesa o en la barra.</p>
           </div>
-        </div>
-        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-DEFAULT bg-[#141414] border border-[#DC2626]/60 text-white">
-          <span class="material-symbols-outlined text-[16px] text-[#DC2626]">info</span>
-          <span id="menu-celiac-note" class="font-label-md text-xs sm:text-sm text-[#EAEAE6]">Nota: Tenemos pan para celíacos</span>
         </div>
       </section>
 
@@ -292,8 +286,8 @@
 
       <!-- Footer -->
       <footer class="pt-4 pb-2 border-t border-[#2e2e2e]/60 text-center flex flex-col items-center gap-2">
-        <p class="font-label-md text-xs sm:text-label-md text-[#EAEAE6]">
-          Pan para celíacos disponible · Zeliakoentzako ogia dugu
+        <p class="font-label-bilingual text-xs text-[#DC2626] uppercase tracking-widest font-semibold">
+          CASCO ANTIGUO · PAMPLONA / ALDE ZAHARRA · IRUÑEA
         </p>
       </footer>
     </main>

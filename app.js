@@ -72,7 +72,6 @@ const I18N = {
     kicker: 'CASCO ANTIGUO · PAMPLONA',
     heading: 'Nuestra Carta',
     subtitle: 'Selección directa de barra y cocina. Pide desde tu mesa o en la barra.',
-    celiac: 'Nota: Tenemos pan para celíacos',
     hoursTitle: 'HORARIO DE COCINA',
     medioLabelHours: 'Mediodía',
     medioTime: 'Hasta 15:30h',
@@ -115,7 +114,6 @@ const I18N = {
   eu: {
     heading: 'Eskaria mahaitik',
     subtitle: 'Aukeratu zure fritoak, entsaladak, bokatak, postreak eta ardoak.',
-    celiac: 'Oharra: Zeliakoentzako ogia dugu',
     hoursTitle: 'SUKALDEKO ORDUTEGIA',
     medioLabelHours: 'Eguerdia',
     medioTime: '15:30ak arte',
@@ -754,12 +752,21 @@ function renderMenu() {
   const t = I18N[state.lang];
   document.getElementById('menu-heading').textContent = t.heading;
   document.getElementById('menu-subtitle').textContent = t.subtitle;
-  document.getElementById('menu-celiac-note').textContent = t.celiac;
-  document.getElementById('hours-title').textContent = t.hoursTitle;
-  document.getElementById('hours-medio-label').textContent = t.medioLabelHours;
-  document.getElementById('hours-medio-val').textContent = t.medioTime;
-  document.getElementById('hours-tarde-label').textContent = t.tardeLabelHours;
-  document.getElementById('hours-tarde-val').textContent = t.tardeTime;
+  const homeHoursEl = document.getElementById('home-hours-text');
+  if (homeHoursEl) {
+    const isEu = state.lang === 'eu';
+    homeHoursEl.innerHTML = isEu
+      ? `
+        <p class="text-[#DC2626] font-bold uppercase tracking-wider">SUKALDEKO ORDUTEGIA:</p>
+        <p><strong class="text-white">Eguerdia:</strong> 15:30ak arte</p>
+        <p><strong class="text-white">Arratsaldea:</strong> Ig-As 22:00ak arte · Os-La 23:00ak arte</p>
+      `
+      : `
+        <p class="text-[#DC2626] font-bold uppercase tracking-wider">HORARIO DE COCINA:</p>
+        <p><strong class="text-white">Mediodía:</strong> Hasta 15:30h</p>
+        <p><strong class="text-white">Tarde:</strong> Dom-Mié hasta 22:00h · Jue-Sáb hasta 23:00h</p>
+      `;
+  }
   document.getElementById('menu-lang-toggle-label').textContent = t.langSwitchLabel;
 
   const allProducts = getActiveProducts();
