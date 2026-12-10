@@ -157,116 +157,118 @@
   <!-- ======================================================================= -->
   <!-- VIEW 1: PANTALLA DE SELECCIÓN DE IDIOMA (CASTELLANO / EUSKERA)          -->
   <!-- ======================================================================= -->
-  <section id="view-lang" class="min-h-[100dvh] sm:h-[100dvh] flex flex-col justify-between px-3 sm:px-8 md:px-16 lg:px-24 py-2 sm:py-4 max-w-6xl mx-auto w-full overflow-x-hidden">
-    <header class="flex items-center justify-between gap-1.5 sm:gap-2 pb-2 sm:pb-3 border-b border-[#222222] w-full shrink-0">
-      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
-        <img src="./logo-meson.png" alt="Logo Mesón de la Nabarrería" class="h-8 sm:h-11 w-auto object-contain shrink-0" />
+  <section id="view-lang" class="min-h-[100dvh] sm:h-[100dvh] flex flex-col justify-between items-center px-4 md:px-8 py-2 sm:py-4 max-w-3xl mx-auto w-full overflow-x-hidden">
+    <header class="grid grid-cols-[1fr_auto_1fr] items-center w-full gap-2 pb-2.5 sm:pb-4 pt-1 border-b border-[#222222] shrink-0">
+      <div class="flex items-center justify-start">
+        <img src="./logo-meson.png" alt="Logo Mesón de la Nabarrería" class="h-9 sm:h-14 md:h-16 w-auto object-contain shrink-0" />
       </div>
-      <div class="flex flex-col items-center justify-center leading-tight flex-1 min-w-0 text-center px-1 sm:px-2">
-        <span class="text-white uppercase font-extrabold tracking-tight whitespace-nowrap" style="font-family: 'Vasca', 'Syne', sans-serif; font-size: clamp(9px, 2.8vw, 15px);">Meson de la</span>
-        <span class="text-white uppercase font-extrabold tracking-tight whitespace-nowrap" style="font-family: 'Vasca', 'Syne', sans-serif; font-size: clamp(9px, 2.8vw, 15px);">Nabarreria</span>
+      <div class="flex flex-col items-center justify-center leading-tight text-center px-1">
+        <span class="text-white uppercase font-extrabold tracking-tight whitespace-nowrap" style="font-family: 'Vasca', 'Syne', sans-serif; font-size: clamp(10.5px, 3.2vw, 20px);">Meson de la</span>
+        <span class="text-white uppercase font-extrabold tracking-tight whitespace-nowrap" style="font-family: 'Vasca', 'Syne', sans-serif; font-size: clamp(10.5px, 3.2vw, 20px);">Nabarreria</span>
       </div>
-      <button type="button" data-action="open-admin" class="shrink-0 whitespace-nowrap inline-flex items-center gap-1 sm:gap-2 px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-full bg-[#141414] border border-[#2e2e2e] hover:border-[#DC2626] hover:bg-[#1a1212] text-white font-label-md text-[11px] sm:text-sm font-semibold active:scale-95 transition-all shadow-md">
-        <span class="material-symbols-outlined text-[15px] sm:text-[18px] text-[#DC2626]">lock</span>
-        <span>Panel Admin</span>
-      </button>
+      <div class="flex items-center justify-end">
+        <button type="button" data-action="open-admin" class="shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 sm:py-2.5 rounded-full bg-[#141414] border border-[#2e2e2e] hover:border-[#DC2626] hover:bg-[#1a1212] text-white font-label-md text-xs sm:text-sm md:text-base font-semibold active:scale-95 transition-all shadow-md">
+          <span class="material-symbols-outlined text-[16px] sm:text-[20px] text-[#DC2626]">lock</span>
+          <span>Panel Admin</span>
+        </button>
+      </div>
     </header>
 
-    <div class="flex-1 flex flex-col justify-evenly sm:justify-center sm:gap-6 text-center sm:text-left w-full py-1">
-      <div class="space-y-1 sm:space-y-1.5 flex flex-col items-center sm:items-start max-w-3xl">
+    <div class="my-auto flex flex-col items-center justify-center gap-3 sm:gap-4.5 text-center w-full py-1 sm:py-2">
+      <div class="space-y-1.5 sm:space-y-2 flex flex-col items-center text-center max-w-2xl mx-auto">
         <span class="font-label-md text-[11px] sm:text-sm text-[#DC2626] font-bold uppercase tracking-wider">
           Carta Digital · Karta Digitala
         </span>
-        <h1 class="font-extrabold uppercase tracking-tight text-white leading-[1.06] flex flex-col items-center sm:items-start" style="font-family: 'Vasca', 'Syne', sans-serif; font-size: clamp(24px, 7.2vw, 54px);">
+        <h1 class="font-extrabold uppercase tracking-tight text-white leading-[1.06] flex flex-col items-center text-center mx-auto" style="font-family: 'Vasca', 'Syne', sans-serif; font-size: clamp(26px, 7vw, 54px);">
           <span class="whitespace-nowrap">Meson de la</span>
           <span class="whitespace-nowrap">Nabarreria</span>
         </h1>
-        <p class="font-body-sm text-[11.5px] sm:text-base text-[#eaeae6]/90 max-w-2xl leading-snug sm:leading-relaxed">
+        <p class="font-body-sm text-xs sm:text-base text-[#eaeae6]/90 max-w-2xl text-center mx-auto leading-snug sm:leading-relaxed">
           Elige tu idioma para ver la carta y preparar tu pedido desde la mesa o la barra. / Aukeratu hizkuntza karta ikusteko eta zure eskaria prestatzeko.
         </p>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-5 w-full max-w-4xl">
-        <button type="button" data-select-lang="es" class="group text-left p-3.5 sm:p-6 rounded-DEFAULT bg-[#141414] border border-[#2e2e2e] hover:border-[#DC2626] hover:shadow-[0_0_24px_rgba(220,38,38,0.25)] active:scale-[0.99] transition-all duration-150 flex flex-col justify-between gap-1.5 sm:gap-3">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 w-full max-w-3xl mx-auto">
+        <button type="button" data-select-lang="es" class="group text-left p-4 sm:p-5 rounded-DEFAULT bg-[#141414] border border-[#2e2e2e] hover:border-[#DC2626] hover:shadow-[0_0_24px_rgba(220,38,38,0.25)] active:scale-[0.99] transition-all duration-150 flex flex-col justify-between gap-2 sm:gap-3">
           <div class="flex items-center justify-between">
             <span class="font-label-bilingual text-xs sm:text-sm text-[#DC2626] font-bold uppercase tracking-widest">CASTELLANO</span>
             <span class="material-symbols-outlined text-base sm:text-lg text-[#eaeae6] group-hover:text-[#DC2626] transition-colors">arrow_forward</span>
           </div>
           <div>
-            <h2 class="font-headline-md text-base sm:text-2xl text-white uppercase tracking-tight font-bold">Ver la Carta</h2>
-            <p class="font-body-sm text-[11.5px] sm:text-sm text-[#eaeae6]/75 mt-0.5 sm:mt-1">Fritos, raciones, ensaladas, bocatas, especiales, postres y vinos.</p>
+            <h2 class="font-headline-md text-lg sm:text-2xl text-white uppercase tracking-tight font-bold">Ver la Carta</h2>
+            <p class="font-body-sm text-xs sm:text-sm text-[#eaeae6]/75 mt-1">Fritos, raciones, ensaladas, bocatas, especiales, postres y vinos.</p>
           </div>
         </button>
 
-        <button type="button" data-select-lang="eu" class="group text-left p-3.5 sm:p-6 rounded-DEFAULT bg-[#141414] border border-[#2e2e2e] hover:border-[#DC2626] hover:shadow-[0_0_24px_rgba(220,38,38,0.25)] active:scale-[0.99] transition-all duration-150 flex flex-col justify-between gap-1.5 sm:gap-3">
+        <button type="button" data-select-lang="eu" class="group text-left p-4 sm:p-5 rounded-DEFAULT bg-[#141414] border border-[#2e2e2e] hover:border-[#DC2626] hover:shadow-[0_0_24px_rgba(220,38,38,0.25)] active:scale-[0.99] transition-all duration-150 flex flex-col justify-between gap-2 sm:gap-3">
           <div class="flex items-center justify-between">
             <span class="font-label-bilingual text-xs sm:text-sm text-[#DC2626] font-bold uppercase tracking-widest">EUSKARA</span>
             <span class="material-symbols-outlined text-base sm:text-lg text-[#eaeae6] group-hover:text-[#DC2626] transition-colors">arrow_forward</span>
           </div>
           <div>
-            <h2 class="font-headline-md text-base sm:text-2xl text-white uppercase tracking-tight font-bold">Ikusi Karta</h2>
-            <p class="font-body-sm text-[11.5px] sm:text-sm text-[#eaeae6]/75 mt-0.5 sm:mt-1">Fritoak, bestelakoak, entsaladak, bokatak, bereziak, postreak eta ardoak.</p>
+            <h2 class="font-headline-md text-lg sm:text-2xl text-white uppercase tracking-tight font-bold">Ikusi Karta</h2>
+            <p class="font-body-sm text-xs sm:text-sm text-[#eaeae6]/75 mt-1">Fritoak, bestelakoak, entsaladak, bokatak, bereziak, postreak eta ardoak.</p>
           </div>
         </button>
       </div>
 
-      <div class="grid grid-cols-2 gap-2 sm:gap-4 w-full max-w-4xl">
-        <a id="google-review-btn" href="https://www.google.com/maps/search/?api=1&query=Meson+de+la+Nabarreria+Pamplona" target="_blank" rel="noopener noreferrer" class="min-w-0 w-full h-10 sm:h-11 inline-flex items-center justify-center gap-1 sm:gap-1.5 px-2 sm:px-4 rounded-full bg-[#141414] border border-[#2e2e2e] hover:border-[#DC2626] text-[#eaeae6] hover:text-white font-label-sm active:scale-95 transition-all whitespace-nowrap overflow-hidden" style="font-size: clamp(9.5px, 2.7vw, 12px);">
+      <div class="grid grid-cols-2 gap-2.5 sm:gap-4 w-full max-w-3xl mx-auto">
+        <a id="google-review-btn" href="https://www.google.com/maps/search/?api=1&query=Meson+de+la+Nabarreria+Pamplona" target="_blank" rel="noopener noreferrer" class="min-w-0 w-full h-10 sm:h-11 inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-4 rounded-full bg-[#141414] border border-[#2e2e2e] hover:border-[#DC2626] text-[#eaeae6] hover:text-white font-label-sm active:scale-95 transition-all whitespace-nowrap overflow-hidden" style="font-size: clamp(9.5px, 2.7vw, 12px);">
           <span class="material-symbols-outlined text-[13px] sm:text-[15px] text-[#ffb95f] shrink-0" style="font-variation-settings: 'FILL' 1;">star</span>
           <span class="truncate">Deja tu reseña</span>
           <span class="hidden sm:inline material-symbols-outlined text-[13px] text-[#eaeae6]/60 shrink-0">open_in_new</span>
         </a>
-        <button id="pwa-install-btn" type="button" data-pwa-install class="min-w-0 w-full h-10 sm:h-11 inline-flex items-center justify-center gap-1 sm:gap-1.5 px-2 sm:px-4 rounded-full bg-[#141414] border border-[#DC2626]/70 hover:border-[#DC2626] hover:bg-[#DC2626]/15 text-white font-label-sm active:scale-95 transition-all whitespace-nowrap overflow-hidden" style="font-size: clamp(9.5px, 2.7vw, 12px);">
+        <button id="pwa-install-btn" type="button" data-pwa-install class="min-w-0 w-full h-10 sm:h-11 inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-4 rounded-full bg-[#141414] border border-[#DC2626]/70 hover:border-[#DC2626] hover:bg-[#DC2626]/15 text-white font-label-sm active:scale-95 transition-all whitespace-nowrap overflow-hidden" style="font-size: clamp(9.5px, 2.7vw, 12px);">
           <span class="material-symbols-outlined text-[14px] sm:text-[16px] text-[#DC2626] shrink-0">install_mobile</span>
           <span class="truncate">Acceso directo móvil</span>
         </button>
       </div>
-    </div>
 
-    <footer class="pt-1 pb-2 sm:pb-3 flex flex-col items-center justify-center gap-1 text-center w-full shrink-0">
-      <p class="font-label-bilingual text-[10px] sm:text-xs text-[#DC2626] uppercase tracking-wider sm:tracking-widest font-semibold leading-snug">
-        ALDE ZAHARRA, CALLE NABARRERÍA 15, IRUÑEA
-      </p>
-      <div id="home-hours-text" class="font-label-md text-[10px] sm:text-xs text-[#eaeae6] text-center w-full font-medium tracking-wide space-y-0.5 leading-tight">
-        <p class="text-[#DC2626] font-bold uppercase tracking-wider">HORARIO DE COCINA:</p>
-        <p><strong class="text-white">Mediodía:</strong> Hasta 15:30h</p>
-        <p><strong class="text-white">Tarde:</strong> Dom-Mié hasta 22:00h · Jue-Sáb hasta 23:00h</p>
-      </div>
-    </footer>
+      <footer class="pt-2 sm:pt-3 pb-1 flex flex-col items-center justify-center gap-1 text-center w-full shrink-0">
+        <p class="font-label-bilingual text-[10.5px] sm:text-xs text-[#DC2626] uppercase tracking-wider sm:tracking-widest font-semibold leading-snug">
+          ALDE ZAHARRA, CALLE NABARRERÍA 15, IRUÑEA
+        </p>
+        <div id="home-hours-text" class="font-label-md text-[10.5px] sm:text-xs text-[#eaeae6] text-center w-full font-medium tracking-wide space-y-0.5 leading-tight">
+          <p class="text-[#DC2626] font-bold uppercase tracking-wider">HORARIO DE COCINA:</p>
+          <p><strong class="text-white">Mediodía:</strong> Hasta 15:30h</p>
+          <p><strong class="text-white">Tarde:</strong> Dom-Mié hasta 22:00h · Jue-Sáb hasta 23:00h</p>
+        </div>
+      </footer>
+    </div>
   </section>
 
   <!-- ======================================================================= -->
   <!-- VIEW 2: CARTA DIGITAL BILINGÜE (CASTELLANO / EUSKERA)                   -->
   <!-- ======================================================================= -->
   <section id="view-menu" class="hidden min-h-screen">
-    <!-- Fixed TopAppBar -->
+    <!-- Fixed TopAppBar con proporciones idénticas a la cabecera de inicio -->
     <header class="fixed top-0 left-0 right-0 z-50 bg-[#0B0B0B]/95 backdrop-blur-md border-b border-[#2e2e2e]/60">
-      <div class="flex justify-between items-center w-full px-2 sm:px-4 md:px-12 max-w-7xl mx-auto h-12 sm:h-14 gap-2">
-        <button id="menu-back-btn" type="button" aria-label="Volver al selector de idioma" class="shrink-0 flex items-center justify-center w-8 h-8 sm:w-10 sm:h-10 rounded-full text-[#EAEAE6] hover:bg-[#141414] hover:text-white active:scale-95 transition-all duration-150">
-          <span class="material-symbols-outlined text-[20px] sm:text-[22px]">arrow_back</span>
-        </button>
-        <div class="flex items-center gap-2 sm:gap-3 flex-1 min-w-0 justify-center">
-          <img src="./logo-meson.png" alt="Logo Mesón de la Nabarrería" class="h-8 sm:h-10 w-auto object-contain shrink-0" />
-          <div class="flex flex-col justify-center leading-tight min-w-0 text-left">
-            <span class="text-white uppercase font-extrabold tracking-tight whitespace-nowrap" style="font-family: 'Vasca', 'Syne', sans-serif; font-size: clamp(9.5px, 2.7vw, 14px);">Meson de la</span>
-            <span class="text-white uppercase font-extrabold tracking-tight whitespace-nowrap" style="font-family: 'Vasca', 'Syne', sans-serif; font-size: clamp(9.5px, 2.7vw, 14px);">Nabarreria</span>
-          </div>
+      <div class="grid grid-cols-[1fr_auto_1fr] items-center w-full px-4 md:px-8 max-w-3xl mx-auto py-2 sm:py-3.5 gap-2">
+        <div class="flex items-center justify-start gap-1 sm:gap-2">
+          <button id="menu-back-btn" type="button" aria-label="Volver al selector de idioma" class="shrink-0 flex items-center justify-center w-8 h-8 sm:w-10 sm:h-10 rounded-full text-[#EAEAE6] hover:bg-[#141414] hover:text-white active:scale-95 transition-all duration-150">
+            <span class="material-symbols-outlined text-[20px] sm:text-[24px]">arrow_back</span>
+          </button>
+          <img src="./logo-meson.png" alt="Logo Mesón de la Nabarrería" class="h-9 sm:h-14 md:h-16 w-auto object-contain shrink-0" />
         </div>
-        <div class="flex items-center shrink-0">
-          <button id="menu-lang-toggle" type="button" class="inline-flex items-center gap-1.5 px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full bg-[#141414] border border-[#2e2e2e] text-white font-label-bilingual text-xs sm:text-sm hover:bg-[#1f1f1f] active:scale-95 transition-all duration-150">
-            <span class="material-symbols-outlined text-[16px] sm:text-[18px]">translate</span>
+        <div class="flex flex-col items-center justify-center leading-tight text-center px-1">
+          <span class="text-white uppercase font-extrabold tracking-tight whitespace-nowrap" style="font-family: 'Vasca', 'Syne', sans-serif; font-size: clamp(10.5px, 3.2vw, 20px);">Meson de la</span>
+          <span class="text-white uppercase font-extrabold tracking-tight whitespace-nowrap" style="font-family: 'Vasca', 'Syne', sans-serif; font-size: clamp(10.5px, 3.2vw, 20px);">Nabarreria</span>
+        </div>
+        <div class="flex items-center justify-end">
+          <button id="menu-lang-toggle" type="button" class="shrink-0 inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3.5 py-1.5 sm:py-2.5 rounded-full bg-[#141414] border border-[#2e2e2e] text-white font-label-bilingual text-xs sm:text-sm hover:bg-[#1f1f1f] active:scale-95 transition-all shadow-md">
+            <span class="material-symbols-outlined text-[15px] sm:text-[18px]">translate</span>
             <span id="menu-lang-toggle-label">EU</span>
           </button>
         </div>
       </div>
       <!-- Sticky Category Quick-Jump Bar (6 categorías en 2 filas de 3 en móvil) -->
       <nav aria-label="Categorías de la carta" class="w-full bg-[#141414]/95 backdrop-blur-md border-t border-[#2e2e2e]/40">
-        <div id="menu-category-nav" class="max-w-4xl mx-auto px-2.5 sm:px-4 md:px-12 py-1.5 grid grid-cols-3 sm:grid-cols-6 gap-1 sm:gap-1.5"></div>
+        <div id="menu-category-nav" class="max-w-3xl mx-auto px-4 md:px-8 py-1.5 grid grid-cols-3 sm:grid-cols-6 gap-1 sm:gap-1.5"></div>
       </nav>
     </header>
 
     <!-- Main Continuous Scroll Menu -->
-    <main class="max-w-4xl mx-auto px-4 md:px-12 pt-[110px] sm:pt-[102px] pb-20 sm:pb-24 space-y-5">
+    <main class="max-w-3xl mx-auto px-4 md:px-8 pt-[124px] sm:pt-[136px] pb-20 sm:pb-24 space-y-5">
       <!-- Editorial Intro -->
       <section class="pt-1 pb-1 space-y-2">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-1.5">
@@ -310,25 +312,27 @@
   <section id="view-order" class="hidden h-[100dvh] max-h-[100dvh] overflow-hidden">
     <div class="h-full flex flex-col overflow-hidden">
       <header class="shrink-0 bg-[#0B0B0B]/95 backdrop-blur-md border-b border-[#2e2e2e]/60">
-        <div class="flex justify-between items-center w-full px-3 md:px-12 max-w-3xl mx-auto h-12 sm:h-14 gap-2">
-          <button id="order-back-btn" type="button" aria-label="Volver a la carta" class="shrink-0 flex items-center justify-center w-9 h-9 rounded-full text-[#EAEAE6] hover:bg-[#141414] hover:text-white active:scale-95 transition-all duration-150">
-            <span class="material-symbols-outlined text-[20px] sm:text-[22px]">arrow_back</span>
-          </button>
-          <div id="order-page-title" class="flex items-center gap-2 sm:gap-3 flex-1 min-w-0 justify-center">
-            <img src="./logo-meson.png" alt="Logo Mesón de la Nabarrería" class="h-8 sm:h-10 w-auto object-contain shrink-0" />
-            <div class="flex flex-col justify-center leading-tight min-w-0 text-left">
-              <span class="text-white uppercase font-extrabold tracking-tight whitespace-nowrap" style="font-family: 'Vasca', 'Syne', sans-serif; font-size: clamp(9.5px, 2.7vw, 14px);">Meson de la</span>
-              <span class="text-white uppercase font-extrabold tracking-tight whitespace-nowrap" style="font-family: 'Vasca', 'Syne', sans-serif; font-size: clamp(9.5px, 2.7vw, 14px);">Nabarreria</span>
-            </div>
+        <div class="grid grid-cols-[1fr_auto_1fr] items-center w-full px-4 md:px-8 max-w-3xl mx-auto py-2 sm:py-3.5 gap-2">
+          <div class="flex items-center justify-start gap-1 sm:gap-2">
+            <button id="order-back-btn" type="button" aria-label="Volver a la carta" class="shrink-0 flex items-center justify-center w-8 h-8 sm:w-10 sm:h-10 rounded-full text-[#EAEAE6] hover:bg-[#141414] hover:text-white active:scale-95 transition-all duration-150">
+              <span class="material-symbols-outlined text-[20px] sm:text-[24px]">arrow_back</span>
+            </button>
+            <img src="./logo-meson.png" alt="Logo Mesón de la Nabarrería" class="h-9 sm:h-14 md:h-16 w-auto object-contain shrink-0" />
           </div>
-          <button id="order-lang-toggle" type="button" class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full bg-[#141414] border border-[#2e2e2e] text-white font-label-bilingual text-xs sm:text-sm hover:bg-[#1f1f1f] active:scale-95 transition-all duration-150">
-            <span class="material-symbols-outlined text-[16px] sm:text-[18px]">translate</span>
-            <span id="order-lang-toggle-label">EU</span>
-          </button>
+          <div id="order-page-title" class="flex flex-col items-center justify-center leading-tight text-center px-1">
+            <span class="text-white uppercase font-extrabold tracking-tight whitespace-nowrap" style="font-family: 'Vasca', 'Syne', sans-serif; font-size: clamp(10.5px, 3.2vw, 20px);">Meson de la</span>
+            <span class="text-white uppercase font-extrabold tracking-tight whitespace-nowrap" style="font-family: 'Vasca', 'Syne', sans-serif; font-size: clamp(10.5px, 3.2vw, 20px);">Nabarreria</span>
+          </div>
+          <div class="flex items-center justify-end gap-1.5 sm:gap-2 shrink-0">
+            <button id="order-lang-toggle" type="button" class="shrink-0 inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3.5 py-1.5 sm:py-2.5 rounded-full bg-[#141414] border border-[#2e2e2e] text-white font-label-bilingual text-xs sm:text-sm hover:bg-[#1f1f1f] active:scale-95 transition-all shadow-md">
+              <span class="material-symbols-outlined text-[15px] sm:text-[18px]">translate</span>
+              <span id="order-lang-toggle-label">EU</span>
+            </button>
+          </div>
         </div>
       </header>
 
-      <main class="flex-1 min-h-0 w-full max-w-3xl mx-auto px-3 md:px-8 py-2.5 sm:py-4 flex flex-col justify-between gap-2.5 overflow-hidden">
+      <main class="flex-1 min-h-0 w-full max-w-3xl mx-auto px-4 md:px-8 py-2.5 sm:py-4 flex flex-col justify-between gap-2.5 overflow-hidden">
         <div class="shrink-0 space-y-0.5">
           <p id="order-kicker" class="font-label-bilingual text-[10px] text-[#DC2626] uppercase tracking-widest">RESUMEN DE MESA / BARRA</p>
           <h2 id="order-heading" class="font-headline-md text-lg sm:text-2xl text-white uppercase tracking-tight leading-tight">Tu Pedido</h2>
@@ -383,79 +387,82 @@
   <!-- ======================================================================= -->
   <section id="view-admin" class="hidden overflow-x-clip">
     <!-- Email & Password Gate -->
-    <div id="admin-lock-screen" class="min-h-[100dvh] flex items-center justify-center px-3.5 py-4">
-      <div class="w-full max-w-md bg-[#141414] border border-[#2e2e2e] rounded-DEFAULT p-5 sm:p-7 space-y-4">
-        <div class="flex items-center justify-between gap-2">
-          <span class="font-label-bilingual text-[11px] text-[#DC2626] uppercase tracking-widest">ACCESO RESTRINGIDO</span>
-          <button id="admin-lock-back" type="button" class="inline-flex items-center gap-1 text-xs sm:text-sm text-[#eaeae6] hover:text-white transition-colors shrink-0">
-            <span class="material-symbols-outlined text-[18px]">arrow_back</span>
-            <span>Volver</span>
+    <div id="admin-lock-screen" class="min-h-[100dvh] flex flex-col justify-between items-center px-4 md:px-8 py-2 sm:py-4 max-w-3xl mx-auto w-full overflow-x-hidden">
+      <header class="grid grid-cols-[1fr_auto_1fr] items-center w-full gap-2 pb-2.5 sm:pb-4 pt-1 border-b border-[#222222] shrink-0">
+        <div class="flex items-center justify-start gap-1 sm:gap-2">
+          <button id="admin-lock-back" type="button" aria-label="Volver" class="shrink-0 flex items-center justify-center w-8 h-8 sm:w-10 sm:h-10 rounded-full text-[#EAEAE6] hover:bg-[#141414] hover:text-white active:scale-95 transition-all duration-150">
+            <span class="material-symbols-outlined text-[20px] sm:text-[24px]">arrow_back</span>
           </button>
+          <img src="./logo-meson.png" alt="Logo Mesón de la Nabarrería" class="h-9 sm:h-14 md:h-16 w-auto object-contain shrink-0" />
         </div>
-        <div class="space-y-1">
-          <h2 class="font-headline-md text-lg sm:text-headline-md text-white uppercase tracking-tight leading-snug break-words">Panel de Administración</h2>
-          <p class="font-body-sm text-xs sm:text-body-sm text-[#eaeae6]/80">Introduce tu email autorizado y la contraseña para gestionar productos, precios y orden de la carta.</p>
+        <div class="flex flex-col items-center justify-center leading-tight text-center px-1">
+          <span class="text-white uppercase font-extrabold tracking-tight whitespace-nowrap" style="font-family: 'Vasca', 'Syne', sans-serif; font-size: clamp(10.5px, 3.2vw, 20px);">Meson de la</span>
+          <span class="text-white uppercase font-extrabold tracking-tight whitespace-nowrap" style="font-family: 'Vasca', 'Syne', sans-serif; font-size: clamp(10.5px, 3.2vw, 20px);">Nabarreria</span>
         </div>
-        <form id="admin-password-form" class="space-y-3.5">
-          <div>
-            <label for="admin-email-input" class="block font-label-md text-xs sm:text-label-md text-[#eaeae6] mb-1">Email de administrador</label>
-            <input id="admin-email-input" type="email" autocomplete="email" required placeholder="tu-email@gmail.com" class="w-full bg-[#0B0B0B] border border-[#2e2e2e] rounded-DEFAULT px-3.5 py-2.5 text-sm text-white font-body-md focus:border-[#DC2626] focus:ring-0 focus:outline-none transition-colors" />
+        <div class="flex items-center justify-end">
+          <span class="shrink-0 inline-flex items-center gap-1.5 px-3 sm:px-4 py-1.5 sm:py-2.5 rounded-full bg-[#141414] border border-[#2e2e2e] text-[#DC2626] font-label-md text-xs sm:text-sm font-semibold shadow-md">
+            <span class="material-symbols-outlined text-[16px] sm:text-[18px] text-[#DC2626]">lock</span>
+            <span>Admin</span>
+          </span>
+        </div>
+      </header>
+
+      <div class="my-auto flex flex-col items-center justify-center w-full py-4 sm:py-6">
+        <div class="w-full max-w-md bg-[#141414] border border-[#2e2e2e] rounded-DEFAULT p-5 sm:p-7 space-y-4">
+          <div class="space-y-1">
+            <span class="font-label-bilingual text-[11px] text-[#DC2626] uppercase tracking-widest">ACCESO RESTRINGIDO</span>
+            <h2 class="font-headline-md text-lg sm:text-headline-md text-white uppercase tracking-tight leading-snug break-words">Panel de Administración</h2>
+            <p class="font-body-sm text-xs sm:text-body-sm text-[#eaeae6]/80">Introduce tu email autorizado y la contraseña para gestionar productos, precios y orden de la carta.</p>
           </div>
-          <div>
-            <label for="admin-password-input" class="block font-label-md text-xs sm:text-label-md text-[#eaeae6] mb-1">Contraseña</label>
-            <div class="relative">
-              <input id="admin-password-input" type="password" autocomplete="current-password" required placeholder="••••••••••••" class="w-full bg-[#0B0B0B] border border-[#2e2e2e] rounded-DEFAULT pl-3.5 pr-11 py-2.5 text-sm text-white font-body-md focus:border-[#DC2626] focus:ring-0 focus:outline-none transition-colors" />
-              <button id="toggle-password-visibility" type="button" aria-label="Mostrar u ocultar contraseña" class="absolute right-3 top-1/2 -translate-y-1/2 text-[#eaeae6]/70 hover:text-white p-1">
-                <span class="material-symbols-outlined text-[20px]">visibility</span>
-              </button>
+          <form id="admin-password-form" class="space-y-3.5">
+            <div>
+              <label for="admin-email-input" class="block font-label-md text-xs sm:text-label-md text-[#eaeae6] mb-1">Email de administrador</label>
+              <input id="admin-email-input" type="email" autocomplete="email" required placeholder="tu-email@gmail.com" class="w-full bg-[#0B0B0B] border border-[#2e2e2e] rounded-DEFAULT px-3.5 py-2.5 text-sm text-white font-body-md focus:border-[#DC2626] focus:ring-0 focus:outline-none transition-colors" />
             </div>
-            <p id="admin-password-error" class="hidden mt-1.5 text-xs text-[#ffb4ab] font-label-md">Email no autorizado o contraseña incorrecta. Inténtalo de nuevo.</p>
-          </div>
-          <button type="submit" class="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-[#DC2626] text-white font-label-md text-xs sm:text-label-md font-bold hover:bg-[#b91c1c] active:scale-95 transition-all">
-            <span class="material-symbols-outlined text-[18px]">lock_open</span>
-            <span>Entrar al Panel</span>
-          </button>
-        </form>
+            <div>
+              <label for="admin-password-input" class="block font-label-md text-xs sm:text-label-md text-[#eaeae6] mb-1">Contraseña</label>
+              <div class="relative">
+                <input id="admin-password-input" type="password" autocomplete="current-password" required placeholder="••••••••••••" class="w-full bg-[#0B0B0B] border border-[#2e2e2e] rounded-DEFAULT pl-3.5 pr-11 py-2.5 text-sm text-white font-body-md focus:border-[#DC2626] focus:ring-0 focus:outline-none transition-colors" />
+                <button id="toggle-password-visibility" type="button" aria-label="Mostrar u ocultar contraseña" class="absolute right-3 top-1/2 -translate-y-1/2 text-[#eaeae6]/70 hover:text-white p-1">
+                  <span class="material-symbols-outlined text-[20px]">visibility</span>
+                </button>
+              </div>
+              <p id="admin-password-error" class="hidden mt-1.5 text-xs text-[#ffb4ab] font-label-md">Email no autorizado o contraseña incorrecta. Inténtalo de nuevo.</p>
+            </div>
+            <button type="submit" class="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-[#DC2626] text-white font-label-md text-xs sm:text-label-md font-bold hover:bg-[#b91c1c] active:scale-95 transition-all">
+              <span class="material-symbols-outlined text-[18px]">lock_open</span>
+              <span>Entrar al Panel</span>
+            </button>
+          </form>
+        </div>
       </div>
+      <div class="h-2 shrink-0"></div>
     </div>
 
     <!-- Unlocked Admin Workspace -->
-    <div id="admin-panel" class="hidden pb-32 md:pb-20">
+    <div id="admin-panel" class="hidden pb-20">
       <!-- TopAppBar -->
       <header class="sticky top-0 z-40 bg-[#0B0B0B]/95 backdrop-blur-md border-b border-[#2e2e2e]/60">
-        <div class="grid grid-cols-[1fr_auto_1fr] items-center w-full px-3 sm:px-4 md:px-12 max-w-7xl mx-auto h-12 sm:h-14 gap-2">
-          <div class="flex items-center justify-start">
+        <div class="grid grid-cols-[1fr_auto_1fr] items-center w-full px-4 md:px-8 max-w-3xl mx-auto py-2 sm:py-3.5 gap-2">
+          <div class="flex items-center justify-start gap-1 sm:gap-2">
             <button type="button" data-admin-nav="menu" class="shrink-0 flex items-center justify-center w-8 h-8 sm:w-10 sm:h-10 rounded-full text-[#EAEAE6] hover:bg-[#141414] hover:text-white active:scale-95 transition-all duration-150" aria-label="Volver a la carta">
-              <span class="material-symbols-outlined text-[20px] sm:text-[22px]">arrow_back</span>
+              <span class="material-symbols-outlined text-[20px] sm:text-[24px]">arrow_back</span>
             </button>
+            <img src="./logo-meson.png" alt="Logo Mesón de la Nabarrería" class="h-9 sm:h-14 md:h-16 w-auto object-contain shrink-0" />
           </div>
-          <div class="flex items-center justify-center gap-2 sm:gap-3 min-w-0">
-            <img src="./logo-meson.png" alt="Logo Mesón de la Nabarrería" class="h-8 sm:h-10 w-auto object-contain shrink-0" />
-            <div class="flex flex-col justify-center leading-tight min-w-0 text-left">
-              <span class="text-white uppercase font-extrabold tracking-tight whitespace-nowrap" style="font-family: 'Vasca', 'Syne', sans-serif; font-size: clamp(9.5px, 2.7vw, 14px);">Meson de la</span>
-              <span class="text-white uppercase font-extrabold tracking-tight whitespace-nowrap" style="font-family: 'Vasca', 'Syne', sans-serif; font-size: clamp(9.5px, 2.7vw, 14px);">Nabarreria</span>
-            </div>
+          <div class="flex flex-col items-center justify-center leading-tight text-center px-1">
+            <span class="text-white uppercase font-extrabold tracking-tight whitespace-nowrap" style="font-family: 'Vasca', 'Syne', sans-serif; font-size: clamp(10.5px, 3.2vw, 20px);">Meson de la</span>
+            <span class="text-white uppercase font-extrabold tracking-tight whitespace-nowrap" style="font-family: 'Vasca', 'Syne', sans-serif; font-size: clamp(10.5px, 3.2vw, 20px);">Nabarreria</span>
           </div>
-          <div class="flex items-center justify-end gap-2 shrink-0">
-            <nav class="hidden md:flex items-center gap-2 mr-2">
-              <button type="button" data-admin-nav="menu" class="px-3 py-1 rounded-full font-label-md text-xs text-[#eaeae6] hover:bg-[#1f1f1f] hover:text-white transition-all duration-150">
-                Menú / Menua
-              </button>
-              <button type="button" data-admin-nav="order" class="px-3 py-1 rounded-full font-label-md text-xs text-[#eaeae6] hover:bg-[#1f1f1f] hover:text-white transition-all duration-150">
-                Pedido / Eskaria
-              </button>
-              <span class="px-3 py-1 rounded-full font-label-md text-xs text-white font-bold bg-[#DC2626]">
-                Admin
-              </span>
-            </nav>
-            <button id="admin-logout-btn" type="button" class="flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-full border border-[#2e2e2e] text-white font-label-md text-[11px] sm:text-xs hover:border-[#DC2626] hover:bg-[#DC2626]/10 active:scale-95 transition-all duration-150 whitespace-nowrap">
-              <span class="material-symbols-outlined text-[15px]">logout</span>
+          <div class="flex items-center justify-end">
+            <button id="admin-logout-btn" type="button" class="flex items-center gap-1 px-2.5 sm:px-3.5 py-1.5 sm:py-2.5 rounded-full border border-[#2e2e2e] bg-[#141414] text-white font-label-md text-xs sm:text-sm hover:border-[#DC2626] hover:bg-[#DC2626]/10 active:scale-95 transition-all duration-150 whitespace-nowrap shadow-md">
+              <span class="material-symbols-outlined text-[15px] sm:text-[18px]">logout</span>
               <span class="hidden sm:inline">Cerrar sesión</span>
             </button>
           </div>
         </div>
         <!-- Admin Mode Tabs (Sticky: Productos y Precios / Carta Reducida) -->
-        <div id="admin-mode-tabs" class="max-w-7xl mx-auto px-3 sm:px-4 md:px-12 py-2 border-t border-[#2e2e2e]/50 flex items-center justify-between gap-2">
+        <div id="admin-mode-tabs" class="max-w-3xl mx-auto px-4 md:px-8 py-2 border-t border-[#2e2e2e]/50 flex items-center justify-between gap-2">
           <div class="grid grid-cols-2 gap-2 w-full sm:flex-1 sm:max-w-md min-w-0">
             <button type="button" data-admin-tab="products" class="w-full inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-4 py-1.5 rounded-full bg-[#DC2626] text-white font-label-md text-[11px] sm:text-xs font-bold transition-all whitespace-nowrap">
               <span class="material-symbols-outlined text-[15px]">edit_note</span>
@@ -473,7 +480,7 @@
         </div>
       </header>
 
-      <main class="max-w-7xl mx-auto px-3 sm:px-4 md:px-12 pt-3 sm:pt-4 space-y-3 sm:space-y-4">
+      <main class="max-w-3xl mx-auto px-4 md:px-8 pt-3 sm:pt-4 space-y-3 sm:space-y-4">
         <!-- Firebase Auth & Seed Sync Banner (Compacto con botón a la derecha del título) -->
         <section id="admin-auth-banner" class="bg-[#141414] rounded-DEFAULT border border-[#2e2e2e] p-2 sm:p-2.5">
           <div class="flex items-center justify-between gap-2">
@@ -653,7 +660,7 @@
       </main>
 
       <!-- Floating Category Filter Pill ("Ir a...") for Productos y Precios & Carta Reducida -->
-      <div id="admin-floating-filter-bar" class="fixed bottom-[76px] md:bottom-4 left-0 right-0 z-40 px-3 flex justify-center pointer-events-none">
+      <div id="admin-floating-filter-bar" class="fixed bottom-4 left-0 right-0 z-40 px-3 flex justify-center pointer-events-none">
         <div class="pointer-events-auto w-full max-w-sm rounded-full bg-[#141414]/95 backdrop-blur-md border border-[#2e2e2e] shadow-2xl shadow-black/90 px-3 py-1.5">
           <div id="admin-category-filters" class="flex items-center gap-2">
             <label for="admin-category-select" class="inline-flex items-center gap-1 font-label-md text-[11px] sm:text-xs text-[#DC2626] font-bold uppercase tracking-wider shrink-0 whitespace-nowrap">
@@ -691,22 +698,6 @@
           </div>
         </div>
       </div>
-
-      <!-- BottomNavBar (Mobile Only) -->
-      <nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-2 bg-[#141414]/95 backdrop-blur-md border-t border-[#2e2e2e]">
-        <button type="button" data-admin-nav="menu" class="flex flex-col items-center justify-center text-[#eaeae6] px-4 py-1.5 hover:bg-[#1f1f1f] hover:text-white active:scale-95 transition-all duration-150 rounded-full">
-          <span class="material-symbols-outlined">restaurant_menu</span>
-          <span class="font-label-sm text-label-sm mt-0.5">Menú / Menua</span>
-        </button>
-        <button type="button" data-admin-nav="order" class="flex flex-col items-center justify-center text-[#eaeae6] px-4 py-1.5 hover:bg-[#1f1f1f] hover:text-white active:scale-95 transition-all duration-150 rounded-full">
-          <span class="material-symbols-outlined">shopping_bag</span>
-          <span class="font-label-sm text-label-sm mt-0.5">Pedido / Eskaria</span>
-        </button>
-        <span class="flex flex-col items-center justify-center bg-[#DC2626] text-white rounded-full px-4 py-1.5">
-          <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">settings</span>
-          <span class="font-label-sm text-label-sm mt-0.5">Admin</span>
-        </span>
-      </nav>
     </div>
   </section>
 
