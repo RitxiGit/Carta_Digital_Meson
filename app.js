@@ -73,7 +73,11 @@ const I18N = {
     heading: 'Nuestra Carta',
     subtitle: 'Selección directa de barra y cocina. Pide desde tu mesa o en la barra.',
     celiac: 'Nota: Tenemos pan para celíacos',
-    hours: '<span class="text-[#DC2626] font-bold">HORARIO DE COCINA:</span> Mediodía: Hasta 15:30h | Tarde: De domingo a miércoles hasta 22:00h · De jueves a sábados hasta 23:00h',
+    hoursTitle: 'HORARIO DE COCINA',
+    medioLabelHours: 'Mediodía',
+    medioTime: 'Hasta 15:30h',
+    tardeLabelHours: 'Tarde',
+    tardeTime: 'Dom-Mié 22:00h · Jue-Sáb 23:00h',
     addBtn: '+ Añadir',
     medioLabel: 'Medio (1/2)',
     enteroLabel: 'Entero',
@@ -112,7 +116,11 @@ const I18N = {
     heading: 'Eskaria mahaitik',
     subtitle: 'Aukeratu zure fritoak, entsaladak, bokatak, postreak eta ardoak.',
     celiac: 'Oharra: Zeliakoentzako ogia dugu',
-    hours: '<strong class="text-[#DC2626] uppercase tracking-wider">SUKALDEKO ORDUTEGIA:</strong><br/>Eguerdia: 15:30ak arte | Arratsaldea: Igandetik asteazkenera 22:00ak arte · Ostegunetik larunbatera 23:00ak arte',
+    hoursTitle: 'SUKALDEKO ORDUTEGIA',
+    medioLabelHours: 'Eguerdia',
+    medioTime: '15:30ak arte',
+    tardeLabelHours: 'Arratsaldea',
+    tardeTime: 'Ig-As 22:00ak arte · Os-La 23:00ak arte',
     addBtn: '+ Gehitu',
     medioLabel: 'Erdia (1/2)',
     enteroLabel: 'Osoa',
@@ -747,7 +755,11 @@ function renderMenu() {
   document.getElementById('menu-heading').textContent = t.heading;
   document.getElementById('menu-subtitle').textContent = t.subtitle;
   document.getElementById('menu-celiac-note').textContent = t.celiac;
-  document.getElementById('menu-hours').innerHTML = t.hours;
+  document.getElementById('hours-title').textContent = t.hoursTitle;
+  document.getElementById('hours-medio-label').textContent = t.medioLabelHours;
+  document.getElementById('hours-medio-val').textContent = t.medioTime;
+  document.getElementById('hours-tarde-label').textContent = t.tardeLabelHours;
+  document.getElementById('hours-tarde-val').textContent = t.tardeTime;
   document.getElementById('menu-lang-toggle-label').textContent = t.langSwitchLabel;
 
   const allProducts = getActiveProducts();
@@ -1197,16 +1209,24 @@ function updateAdminReducedCountPill() {
 function syncAdminTabUI() {
   const tabProducts = document.getElementById('admin-tab-products');
   const tabReduced = document.getElementById('admin-tab-reduced');
+  const productsSummaryCard = document.getElementById('admin-products-summary-card');
+  const reducedSummaryCard = document.getElementById('admin-reduced-summary-card');
+  const categoryFilters = document.getElementById('admin-category-filters');
+  const reducedFilters = document.getElementById('admin-reduced-filters');
   const modeBadge = document.getElementById('admin-active-mode-badge');
   const isReduced = state.adminTab === 'reduced';
 
   if (tabProducts) tabProducts.classList.toggle('hidden', isReduced);
   if (tabReduced) tabReduced.classList.toggle('hidden', !isReduced);
+  if (productsSummaryCard) productsSummaryCard.classList.toggle('hidden', isReduced);
+  if (reducedSummaryCard) reducedSummaryCard.classList.toggle('hidden', !isReduced);
+  if (categoryFilters) categoryFilters.classList.toggle('hidden', isReduced);
+  if (reducedFilters) reducedFilters.classList.toggle('hidden', !isReduced);
 
   const activeCls =
-    'inline-flex items-center gap-1.5 px-3 sm:px-4 py-1.5 rounded-full bg-[#DC2626] text-white font-label-md text-[11px] sm:text-xs font-bold transition-all whitespace-nowrap';
+    'w-full inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-4 py-1.5 rounded-full bg-[#DC2626] text-white font-label-md text-[11px] sm:text-xs font-bold transition-all whitespace-nowrap';
   const inactiveCls =
-    'inline-flex items-center gap-1.5 px-3 sm:px-4 py-1.5 rounded-full bg-[#141414] border border-[#2e2e2e] text-[#eaeae6] hover:border-[#DC2626] hover:text-white font-label-md text-[11px] sm:text-xs font-semibold transition-all whitespace-nowrap';
+    'w-full inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-4 py-1.5 rounded-full bg-[#141414] border border-[#2e2e2e] text-[#eaeae6] hover:border-[#DC2626] hover:text-white font-label-md text-[11px] sm:text-xs font-semibold transition-all whitespace-nowrap';
 
   document.querySelectorAll('[data-admin-tab]').forEach((btn) => {
     const active = btn.dataset.adminTab === state.adminTab;
@@ -1218,11 +1238,6 @@ function syncAdminTabUI() {
       state.menuMode === 'reduced'
         ? 'Carta pública: <strong class="text-[#DC2626]">Reducida</strong>'
         : 'Carta pública: <strong class="text-white">Completa</strong>';
-  }
-
-  const includeReducedCheckbox = document.getElementById('product-include-reduced');
-  if (includeReducedCheckbox) {
-    includeReducedCheckbox.checked = isReduced;
   }
 
   updateAdminReducedCountPill();
@@ -1394,22 +1409,22 @@ function renderAdminManageRow(product, posNumber, mode) {
 
   if (product.tieneMedio) {
     return `
-      <article class="product-row rounded-DEFAULT border ${rowStyle} px-2.5 py-2 sm:px-3.5 sm:py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-3 transition-all" data-product-id="${escapeHtml(product.id)}" data-category="${escapeHtml(product.categoria)}" draggable="true">
+      <article class="product-row rounded-DEFAULT border ${rowStyle} px-2 py-1.5 sm:px-3 sm:py-2 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-2.5 transition-all" data-product-id="${escapeHtml(product.id)}" data-category="${escapeHtml(product.categoria)}" draggable="true">
         ${leftBlock}
-        <div class="flex items-center gap-1.5 shrink-0 self-end sm:self-auto">
-          <div class="flex flex-col items-center">
-            <span class="text-[9px] font-label-sm text-[#eaeae6]/75 leading-none mb-0.5">Entero</span>
-            <input type="number" min="0" step="0.05" value="${Number(product.precioEntero).toFixed(2)}" aria-label="Precio Entero" class="admin-price-entero w-14 sm:w-16 font-label-sm text-xs sm:text-sm font-bold text-white px-1.5 py-1 sm:py-1.5 rounded-lg bg-[#0B0B0B] border border-[#2e2e2e] focus:border-[#DC2626] focus:ring-0 focus:outline-none text-center tabular-nums" />
-          </div>
-          <div class="flex flex-col items-center">
-            <span class="text-[9px] font-label-sm text-[#eaeae6]/75 leading-none mb-0.5">1/2</span>
-            <input type="number" min="0" step="0.05" value="${Number(product.precioMedio).toFixed(2)}" aria-label="Precio Medio 1/2" class="admin-price-medio w-14 sm:w-16 font-label-sm text-xs sm:text-sm font-bold text-white px-1.5 py-1 sm:py-1.5 rounded-lg bg-[#0B0B0B] border border-[#2e2e2e] focus:border-[#DC2626] focus:ring-0 focus:outline-none text-center tabular-nums" />
-          </div>
-          <button type="button" class="admin-save-prices-btn inline-flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#1f1f1f] text-[#eaeae6] hover:text-white hover:bg-[#DC2626] active:scale-95 transition-all duration-150 shrink-0" title="Guardar precios">
-            <span class="material-symbols-outlined text-[16px] sm:text-[18px]">save</span>
+        <div class="w-full sm:w-auto flex items-center justify-end gap-1.5 shrink-0 pl-6 sm:pl-0">
+          <label class="inline-flex items-center gap-1 h-7 sm:h-8 px-2.5 rounded-full bg-[#0B0B0B] border border-[#2e2e2e] focus-within:border-[#DC2626] cursor-text transition-colors">
+            <span class="text-[10px] sm:text-[11px] font-label-sm text-[#eaeae6]/70 whitespace-nowrap select-none">Entero ·</span>
+            <input type="number" min="0" step="0.05" value="${Number(product.precioEntero).toFixed(2)}" aria-label="Precio Entero" class="admin-price-entero w-[42px] sm:w-[46px] !bg-transparent !border-0 !p-0 font-label-sm text-xs sm:text-sm font-bold text-white focus:!ring-0 focus:!outline-none text-right tabular-nums" />
+          </label>
+          <label class="inline-flex items-center gap-1 h-7 sm:h-8 px-2.5 rounded-full bg-[#0B0B0B] border border-[#2e2e2e] focus-within:border-[#DC2626] cursor-text transition-colors">
+            <span class="text-[10px] sm:text-[11px] font-label-sm text-[#eaeae6]/70 whitespace-nowrap select-none">1/2 ·</span>
+            <input type="number" min="0" step="0.05" value="${Number(product.precioMedio).toFixed(2)}" aria-label="Precio Medio 1/2" class="admin-price-medio w-[42px] sm:w-[46px] !bg-transparent !border-0 !p-0 font-label-sm text-xs sm:text-sm font-bold text-white focus:!ring-0 focus:!outline-none text-right tabular-nums" />
+          </label>
+          <button type="button" class="admin-save-prices-btn inline-flex items-center justify-center w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#1f1f1f] text-[#eaeae6] hover:text-white hover:bg-[#DC2626] active:scale-95 transition-all duration-150 shrink-0" title="Guardar precios">
+            <span class="material-symbols-outlined text-[15px] sm:text-[17px]">save</span>
           </button>
-          <button type="button" class="admin-delete-btn inline-flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#DC2626] text-white hover:bg-[#b91c1c] active:scale-95 transition-all duration-150 shrink-0" title="Eliminar producto">
-            <span class="material-symbols-outlined text-[16px] sm:text-[18px]">delete</span>
+          <button type="button" class="admin-delete-btn inline-flex items-center justify-center w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#DC2626] text-white hover:bg-[#b91c1c] active:scale-95 transition-all duration-150 shrink-0" title="Eliminar producto">
+            <span class="material-symbols-outlined text-[15px] sm:text-[17px]">delete</span>
           </button>
         </div>
       </article>
@@ -1417,10 +1432,10 @@ function renderAdminManageRow(product, posNumber, mode) {
   }
 
   return `
-    <article class="product-row rounded-DEFAULT border ${rowStyle} px-2 py-2 sm:px-3 sm:py-2.5 flex items-center justify-between gap-1.5 sm:gap-2 transition-all" data-product-id="${escapeHtml(product.id)}" data-category="${escapeHtml(product.categoria)}" draggable="true">
+    <article class="product-row rounded-DEFAULT border ${rowStyle} px-2 py-1.5 sm:px-3 sm:py-2 flex items-center justify-between gap-1.5 sm:gap-2 transition-all" data-product-id="${escapeHtml(product.id)}" data-category="${escapeHtml(product.categoria)}" draggable="true">
       ${leftBlock}
       <div class="flex items-center gap-1 sm:gap-1.5 shrink-0">
-        <input type="number" min="0" step="0.05" value="${Number(product.precioEntero).toFixed(2)}" aria-label="Precio" class="admin-price-entero w-[54px] sm:w-16 font-label-sm text-xs sm:text-sm font-bold text-white px-1 sm:px-1.5 py-1 sm:py-1.5 rounded-lg bg-[#0B0B0B] border border-[#2e2e2e] focus:border-[#DC2626] focus:ring-0 focus:outline-none text-center tabular-nums" />
+        <input type="number" min="0" step="0.05" value="${Number(product.precioEntero).toFixed(2)}" aria-label="Precio" class="admin-price-entero w-[56px] sm:w-16 h-7 sm:h-8 font-label-sm text-xs sm:text-sm font-bold text-white px-1.5 rounded-full bg-[#0B0B0B] border border-[#2e2e2e] focus:border-[#DC2626] focus:ring-0 focus:outline-none text-center tabular-nums" />
         <button type="button" class="admin-save-prices-btn inline-flex items-center justify-center w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#1f1f1f] text-[#eaeae6] hover:text-white hover:bg-[#DC2626] active:scale-95 transition-all duration-150 shrink-0" title="Guardar precio">
           <span class="material-symbols-outlined text-[15px] sm:text-[17px]">save</span>
         </button>
@@ -1444,7 +1459,7 @@ function renderAdminGroupedList(mode) {
     const uncheckAllBtn = document.getElementById('admin-uncheck-all-btn');
     const selectedCount = allProducts.filter((p) => p.visibleReduced === true).length;
     if (summaryEl) {
-      summaryEl.textContent = `${selectedCount} seleccionados · ${allProducts.length} totales`;
+      summaryEl.textContent = `${selectedCount}/${allProducts.length} selec.`;
     }
     if (uncheckAllBtn) {
       uncheckAllBtn.disabled = selectedCount === 0;
@@ -1457,7 +1472,7 @@ function renderAdminGroupedList(mode) {
     const activateAllBtn = document.getElementById('admin-activate-all-btn');
     const activeCount = allProducts.filter((p) => p.visible !== false).length;
     if (summaryEl) {
-      summaryEl.textContent = `${activeCount} activos · ${allProducts.length} totales`;
+      summaryEl.textContent = `${activeCount}/${allProducts.length} activos`;
     }
     if (activateAllBtn) {
       const allActive = activeCount === allProducts.length;
@@ -1745,8 +1760,32 @@ async function saveNewProductToFirestore(payload) {
   }
 
   const all = getActiveProducts();
-  const minOrden = all.length > 0 ? Math.min(...all.map((p) => Number(p.orden || 0))) : 10;
-  const newOrden = minOrden - 10;
+  const sameCategoryItems = all.filter((p) => p.categoria === payload.categoria);
+  const catIdx = ADMIN_CATEGORY_ORDER.indexOf(payload.categoria);
+  const prevCategories = new Set(
+    catIdx > 0 ? ADMIN_CATEGORY_ORDER.slice(0, catIdx) : []
+  );
+  const prevCategoryItems = all.filter((p) => prevCategories.has(p.categoria));
+  const prevMaxOrden =
+    prevCategoryItems.length > 0
+      ? Math.max(...prevCategoryItems.map((p) => Number(p.orden || 0)))
+      : null;
+
+  let newOrden = 10;
+  if (sameCategoryItems.length > 0) {
+    const minCatOrden = Math.min(...sameCategoryItems.map((p) => Number(p.orden || 0)));
+    if (prevMaxOrden !== null && minCatOrden > prevMaxOrden) {
+      newOrden =
+        minCatOrden - prevMaxOrden > 10
+          ? minCatOrden - 10
+          : Number(((prevMaxOrden + minCatOrden) / 2).toFixed(4));
+    } else {
+      newOrden = minCatOrden - 10;
+    }
+  } else if (prevMaxOrden !== null) {
+    newOrden = prevMaxOrden + 10;
+  }
+
   const newId = generateSlugId(payload.nombreEs);
 
   const docData = {
@@ -1770,8 +1809,8 @@ async function saveNewProductToFirestore(payload) {
     await setDoc(doc(db, 'productos', newId), docData);
     showToast(
       docData.visibleReduced
-        ? 'Producto añadido y activado en ambas cartas'
-        : 'Producto añadido y activado en Productos y Precios'
+        ? `Añadido en 1.ª posición de ${payload.categoria} (y en Reducida)`
+        : `Añadido en 1.ª posición de ${payload.categoria}`
     );
     return true;
   } catch (error) {
@@ -2198,8 +2237,7 @@ function bindStaticEvents() {
       }
     }
 
-    const includeReducedEl = document.getElementById('product-include-reduced');
-    const visibleReduced = includeReducedEl ? includeReducedEl.checked : state.adminTab === 'reduced';
+    const visibleReduced = state.adminTab === 'reduced';
 
     const ok = await saveNewProductToFirestore({
       categoria,
@@ -2217,10 +2255,22 @@ function bindStaticEvents() {
       e.target.reset();
       hasHalfCheckbox.checked =
         categorySelect.value === 'Bocatas Tortillas' || categorySelect.value === 'Bocatas Otros';
-      if (includeReducedEl) {
-        includeReducedEl.checked = state.adminTab === 'reduced';
-      }
       updateAdminPriceFieldsVisibility();
+
+      // Si el usuario estaba filtrando por otra categoría distinta, mostrar la categoría del producto recién creado
+      const categorySelectFilter = document.getElementById('admin-category-select');
+      const reducedSelectFilter = document.getElementById('admin-reduced-select');
+
+      if (state.adminFilter !== 'ALL' && state.adminFilter !== categoria) {
+        state.adminFilter = categoria;
+        if (categorySelectFilter) categorySelectFilter.value = state.adminFilter;
+        renderAdminList();
+      }
+      if (state.adminReducedFilter !== 'ALL' && state.adminReducedFilter !== categoria) {
+        state.adminReducedFilter = categoria;
+        if (reducedSelectFilter) reducedSelectFilter.value = state.adminReducedFilter;
+        renderAdminReducedList();
+      }
     }
   });
 
@@ -2241,32 +2291,35 @@ function bindStaticEvents() {
     uncheckAllBtn.addEventListener('click', uncheckAllReducedProductsInFirestore);
   }
 
-  // Admin Category Filter Chips
-  const activeChipCls =
-    'filter-chip px-1.5 py-1 sm:px-3 sm:py-1 rounded-full bg-[#DC2626] text-white font-label-sm text-[10px] sm:text-xs truncate text-center transition-all font-medium';
-  const inactiveChipCls =
-    'filter-chip px-1.5 py-1 sm:px-3 sm:py-1 rounded-full bg-[#141414] text-[#eaeae6] border border-[#2e2e2e] hover:border-[#DC2626] font-label-sm text-[10px] sm:text-xs truncate text-center transition-all font-medium';
-
-  document.querySelectorAll('#admin-category-filters .filter-chip').forEach((chip) => {
-    chip.addEventListener('click', () => {
-      state.adminFilter = chip.dataset.filter;
-      document.querySelectorAll('#admin-category-filters .filter-chip').forEach((c) => {
-        c.className = c.dataset.filter === state.adminFilter ? activeChipCls : inactiveChipCls;
-      });
+  // Admin Category Dropdown ("Ir a...")
+  const adminCategorySelect = document.getElementById('admin-category-select');
+  if (adminCategorySelect) {
+    adminCategorySelect.value = state.adminFilter;
+    adminCategorySelect.addEventListener('change', () => {
+      state.adminFilter = adminCategorySelect.value;
       renderAdminList();
+      const listSection = document.getElementById('admin-tab-products');
+      if (listSection) {
+        const top = listSection.getBoundingClientRect().top + window.scrollY - 110;
+        if (window.scrollY > top) window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+      }
     });
-  });
+  }
 
-  // Admin Carta Reducida Category Filter Chips
-  document.querySelectorAll('#admin-reduced-filters .filter-chip').forEach((chip) => {
-    chip.addEventListener('click', () => {
-      state.adminReducedFilter = chip.dataset.filter;
-      document.querySelectorAll('#admin-reduced-filters .filter-chip').forEach((c) => {
-        c.className = c.dataset.filter === state.adminReducedFilter ? activeChipCls : inactiveChipCls;
-      });
+  // Admin Carta Reducida Category Dropdown ("Ir a...")
+  const adminReducedSelect = document.getElementById('admin-reduced-select');
+  if (adminReducedSelect) {
+    adminReducedSelect.value = state.adminReducedFilter;
+    adminReducedSelect.addEventListener('change', () => {
+      state.adminReducedFilter = adminReducedSelect.value;
       renderAdminReducedList();
+      const listSection = document.getElementById('admin-tab-reduced');
+      if (listSection) {
+        const top = listSection.getBoundingClientRect().top + window.scrollY - 110;
+        if (window.scrollY > top) window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+      }
     });
-  });
+  }
   document.addEventListener('visibilitychange', () => {
     if (!document.hidden) {
       expireOrderIfNeeded();
