@@ -33,11 +33,17 @@ import { getActiveFirebaseConfig, ADMIN_ALLOWED_EMAILS, GOOGLE_REVIEW_URL } from
 import { CATEGORY_DEFINITIONS, INITIAL_PRODUCTS, ENGLISH_PRODUCT_TRANSLATIONS } from './seed-data.js';
 
 if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator) {
+  const isDevHost =
+    typeof window !== 'undefined' &&
+    (window.location.hostname.startsWith('ais-dev-') ||
+      window.location.hostname === 'localhost' ||
+      window.location.hostname === '127.0.0.1');
+
   navigator.serviceWorker.getRegistrations().then((registrations) => {
     let unregisteredDevSw = false;
     registrations.forEach((reg) => {
       const scriptUrl = reg.active?.scriptURL || reg.waiting?.scriptURL || reg.installing?.scriptURL || '';
-      if (scriptUrl.includes('dev-sw.js')) {
+      if (isDevHost || scriptUrl.includes('dev-sw.js')) {
         reg.unregister();
         unregisteredDevSw = true;
       }
@@ -53,6 +59,16 @@ if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator) {
       }
     }
   }).catch(() => {});
+
+  if (!isDevHost) {
+    const hadController = Boolean(navigator.serviceWorker.controller);
+    let refreshingFromSw = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (!hadController || refreshingFromSw) return;
+      refreshingFromSw = true;
+      window.location.reload();
+    });
+  }
 }
 
 // ----------------------------------------------------------------------------
