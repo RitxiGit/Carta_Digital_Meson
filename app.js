@@ -19,6 +19,7 @@ import {
   orderBy,
   limit,
   getDocs,
+  getDoc,
   getDocFromServer,
   onSnapshot,
   setDoc,
@@ -28,8 +29,31 @@ import {
   serverTimestamp,
 } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 
-import { getActiveFirebaseConfig, ADMIN_PASSWORD, ADMIN_ALLOWED_EMAILS, GOOGLE_REVIEW_URL } from './firebase-config.js';
-import { CATEGORY_DEFINITIONS, INITIAL_PRODUCTS } from './seed-data.js';
+import { getActiveFirebaseConfig, ADMIN_ALLOWED_EMAILS, GOOGLE_REVIEW_URL } from './firebase-config.js';
+import { CATEGORY_DEFINITIONS, INITIAL_PRODUCTS, ENGLISH_PRODUCT_TRANSLATIONS } from './seed-data.js';
+
+if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator) {
+  navigator.serviceWorker.getRegistrations().then((registrations) => {
+    let unregisteredDevSw = false;
+    registrations.forEach((reg) => {
+      const scriptUrl = reg.active?.scriptURL || reg.waiting?.scriptURL || reg.installing?.scriptURL || '';
+      if (scriptUrl.includes('dev-sw.js')) {
+        reg.unregister();
+        unregisteredDevSw = true;
+      }
+    });
+    if (unregisteredDevSw && !sessionStorage.getItem('meson_dev_sw_cleaned')) {
+      sessionStorage.setItem('meson_dev_sw_cleaned', '1');
+      if ('caches' in window) {
+        caches.keys().then((keys) => Promise.all(keys.map((k) => caches.delete(k)))).finally(() => {
+          window.location.reload();
+        });
+      } else {
+        window.location.reload();
+      }
+    }
+  }).catch(() => {});
+}
 
 // ----------------------------------------------------------------------------
 // Error Handling (Canonical FirestoreErrorInfo)
@@ -65,7 +89,7 @@ function handleFirestoreError(error, operationType, path) {
 }
 
 // ----------------------------------------------------------------------------
-// UI Translations (ES / EU)
+// UI Translations (ES / EU / EN)
 // ----------------------------------------------------------------------------
 const I18N = {
   es: {
@@ -153,7 +177,83 @@ const I18N = {
     scrollTopLabel: 'Subir arriba',
     reducedEmptyText: 'La carta reducida no tiene productos seleccionados todavía.',
   },
+  en: {
+    kicker: 'OLD TOWN · PAMPLONA',
+    heading: 'Our Menu',
+    subtitle: 'Selection straight from our bar & kitchen. Order from your table or at the bar.',
+    hoursTitle: 'KITCHEN HOURS',
+    medioLabelHours: 'Midday',
+    medioTime: 'Until 3:30 PM',
+    tardeLabelHours: 'Evening',
+    tardeTime: 'Sun-Wed until 10:00 PM · Thu-Sat until 11:00 PM',
+    addBtn: '+ Add',
+    medioLabel: 'Half (1/2)',
+    enteroLabel: 'Whole',
+    medioTag: 'Half',
+    enteroTag: 'Whole',
+    chooseSizeHint: 'Select Half or Whole first',
+    addedToast: (name) => `Added: ${name}`,
+    orderBar: (count, total) => `View my order (${count} ${count === 1 ? 'item' : 'items'}) · Total: ${total}`,
+    orderPageTitle: 'Your Order',
+    orderKicker: 'TABLE / BAR SUMMARY',
+    orderHeading: 'Your Order',
+    orderSubtitle: 'Review your selected items before ordering at the bar or with the waiter.',
+    orderEmptyTitle: 'Your order is empty',
+    orderEmptyDesc: 'Add items from the menu to see your summary and total amount here.',
+    orderEmptyCta: 'Back to menu',
+    orderItemsCount: 'Total items',
+    orderTotal: 'Total',
+    orderClear: 'Clear order',
+    orderContinue: 'Continue ordering',
+    orderClearedToast: 'Order cleared',
+    orderRemovedToast: 'Item removed from order',
+    langSwitchLabel: 'EN',
+    productsCount: (n) => `${n} ${n === 1 ? 'item' : 'items'}`,
+    pwaInstallBtn: 'Mobile shortcut',
+    pwaInstalledToast: 'Shortcut added to your home screen',
+    pwaModalTitle: 'Add to mobile',
+    pwaModalDesc: 'Save Mesón de la Nabarrería menu to your mobile home screen for 1-tap access.',
+    pwaAndroidSteps: '1. Tap the menu <strong>(⋮)</strong> top-right.<br />2. Tap <strong>«Add to Home screen»</strong> or <strong>«Install app»</strong>.',
+    pwaIosSteps: '1. Tap the <strong>Share</strong> button at bottom in Safari.<br />2. Scroll down and tap <strong>«Add to Home Screen»</strong>.',
+    pwaCloseBtn: 'Got it',
+    offlineText: 'Offline · Showing cached menu',
+    scrollTopLabel: 'Back to top',
+    reducedEmptyText: 'The reduced menu has no selected items yet.',
+  },
 };
+
+function getProductTitle(item, lang) {
+  if (!item) return '';
+  if (lang === 'en') {
+    return (
+      item.nombreEn ||
+      ENGLISH_PRODUCT_TRANSLATIONS[item.id]?.name ||
+      ENGLISH_PRODUCT_TRANSLATIONS[item.nombreEs]?.name ||
+      item.nombreEs
+    );
+  }
+  if (lang === 'eu') {
+    return item.nombreEu || item.nombreEs;
+  }
+  return item.nombreEs;
+}
+
+function getProductDescription(item, lang) {
+  if (!item) return '';
+  if (lang === 'en') {
+    return (
+      item.descripcionEn ||
+      ENGLISH_PRODUCT_TRANSLATIONS[item.id]?.desc ||
+      ENGLISH_PRODUCT_TRANSLATIONS[item.nombreEs]?.desc ||
+      item.descripcionEs ||
+      ''
+    );
+  }
+  if (lang === 'eu') {
+    return item.descripcionEu || item.descripcionEs || '';
+  }
+  return item.descripcionEs || '';
+}
 
 // ----------------------------------------------------------------------------
 // Application State
@@ -161,8 +261,6 @@ const I18N = {
 const ORDER_STORAGE_KEY = 'nabarreria_order_v2';
 const ORDER_TTL_MS = 4 * 60 * 60 * 1000; // 4 horas
 const LANG_STORAGE_KEY = 'nabarreria_lang';
-const ADMIN_SESSION_KEY = 'nabarreria_admin_unlocked';
-const ADMIN_EMAIL_KEY = 'nabarreria_admin_email';
 
 function isAllowedAdminEmail(email) {
   const normalized = String(email || '').trim().toLowerCase();
@@ -170,23 +268,50 @@ function isAllowedAdminEmail(email) {
   return ADMIN_ALLOWED_EMAILS.some((allowed) => String(allowed).trim().toLowerCase() === normalized);
 }
 
-const storedAdminEmail = sessionStorage.getItem(ADMIN_EMAIL_KEY) || '';
-const isStoredAdminSessionValid =
-  sessionStorage.getItem(ADMIN_SESSION_KEY) === 'true' && isAllowedAdminEmail(storedAdminEmail);
+async function isAuthorizedAdminUser(user) {
+  if (!user || !user.emailVerified) return false;
+  const email = String(user.email || '').trim().toLowerCase();
+  if (isAllowedAdminEmail(email)) return true;
+  if (db && user.uid) {
+    try {
+      const adminSnap = await getDoc(doc(db, 'admins', user.uid));
+      return adminSnap.exists();
+    } catch {
+      return false;
+    }
+  }
+  return false;
+}
+
+function showAdminAuthError(message) {
+  const errEl = document.getElementById('admin-auth-error');
+  if (!errEl) return;
+  errEl.textContent = message;
+  errEl.classList.remove('hidden');
+}
+
+function clearAdminAuthError() {
+  const errEl = document.getElementById('admin-auth-error');
+  if (!errEl) return;
+  errEl.textContent = '';
+  errEl.classList.add('hidden');
+}
 
 const initialOrderData = loadOrderFromStorage();
 
 const state = {
   view: 'lang', // 'lang' | 'menu' | 'order' | 'admin'
-  lang: localStorage.getItem(LANG_STORAGE_KEY) === 'eu' ? 'eu' : 'es',
+  lang: ['eu', 'en'].includes(localStorage.getItem(LANG_STORAGE_KEY))
+    ? localStorage.getItem(LANG_STORAGE_KEY)
+    : 'es',
   products: [],
   firestoreEmpty: false,
   firestoreLoaded: false,
   selectedSizes: new Map(), // productId -> 'medio' | 'entero'
   order: initialOrderData.items,
   orderExpiresAt: initialOrderData.expiresAt,
-  adminUnlocked: isStoredAdminSessionValid,
-  adminEmail: isStoredAdminSessionValid ? storedAdminEmail.trim().toLowerCase() : '',
+  adminUnlocked: false,
+  adminEmail: '',
   adminFilter: 'ALL',
   adminReducedFilter: 'ALL',
   adminTab: 'products', // 'products' | 'reduced'
@@ -196,6 +321,8 @@ const state = {
   isManualConfig: false,
   seedAttempted: false,
   activeMenuNavId: 'fritos',
+  syncStatus: 'syncing', // 'syncing' | 'synced' | 'error'
+  syncError: '',
 };
 
 let db = null;
@@ -326,7 +453,22 @@ function generateSlugId(text) {
 // ----------------------------------------------------------------------------
 // View Routing
 // ----------------------------------------------------------------------------
+function closeAllLangDropdowns() {
+  document.querySelectorAll('[data-lang-dropdown]').forEach((wrap) => {
+    const btn = wrap.querySelector('button[aria-haspopup="listbox"]');
+    const menu = wrap.querySelector('[role="listbox"]');
+    const chevron = wrap.querySelector('[data-lang-chevron]');
+    if (menu) menu.classList.add('hidden');
+    if (btn) {
+      btn.setAttribute('aria-expanded', 'false');
+      btn.classList.remove('border-[#DC2626]');
+    }
+    if (chevron) chevron.classList.remove('rotate-180');
+  });
+}
+
 function setView(viewName) {
+  closeAllLangDropdowns();
   expireOrderIfNeeded();
   state.view = viewName;
   const views = ['lang', 'menu', 'order', 'admin'];
@@ -345,10 +487,30 @@ function setView(viewName) {
   }
 }
 
+function syncLanguageDropdowns() {
+  const menuLabel = document.getElementById('menu-lang-toggle-label');
+  if (menuLabel) menuLabel.textContent = state.lang.toUpperCase();
+  const orderLabel = document.getElementById('order-lang-toggle-label');
+  if (orderLabel) orderLabel.textContent = state.lang.toUpperCase();
+
+  document.querySelectorAll('[data-lang-option]').forEach((optionBtn) => {
+    const isSelected = optionBtn.dataset.langOption === state.lang;
+    optionBtn.setAttribute('aria-selected', String(isSelected));
+    optionBtn.classList.toggle('bg-[#DC2626]', isSelected);
+    optionBtn.classList.toggle('text-white', isSelected);
+    optionBtn.classList.toggle('text-[#EAEAE6]', !isSelected);
+    optionBtn.classList.toggle('hover:bg-[#DC2626]/75', !isSelected);
+    optionBtn.classList.toggle('hover:text-white', !isSelected);
+    const check = optionBtn.querySelector('[data-lang-check]');
+    if (check) check.classList.toggle('hidden', !isSelected);
+  });
+}
+
 function setLanguage(lang) {
-  state.lang = lang === 'eu' ? 'eu' : 'es';
+  state.lang = (lang === 'eu' || lang === 'en') ? lang : 'es';
   localStorage.setItem(LANG_STORAGE_KEY, state.lang);
   document.documentElement.lang = state.lang;
+  syncLanguageDropdowns();
   if (state.view === 'menu') {
     renderMenu();
   } else if (state.view === 'order') {
@@ -367,6 +529,7 @@ async function initFirebase() {
   if (!cfg || !cfg.apiKey || !cfg.projectId) {
     console.warn('Firebase no configurado; usando catálogo local.');
     state.products = [...INITIAL_PRODUCTS];
+    setAdminSyncState('error', 'No se pudo conectar con la base de datos (revisa la configuración).');
     renderActiveView();
     return;
   }
@@ -384,13 +547,44 @@ async function initFirebase() {
 
     onAuthStateChanged(auth, async (user) => {
       state.authReady = true;
-      state.authUser = user;
-      updateAdminAuthBanner();
+      if (user) {
+        const authorized = await isAuthorizedAdminUser(user);
+        if (authorized) {
+          state.authUser = user;
+          state.adminUnlocked = true;
+          state.adminEmail = String(user.email || '').trim().toLowerCase();
+          clearAdminAuthError();
+        } else {
+          const rejectedEmail = user.email || 'seleccionada';
+          state.authUser = null;
+          state.adminUnlocked = false;
+          state.adminEmail = '';
+          try {
+            await signOut(auth);
+          } catch (err) {
+            console.error('Error cerrando cuenta no autorizada:', err);
+          }
+          showAdminAuthError(
+            `La cuenta ${rejectedEmail} no tiene permisos de administrador.`
+          );
+          if (state.view === 'admin') {
+            showToast(`Cuenta no autorizada: ${rejectedEmail}`, true);
+          }
+        }
+      } else {
+        state.authUser = null;
+        state.adminUnlocked = false;
+        state.adminEmail = '';
+      }
+
+      if (state.view === 'admin') {
+        renderAdminGateOrPanel();
+      }
 
       // If admin signed in and Firestore was empty, automatically run initial seed once
-      if (user && state.firestoreLoaded && state.firestoreEmpty && !state.seedAttempted) {
+      if (state.authUser && state.adminUnlocked && state.firestoreLoaded && state.firestoreEmpty && !state.seedAttempted) {
         await seedInitialProductsIfEmpty(true);
-      } else if (user && state.firestoreLoaded && !state.firestoreEmpty) {
+      } else if (state.authUser && state.adminUnlocked && state.firestoreLoaded && !state.firestoreEmpty) {
         await syncPostresSeedIfNeeded();
         await syncVinosSeedIfNeeded();
         await syncRacionesRabasBravasIfNeeded();
@@ -402,6 +596,7 @@ async function initFirebase() {
   } catch (err) {
     console.error('Error inicializando Firebase:', err);
     state.products = [...INITIAL_PRODUCTS];
+    setAdminSyncState('error', getFriendlySyncErrorMessage(err, 'No se pudo inicializar la conexión con la base de datos.'));
     renderActiveView();
   }
 }
@@ -425,6 +620,7 @@ function subscribeToMenuConfig() {
     },
     (error) => {
       console.warn('No se pudo leer config/menu:', error && error.message ? error.message : error);
+      setAdminSyncState('error', getFriendlySyncErrorMessage(error, 'Error sincronizando la configuración de la carta.'));
     }
   );
 }
@@ -433,7 +629,16 @@ async function testConnection() {
   if (!db) return;
   try {
     await getDocFromServer(doc(db, 'test', 'connection'));
+    if (typeof navigator === 'undefined' || navigator.onLine !== false) {
+      if (state.firestoreLoaded && state.syncStatus === 'error') {
+        setAdminSyncState('synced', '');
+      }
+    }
   } catch (error) {
+    setAdminSyncState(
+      'error',
+      getFriendlySyncErrorMessage(error, 'Error de conexión con la base de datos.')
+    );
     if (error instanceof Error && error.message.includes('the client is offline')) {
       console.error('Por favor revisa la configuración de Firebase (the client is offline).');
       showToast('Error de conexión con Firebase. Revisa firebase-config.js', true);
@@ -473,11 +678,19 @@ function subscribeToProductos() {
         }
       }
       syncOrderPricesWithCatalog();
+      if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+        setAdminSyncState('error', 'Sin conexión a internet. Mostrando los últimos datos guardados.');
+      } else {
+        setAdminSyncState('synced', '');
+      }
       renderActiveView();
-      updateAdminAuthBanner();
     },
     (error) => {
       const wrapped = handleFirestoreError(error, OperationType.LIST, 'productos');
+      setAdminSyncState(
+        'error',
+        getFriendlySyncErrorMessage(error, 'No se pudo sincronizar la carta con la base de datos.')
+      );
       showToast('Error leyendo productos de Firestore', true);
       console.error(wrapped.message);
     }
@@ -754,20 +967,13 @@ function renderMenu() {
   document.getElementById('menu-subtitle').textContent = t.subtitle;
   const homeHoursEl = document.getElementById('home-hours-text');
   if (homeHoursEl) {
-    const isEu = state.lang === 'eu';
-    homeHoursEl.innerHTML = isEu
-      ? `
-        <p class="text-[#DC2626] font-bold uppercase tracking-wider">SUKALDEKO ORDUTEGIA:</p>
-        <p><strong class="text-white">Eguerdia:</strong> 15:30ak arte</p>
-        <p><strong class="text-white">Arratsaldea:</strong> Ig-As 22:00ak arte · Os-La 23:00ak arte</p>
-      `
-      : `
-        <p class="text-[#DC2626] font-bold uppercase tracking-wider">HORARIO DE COCINA:</p>
-        <p><strong class="text-white">Mediodía:</strong> Hasta 15:30h</p>
-        <p><strong class="text-white">Tarde:</strong> Dom-Mié hasta 22:00h · Jue-Sáb hasta 23:00h</p>
-      `;
+    homeHoursEl.innerHTML = `
+      <p class="text-[#DC2626] font-bold uppercase tracking-wider">HORARIO DE COCINA:</p>
+      <p><strong class="text-white">Mediodía:</strong> Hasta 15:30h</p>
+      <p><strong class="text-white">Tarde:</strong> Dom-Mié hasta 22:00h · Jue-Sáb hasta 23:00h</p>
+    `;
   }
-  document.getElementById('menu-lang-toggle-label').textContent = t.langSwitchLabel;
+  syncLanguageDropdowns();
 
   const allProducts = getActiveProducts();
   const products =
@@ -797,7 +1003,7 @@ function renderMenu() {
 
   navEl.innerHTML = navCategories
     .map((cat) => {
-      const label = state.lang === 'eu' ? cat.eu : cat.es;
+      const label = state.lang === 'eu' ? cat.eu : (state.lang === 'en' ? (cat.en || cat.es) : cat.es);
       const isActive = cat.id === state.activeMenuNavId;
       return `<a href="#sec-${cat.id}" data-nav-cat="${cat.id}" class="${isActive ? navActiveCls : navInactiveCls}">${escapeHtml(label)}</a>`;
     })
@@ -827,12 +1033,14 @@ function renderMenu() {
 
   sectionsEl.innerHTML = visibleCategories
     .map((cat) => {
-      const title = state.lang === 'eu' ? cat.eu : cat.es;
+      const title = state.lang === 'eu' ? cat.eu : (state.lang === 'en' ? (cat.en || cat.es) : cat.es);
 
       if (cat.key === 'Bocatas') {
         const tortillas = products.filter((p) => p.categoria === 'Bocatas Tortillas');
         const otros = products.filter((p) => p.categoria === 'Bocatas Otros');
-        const subLabel = state.lang === 'eu' ? cat.subEu : cat.subEs;
+        const subLabel = state.lang === 'eu' ? cat.subEu : (state.lang === 'en' ? (cat.subEn || cat.subEs) : cat.subEs);
+        const sub1 = state.lang === 'eu' ? cat.subcategories[0].eu : (state.lang === 'en' ? (cat.subcategories[0].en || cat.subcategories[0].es) : cat.subcategories[0].es);
+        const sub2 = state.lang === 'eu' ? cat.subcategories[1].eu : (state.lang === 'en' ? (cat.subcategories[1].en || cat.subcategories[1].es) : cat.subcategories[1].es);
         return `
           <section id="sec-${cat.id}" class="scroll-mt-[114px] sm:scroll-mt-[104px] space-y-4">
             <div class="flex items-baseline justify-between pb-1.5 border-b-2 border-[#DC2626]">
@@ -842,7 +1050,7 @@ function renderMenu() {
             ${tortillas.length > 0 ? `
               <div class="space-y-2">
                 <h4 class="font-label-bilingual text-[11px] text-[#DC2626] uppercase tracking-wider">
-                  ${escapeHtml(state.lang === 'eu' ? cat.subcategories[0].eu : cat.subcategories[0].es)}
+                  ${escapeHtml(sub1)}
                 </h4>
                 ${tortillas.map((item) => renderMenuCard(item)).join('')}
               </div>
@@ -850,7 +1058,7 @@ function renderMenu() {
             ${otros.length > 0 ? `
               <div class="space-y-2 pt-1">
                 <h4 class="font-label-bilingual text-[11px] text-[#DC2626] uppercase tracking-wider">
-                  ${escapeHtml(state.lang === 'eu' ? cat.subcategories[1].eu : cat.subcategories[1].es)}
+                  ${escapeHtml(sub2)}
                 </h4>
                 ${otros.map((item) => renderMenuCard(item)).join('')}
               </div>
@@ -863,7 +1071,7 @@ function renderMenu() {
       const rightMeta =
         state.lang === 'eu'
           ? t.productsCount(catItems.length)
-          : cat.subEs;
+          : (state.lang === 'en' ? (cat.subEn || cat.subEs) : cat.subEs);
 
       return `
         <section id="sec-${cat.id}" class="scroll-mt-[114px] sm:scroll-mt-[104px] space-y-2.5">
@@ -885,8 +1093,8 @@ function renderMenu() {
 
 function renderMenuCard(item) {
   const t = I18N[state.lang];
-  const name = state.lang === 'eu' ? item.nombreEu : item.nombreEs;
-  const desc = state.lang === 'eu' ? item.descripcionEu : item.descripcionEs;
+  const name = getProductTitle(item, state.lang);
+  const desc = getProductDescription(item, state.lang);
 
   if (item.tieneMedio) {
     const selected = state.selectedSizes.get(item.id) || '';
@@ -1039,12 +1247,14 @@ function addProductToOrder(product, size) {
     existing.price = unitPrice;
     existing.nombreEs = product.nombreEs;
     existing.nombreEu = product.nombreEu;
+    existing.nombreEn = product.nombreEn || getProductTitle(product, 'en');
   } else {
     state.order.push({
       key: lineKey,
       productId: product.id,
       nombreEs: product.nombreEs,
       nombreEu: product.nombreEu,
+      nombreEn: product.nombreEn || getProductTitle(product, 'en'),
       size, // 'medio' | 'entero' | 'unico'
       price: unitPrice,
       qty: 1,
@@ -1055,7 +1265,7 @@ function addProductToOrder(product, size) {
   updateOrderBar();
 
   const t = I18N[state.lang];
-  const baseName = state.lang === 'eu' ? product.nombreEu : product.nombreEs;
+  const baseName = getProductTitle(product, state.lang);
   const displayName =
     size === 'medio'
       ? `${baseName} (${t.medioTag})`
@@ -1101,11 +1311,11 @@ function updateOrderBar() {
 
 function renderOrderView() {
   const t = I18N[state.lang];
-  document.getElementById('order-page-title').textContent = t.orderPageTitle;
   document.getElementById('order-kicker').textContent = t.orderKicker;
   document.getElementById('order-heading').textContent = t.orderHeading;
   document.getElementById('order-subtitle').textContent = t.orderSubtitle;
-  document.getElementById('order-lang-toggle-label').textContent = t.langSwitchLabel;
+  const orderLangToggleLabel = document.getElementById('order-lang-toggle-label');
+  if (orderLangToggleLabel) orderLangToggleLabel.textContent = t.langSwitchLabel;
   document.getElementById('order-empty-title').textContent = t.orderEmptyTitle;
   document.getElementById('order-empty-desc').textContent = t.orderEmptyDesc;
   document.getElementById('order-empty-cta-text').textContent = t.orderEmptyCta;
@@ -1113,6 +1323,7 @@ function renderOrderView() {
   document.getElementById('order-total-label').textContent = t.orderTotal;
   document.getElementById('order-clear-text').textContent = t.orderClear;
   document.getElementById('order-continue-text').textContent = t.orderContinue;
+  syncLanguageDropdowns();
 
   const emptyEl = document.getElementById('order-empty');
   const listEl = document.getElementById('order-list');
@@ -1139,7 +1350,7 @@ function renderOrderView() {
       totalQty += qty;
       totalAmount += lineTotal;
 
-      const baseName = state.lang === 'eu' ? line.nombreEu : line.nombreEs;
+      const baseName = getProductTitle(line, state.lang);
       const sizeSuffix =
         line.size === 'medio'
           ? ` (${t.medioTag})`
@@ -1193,16 +1404,80 @@ function renderAdminGateOrPanel() {
   if (state.adminUnlocked) {
     lockScreen.classList.add('hidden');
     panel.classList.remove('hidden');
-    updateAdminAuthBanner();
+    renderAdminSyncIndicator();
     syncAdminTabUI();
     renderAdminList();
     renderAdminReducedList();
   } else {
     lockScreen.classList.remove('hidden');
     panel.classList.add('hidden');
-    const pwError = document.getElementById('admin-password-error');
-    if (pwError) pwError.classList.add('hidden');
   }
+}
+
+function getFriendlySyncErrorMessage(error, fallback) {
+  if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+    return 'Sin conexión a internet. Los cambios no se guardarán hasta recuperar la red.';
+  }
+  const code = error && error.code ? String(error.code).toLowerCase() : '';
+  const msg = error && error.message ? String(error.message).toLowerCase() : '';
+  if (code.includes('permission-denied') || msg.includes('permission')) {
+    return 'Sin permisos en la base de datos. Cierra sesión y entra con una cuenta autorizada.';
+  }
+  if (code.includes('unavailable') || msg.includes('offline') || msg.includes('network')) {
+    return 'No se pudo conectar con la base de datos. Comprueba tu conexión a internet.';
+  }
+  if (code.includes('invalid-argument') || code.includes('failed-precondition')) {
+    return 'Error en los datos enviados a la base de datos. Revisa los campos e inténtalo de nuevo.';
+  }
+  return fallback || 'Ha ocurrido un error al sincronizar con la base de datos.';
+}
+
+function setAdminSyncState(status, errorMessage = '') {
+  state.syncStatus = status;
+  state.syncError = status === 'error' ? String(errorMessage || '') : '';
+  renderAdminSyncIndicator();
+}
+
+function renderAdminSyncIndicator() {
+  const targets = [
+    {
+      badge: document.getElementById('admin-sync-badge'),
+      icon: document.getElementById('admin-sync-icon'),
+      label: document.getElementById('admin-sync-label'),
+      errorEl: document.getElementById('admin-sync-error-msg'),
+    },
+    {
+      badge: document.getElementById('admin-reduced-sync-badge'),
+      icon: document.getElementById('admin-reduced-sync-icon'),
+      label: document.getElementById('admin-reduced-sync-label'),
+      errorEl: document.getElementById('admin-reduced-sync-error-msg'),
+    },
+  ];
+
+  targets.forEach(({ badge, icon, label, errorEl }) => {
+    if (!badge || !icon || !label || !errorEl) return;
+
+    if (state.syncStatus === 'synced') {
+      badge.className = 'inline-flex items-center gap-1 font-label-md font-bold text-[#4ade80]';
+      icon.textContent = 'check_circle';
+      label.textContent = 'Sincronizada';
+      errorEl.textContent = '';
+      errorEl.classList.add('hidden');
+    } else if (state.syncStatus === 'error') {
+      badge.className = 'inline-flex items-center gap-1 font-label-md font-bold text-[#DC2626]';
+      icon.textContent = 'error';
+      label.textContent = 'No sincronizada';
+      errorEl.textContent =
+        state.syncError || 'Ha ocurrido un error al sincronizar con la base de datos.';
+      errorEl.classList.remove('hidden');
+    } else {
+      badge.className = 'inline-flex items-center gap-1 font-label-md font-bold text-[#eaeae6]/70';
+      icon.textContent = 'sync';
+      label.textContent = 'Sincronizando...';
+      errorEl.textContent = '';
+      errorEl.classList.add('hidden');
+    }
+  });
 }
 
 function updateAdminReducedCountPill() {
@@ -1264,76 +1539,66 @@ async function setAdminTab(tabName) {
   await saveMenuModeToFirestore(nextMode);
 }
 
-function updateAdminAuthBanner() {
-  const bannerEl = document.getElementById('admin-auth-banner');
-  const statusEl = document.getElementById('admin-auth-status-text');
-  const signInBtn = document.getElementById('admin-google-signin-btn');
-  const signOutBtn = document.getElementById('admin-google-signout-btn');
-  const seedBtn = document.getElementById('admin-seed-btn');
-  if (!statusEl) return;
-
-  if (!db) {
-    statusEl.textContent = 'Modo local sin Firebase configurado. Revisa firebase-config.js.';
-    signInBtn.classList.add('hidden');
-    signOutBtn.classList.add('hidden');
-    seedBtn.classList.add('hidden');
-    return;
-  }
-
-  if (!state.authUser) {
-    const emailNote = state.adminEmail ? `Sesión local (${state.adminEmail}). ` : '';
-    statusEl.textContent = state.isManualConfig
-      ? `${emailNote}Firebase conectado con tu configuración manual.`
-      : `${emailNote}Pulsa "Conectar Google" a la derecha para sincronizar y guardar cambios en Firestore.`;
-    if (bannerEl) {
-      bannerEl.classList.toggle('border-[#DC2626]', !state.isManualConfig);
-      bannerEl.classList.toggle('border-[#2e2e2e]', state.isManualConfig);
-    }
-    signInBtn.classList.toggle('hidden', state.isManualConfig);
-    signOutBtn.classList.add('hidden');
-    seedBtn.classList.toggle('hidden', !state.isManualConfig || !state.firestoreEmpty);
-  } else {
-    const emptyMsg = state.firestoreEmpty
-      ? ' · La colección "productos" está vacía.'
-      : ` · ${state.products.length} productos sincronizados en tiempo real.`;
-    statusEl.textContent = `Conectado como ${state.authUser.email || state.authUser.uid}${emptyMsg}`;
-    if (bannerEl) {
-      bannerEl.classList.remove('border-[#DC2626]');
-      bannerEl.classList.add('border-[#2e2e2e]');
-    }
-    signInBtn.classList.add('hidden');
-    signOutBtn.classList.remove('hidden');
-    seedBtn.classList.toggle('hidden', !state.firestoreEmpty);
-  }
-}
-
 async function connectAdminGoogle() {
   if (!auth || !googleProvider) {
-    showToast('Firebase Auth no está inicializado', true);
+    const msg = 'Firebase Auth no está inicializado. Revisa la configuración.';
+    showAdminAuthError(msg);
+    showToast(msg, true);
     return false;
   }
+
+  const loginBtn = document.getElementById('admin-google-login-btn');
+  const loginText = document.getElementById('admin-google-login-text');
+  clearAdminAuthError();
+
+  if (loginBtn) loginBtn.disabled = true;
+  if (loginText) loginText.textContent = 'Conectando con Google...';
+
   try {
-    if (state.adminEmail) {
-      googleProvider.setCustomParameters({ login_hint: state.adminEmail });
-    }
+    googleProvider.setCustomParameters({ prompt: 'select_account' });
     const cred = await signInWithPopup(auth, googleProvider);
+    const authorized = await isAuthorizedAdminUser(cred.user);
+
+    if (!authorized) {
+      const rejectedEmail = cred.user?.email || 'seleccionada';
+      await signOut(auth);
+      state.authUser = null;
+      state.adminUnlocked = false;
+      state.adminEmail = '';
+      const msg = `La cuenta ${rejectedEmail} no tiene permisos de administrador.`;
+      showAdminAuthError(msg);
+      showToast(msg, true);
+      if (state.view === 'admin') renderAdminGateOrPanel();
+      return false;
+    }
+
     state.authUser = cred.user;
-    updateAdminAuthBanner();
+    state.adminUnlocked = true;
+    state.adminEmail = String(cred.user.email || '').trim().toLowerCase();
+    clearAdminAuthError();
+
+    if (state.view === 'admin') {
+      renderAdminGateOrPanel();
+    }
     showToast(`Conectado como ${cred.user.email || 'Admin'}`);
     return true;
   } catch (error) {
     console.error('Error en signInWithPopup:', error);
     const code = error && error.code ? String(error.code) : '';
+    let msg = 'No se pudo conectar la cuenta Google de administrador.';
     if (code === 'auth/popup-blocked') {
-      showToast('El navegador bloqueó la ventana de Google. Permite popups o abre la app en pestaña nueva.', true);
+      msg = 'El navegador bloqueó la ventana de Google. Permite popups o abre la app en pestaña nueva.';
     } else if (code === 'auth/unauthorized-domain') {
-      showToast('Dominio no autorizado en Firebase Auth. Añádelo en Firebase Console > Authentication.', true);
+      msg = 'Dominio no autorizado en Firebase Auth. Añádelo en Firebase Console > Authentication.';
     } else if (code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request') {
-      showToast('Inicio de sesión cancelado', true);
-    } else {
-      showToast('No se pudo conectar la cuenta Google de administrador', true);
+      msg = 'Inicio de sesión cancelado.';
     }
+    showAdminAuthError(msg);
+    showToast(msg, true);
     return false;
+  } finally {
+    if (loginBtn) loginBtn.disabled = false;
+    if (loginText) loginText.textContent = 'Entrar con Google';
   }
 }
 
@@ -1408,15 +1673,14 @@ function renderAdminManageRow(product, posNumber, mode) {
       />
       <span class="hidden sm:inline font-label-sm text-xs text-[#DC2626] tabular-nums shrink-0 font-bold">#${posNumber}</span>
       <div class="admin-title-clickable min-w-0 flex-1 cursor-pointer select-none">
-        <h3 class="font-headline-sm text-xs sm:text-sm font-semibold text-white truncate leading-tight ${!isReducedMode && !isActive ? 'line-through text-white/70' : ''}">${escapeHtml(product.nombreEs)}</h3>
-        <p class="font-label-sm text-[10px] sm:text-xs text-[#eaeae6]/60 truncate leading-tight">${escapeHtml(product.nombreEu)}${product.unidadPrecio ? ` · (${escapeHtml(product.unidadPrecio)})` : ''}</p>
+        <h3 class="font-headline-sm text-xs sm:text-sm font-semibold text-white truncate leading-tight ${!isReducedMode && !isActive ? 'line-through text-white/70' : ''}">${escapeHtml(product.nombreEs)}${product.unidadPrecio ? ` <span class="font-label-sm text-[10px] sm:text-xs text-[#eaeae6]/60 font-normal">(${escapeHtml(product.unidadPrecio)})</span>` : ''}</h3>
       </div>
     </div>
   `;
 
   if (product.tieneMedio) {
     return `
-      <article class="product-row rounded-DEFAULT border ${rowStyle} px-2 py-1.5 sm:px-3 sm:py-2 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-2.5 transition-all" data-product-id="${escapeHtml(product.id)}" data-category="${escapeHtml(product.categoria)}" draggable="true">
+      <article class="product-row rounded-DEFAULT border ${rowStyle} px-2 py-1 sm:px-3 sm:py-1.5 flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-2.5 transition-all" data-product-id="${escapeHtml(product.id)}" data-category="${escapeHtml(product.categoria)}" draggable="true">
         ${leftBlock}
         <div class="w-full sm:w-auto flex items-center justify-end gap-1.5 shrink-0 pl-6 sm:pl-0">
           <label class="inline-flex items-center gap-1 h-7 sm:h-8 px-2.5 rounded-full bg-[#0B0B0B] border border-[#2e2e2e] focus-within:border-[#DC2626] cursor-text transition-colors">
@@ -1439,7 +1703,7 @@ function renderAdminManageRow(product, posNumber, mode) {
   }
 
   return `
-    <article class="product-row rounded-DEFAULT border ${rowStyle} px-2 py-1.5 sm:px-3 sm:py-2 flex items-center justify-between gap-1.5 sm:gap-2 transition-all" data-product-id="${escapeHtml(product.id)}" data-category="${escapeHtml(product.categoria)}" draggable="true">
+    <article class="product-row rounded-DEFAULT border ${rowStyle} px-2 py-1 sm:px-3 sm:py-1.5 flex items-center justify-between gap-1.5 sm:gap-2 transition-all" data-product-id="${escapeHtml(product.id)}" data-category="${escapeHtml(product.categoria)}" draggable="true">
       ${leftBlock}
       <div class="flex items-center gap-1 sm:gap-1.5 shrink-0">
         <input type="number" min="0" step="0.05" value="${Number(product.precioEntero).toFixed(2)}" aria-label="Precio" class="admin-price-entero w-[56px] sm:w-16 h-7 sm:h-8 font-label-sm text-xs sm:text-sm font-bold text-white px-1.5 rounded-full bg-[#0B0B0B] border border-[#2e2e2e] focus:border-[#DC2626] focus:ring-0 focus:outline-none text-center tabular-nums" />
@@ -1742,12 +2006,7 @@ function attachAdminManageListeners(listEl, mode) {
 
 async function ensureAdminWriteAuth() {
   if (state.authUser || state.isManualConfig) return true;
-  const connected = await connectAdminGoogle();
-  if (!connected) {
-    const bannerEl = document.getElementById('admin-auth-banner');
-    if (bannerEl) bannerEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
-  }
-  return connected;
+  return connectAdminGoogle();
 }
 
 function getPermissionErrorMessage(fallback) {
@@ -1814,6 +2073,7 @@ async function saveNewProductToFirestore(payload) {
 
   try {
     await setDoc(doc(db, 'productos', newId), docData);
+    setAdminSyncState('synced', '');
     showToast(
       docData.visibleReduced
         ? `Añadido en 1.ª posición de ${payload.categoria} (y en Reducida)`
@@ -1822,6 +2082,10 @@ async function saveNewProductToFirestore(payload) {
     return true;
   } catch (error) {
     handleFirestoreError(error, OperationType.CREATE, `productos/${newId}`);
+    setAdminSyncState(
+      'error',
+      getFriendlySyncErrorMessage(error, 'No se pudo guardar el nuevo producto en la base de datos.')
+    );
     showToast(getPermissionErrorMessage('No se pudo guardar el producto (verifica permisos de Admin)'), true);
     return false;
   }
@@ -1839,9 +2103,14 @@ async function updateProductPricesInFirestore(productId, precioEntero, precioMed
       precioMedio,
       updatedAt: serverTimestamp(),
     });
+    setAdminSyncState('synced', '');
     showToast('Precios actualizados en Firestore');
   } catch (error) {
     handleFirestoreError(error, OperationType.UPDATE, `productos/${productId}`);
+    setAdminSyncState(
+      'error',
+      getFriendlySyncErrorMessage(error, 'Error guardando la actualización de precios.')
+    );
     showToast(getPermissionErrorMessage('Error actualizando precios en Firestore'), true);
   }
 }
@@ -1862,6 +2131,7 @@ async function saveMenuModeToFirestore(menuMode) {
       menuMode: menuMode === 'reduced' ? 'reduced' : 'full',
       updatedAt: serverTimestamp(),
     });
+    setAdminSyncState('synced', '');
     showToast(
       menuMode === 'reduced'
         ? 'Carta reducida activada en la web'
@@ -1869,6 +2139,10 @@ async function saveMenuModeToFirestore(menuMode) {
     );
   } catch (error) {
     handleFirestoreError(error, OperationType.WRITE, 'config/menu');
+    setAdminSyncState(
+      'error',
+      getFriendlySyncErrorMessage(error, 'No se pudo guardar el cambio de carta.')
+    );
     showToast(getPermissionErrorMessage('Error cambiando el modo de carta en Firestore'), true);
   }
 }
@@ -1876,6 +2150,7 @@ async function saveMenuModeToFirestore(menuMode) {
 async function updateProductFullVisibilityInFirestore(productId, isVisible, checkboxEl) {
   if (!db) {
     if (checkboxEl) checkboxEl.checked = !isVisible;
+    setAdminSyncState('error', 'Base de datos no disponible.');
     showToast('Firebase no está inicializado', true);
     return;
   }
@@ -1890,10 +2165,15 @@ async function updateProductFullVisibilityInFirestore(productId, isVisible, chec
       visible: Boolean(isVisible),
       updatedAt: serverTimestamp(),
     });
+    setAdminSyncState('synced', '');
     showToast(isVisible ? 'Producto activado en la carta' : 'Producto desactivado de la carta');
   } catch (error) {
     if (checkboxEl) checkboxEl.checked = !isVisible;
     handleFirestoreError(error, OperationType.UPDATE, `productos/${productId}`);
+    setAdminSyncState(
+      'error',
+      getFriendlySyncErrorMessage(error, 'No se pudo actualizar la visibilidad del producto.')
+    );
     showToast(getPermissionErrorMessage('Error actualizando visibilidad en Firestore'), true);
   } finally {
     if (checkboxEl) checkboxEl.disabled = false;
@@ -1902,6 +2182,7 @@ async function updateProductFullVisibilityInFirestore(productId, isVisible, chec
 
 async function activateAllProductsInFirestore() {
   if (!db) {
+    setAdminSyncState('error', 'Base de datos no disponible.');
     showToast('Firebase no está inicializado', true);
     return;
   }
@@ -1924,9 +2205,14 @@ async function activateAllProductsInFirestore() {
       });
     }
     await batch.commit();
+    setAdminSyncState('synced', '');
     showToast('Todos los productos han sido activados');
   } catch (error) {
     handleFirestoreError(error, OperationType.UPDATE, 'productos');
+    setAdminSyncState(
+      'error',
+      getFriendlySyncErrorMessage(error, 'Error activando todos los productos.')
+    );
     showToast(getPermissionErrorMessage('Error activando productos en Firestore'), true);
   }
 }
@@ -1934,6 +2220,7 @@ async function activateAllProductsInFirestore() {
 async function updateProductReducedVisibilityInFirestore(productId, isSelected, checkboxEl) {
   if (!db) {
     if (checkboxEl) checkboxEl.checked = !isSelected;
+    setAdminSyncState('error', 'Base de datos no disponible.');
     showToast('Firebase no está inicializado', true);
     return;
   }
@@ -1948,10 +2235,15 @@ async function updateProductReducedVisibilityInFirestore(productId, isSelected, 
       visibleReduced: Boolean(isSelected),
       updatedAt: serverTimestamp(),
     });
+    setAdminSyncState('synced', '');
     showToast(isSelected ? 'Activado en Carta Reducida' : 'Desactivado de Carta Reducida');
   } catch (error) {
     if (checkboxEl) checkboxEl.checked = !isSelected;
     handleFirestoreError(error, OperationType.UPDATE, `productos/${productId}`);
+    setAdminSyncState(
+      'error',
+      getFriendlySyncErrorMessage(error, 'Error actualizando la Carta Reducida.')
+    );
     showToast(getPermissionErrorMessage('Error actualizando Carta Reducida en Firestore'), true);
   } finally {
     if (checkboxEl) checkboxEl.disabled = false;
@@ -1960,6 +2252,7 @@ async function updateProductReducedVisibilityInFirestore(productId, isSelected, 
 
 async function uncheckAllReducedProductsInFirestore() {
   if (!db) {
+    setAdminSyncState('error', 'Base de datos no disponible.');
     showToast('Firebase no está inicializado', true);
     return;
   }
@@ -1982,9 +2275,14 @@ async function uncheckAllReducedProductsInFirestore() {
       });
     }
     await batch.commit();
+    setAdminSyncState('synced', '');
     showToast('Todos los productos han sido desmarcados');
   } catch (error) {
     handleFirestoreError(error, OperationType.UPDATE, 'productos');
+    setAdminSyncState(
+      'error',
+      getFriendlySyncErrorMessage(error, 'Error desmarcando los productos.')
+    );
     showToast(getPermissionErrorMessage('Error desmarcando productos'), true);
   }
 }
@@ -1997,19 +2295,21 @@ async function deleteProductFromFirestore(productId) {
 
   try {
     await deleteDoc(doc(db, 'productos', productId));
+    setAdminSyncState('synced', '');
     showToast('Producto eliminado de la carta');
   } catch (error) {
     handleFirestoreError(error, OperationType.DELETE, `productos/${productId}`);
+    setAdminSyncState(
+      'error',
+      getFriendlySyncErrorMessage(error, 'No se pudo eliminar el producto de la base de datos.')
+    );
     showToast(getPermissionErrorMessage('Error eliminando producto de Firestore'), true);
   }
 }
 
 async function saveReorderedProducts(reorderedVisibleIds) {
   if (!db) return;
-  if (!state.authUser && !state.isManualConfig) {
-    showToast('Pulsa "Conectar Google Admin" arriba para guardar el orden en Firestore', true);
-    const bannerEl = document.getElementById('admin-auth-banner');
-    if (bannerEl) bannerEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  if (!(await ensureAdminWriteAuth())) {
     if (state.adminTab === 'reduced') {
       renderAdminReducedList();
     } else {
@@ -2066,9 +2366,14 @@ async function saveReorderedProducts(reorderedVisibleIds) {
       });
     }
     await batch.commit();
+    setAdminSyncState('synced', '');
     showToast('Nuevo orden guardado en Firestore');
   } catch (error) {
     handleFirestoreError(error, OperationType.UPDATE, 'productos');
+    setAdminSyncState(
+      'error',
+      getFriendlySyncErrorMessage(error, 'Error guardando el nuevo orden en la base de datos.')
+    );
     showToast('Error guardando el orden en Firestore', true);
   }
 }
@@ -2097,8 +2402,43 @@ function bindStaticEvents() {
     setView('lang');
   });
 
-  document.getElementById('menu-lang-toggle').addEventListener('click', () => {
-    setLanguage(state.lang === 'es' ? 'eu' : 'es');
+  document.querySelectorAll('[data-lang-dropdown]').forEach((wrap) => {
+    const btn = wrap.querySelector('button[aria-haspopup="listbox"]');
+    const menu = wrap.querySelector('[role="listbox"]');
+    const chevron = wrap.querySelector('[data-lang-chevron]');
+    if (!btn || !menu) return;
+
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const willOpen = menu.classList.contains('hidden');
+      closeAllLangDropdowns();
+      if (willOpen) {
+        menu.classList.remove('hidden');
+        btn.setAttribute('aria-expanded', 'true');
+        btn.classList.add('border-[#DC2626]');
+        if (chevron) chevron.classList.add('rotate-180');
+      }
+    });
+
+    menu.querySelectorAll('[data-lang-option]').forEach((opt) => {
+      opt.addEventListener('click', (e) => {
+        e.stopPropagation();
+        setLanguage(opt.dataset.langOption);
+        closeAllLangDropdowns();
+      });
+    });
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('[data-lang-dropdown]')) {
+      closeAllLangDropdowns();
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      closeAllLangDropdowns();
+    }
   });
 
   document.getElementById('order-bar').addEventListener('click', () => {
@@ -2108,10 +2448,6 @@ function bindStaticEvents() {
   // Order screen navigation
   document.getElementById('order-back-btn').addEventListener('click', () => {
     setView('menu');
-  });
-
-  document.getElementById('order-lang-toggle').addEventListener('click', () => {
-    setLanguage(state.lang === 'es' ? 'eu' : 'es');
   });
 
   document.getElementById('order-empty-cta').addEventListener('click', () => {
@@ -2130,50 +2466,27 @@ function bindStaticEvents() {
     showToast(I18N[state.lang].orderClearedToast);
   });
 
-  // Admin password gate
+  // Admin Google single-click gate
   document.getElementById('admin-lock-back').addEventListener('click', () => {
     setView('lang');
   });
 
-  const emailInput = document.getElementById('admin-email-input');
-  const pwInput = document.getElementById('admin-password-input');
-  document.getElementById('toggle-password-visibility').addEventListener('click', (e) => {
-    const icon = e.currentTarget.querySelector('span');
-    if (pwInput.type === 'password') {
-      pwInput.type = 'text';
-      icon.textContent = 'visibility_off';
-    } else {
-      pwInput.type = 'password';
-      icon.textContent = 'visibility';
-    }
-  });
-
-  document.getElementById('admin-password-form').addEventListener('submit', (e) => {
-    e.preventDefault();
-    const enteredEmail = emailInput ? emailInput.value.trim().toLowerCase() : '';
-    const enteredPassword = pwInput.value;
-    const errorEl = document.getElementById('admin-password-error');
-
-    if (isAllowedAdminEmail(enteredEmail) && enteredPassword === ADMIN_PASSWORD) {
-      state.adminUnlocked = true;
-      state.adminEmail = enteredEmail;
-      sessionStorage.setItem(ADMIN_SESSION_KEY, 'true');
-      sessionStorage.setItem(ADMIN_EMAIL_KEY, enteredEmail);
-      if (emailInput) emailInput.value = '';
-      pwInput.value = '';
-      errorEl.classList.add('hidden');
-      renderAdminGateOrPanel();
-    } else {
-      errorEl.classList.remove('hidden');
-    }
-  });
+  const googleLoginBtn = document.getElementById('admin-google-login-btn');
+  if (googleLoginBtn) {
+    googleLoginBtn.addEventListener('click', connectAdminGoogle);
+  }
 
   // Admin logout & nav
-  document.getElementById('admin-logout-btn').addEventListener('click', () => {
+  document.getElementById('admin-logout-btn').addEventListener('click', async () => {
+    try {
+      if (auth) await signOut(auth);
+    } catch (error) {
+      console.error('Error en signOut:', error);
+    }
+    state.authUser = null;
     state.adminUnlocked = false;
     state.adminEmail = '';
-    sessionStorage.removeItem(ADMIN_SESSION_KEY);
-    sessionStorage.removeItem(ADMIN_EMAIL_KEY);
+    clearAdminAuthError();
     showToast('Sesión de administración cerrada');
     setView('lang');
   });
@@ -2182,24 +2495,6 @@ function bindStaticEvents() {
     btn.addEventListener('click', () => {
       setView(btn.dataset.adminNav);
     });
-  });
-
-  // Admin Firebase Google Auth & Manual Seed trigger
-  document.getElementById('admin-google-signin-btn').addEventListener('click', connectAdminGoogle);
-
-  document.getElementById('admin-google-signout-btn').addEventListener('click', async () => {
-    if (!auth) return;
-    try {
-      await signOut(auth);
-      showToast('Cuenta Google desconectada');
-    } catch (error) {
-      console.error('Error en signOut:', error);
-    }
-  });
-
-  document.getElementById('admin-seed-btn').addEventListener('click', async () => {
-    state.seedAttempted = false;
-    await seedInitialProductsIfEmpty(false);
   });
 
   // Admin Add Product Form
@@ -2356,7 +2651,7 @@ function syncPwaInstallUI() {
     btn.classList.toggle('hidden', installed);
   });
 
-  const t = I18N[state.lang] || I18N.es;
+  const t = I18N.es;
   const langBtnLabel = document.querySelector('#pwa-install-btn span:last-child');
   if (langBtnLabel) langBtnLabel.textContent = t.pwaInstallBtn;
 
@@ -2397,12 +2692,21 @@ function closePwaInstallModal() {
 function syncOfflineIndicator() {
   const el = document.getElementById('offline-indicator');
   const textEl = document.getElementById('offline-indicator-text');
-  if (!el) return;
-  const t = I18N[state.lang] || I18N.es;
-  if (textEl) textEl.textContent = t.offlineText;
   const offline = typeof navigator !== 'undefined' && navigator.onLine === false;
-  el.classList.toggle('hidden', !offline);
-  el.classList.toggle('flex', offline);
+  if (el) {
+    const t = I18N[state.lang] || I18N.es;
+    if (textEl) textEl.textContent = t.offlineText;
+    el.classList.toggle('hidden', !offline);
+    el.classList.toggle('flex', offline);
+  }
+  if (offline) {
+    setAdminSyncState(
+      'error',
+      'Sin conexión a internet. Los cambios no se sincronizarán hasta recuperar la red.'
+    );
+  } else if (db && state.syncStatus === 'error') {
+    testConnection();
+  }
 }
 
 function initPwaSupport() {

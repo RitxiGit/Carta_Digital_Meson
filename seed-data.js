@@ -9,8 +9,10 @@ export const CATEGORY_DEFINITIONS = [
     key: 'Fritos',
     es: 'Fritos',
     eu: 'Fritoak',
+    en: 'Fritos',
     subEs: 'De nuestra barra',
     subEu: 'produktu',
+    subEn: 'Bar snacks',
     optional: false,
     nav: true,
   },
@@ -19,8 +21,10 @@ export const CATEGORY_DEFINITIONS = [
     key: 'Raciones',
     es: 'Raciones',
     eu: 'Bestelakoak',
+    en: 'Raciones',
     subEs: 'Para compartir',
     subEu: 'produktu',
+    subEn: 'To share',
     optional: false,
     nav: true,
   },
@@ -29,8 +33,10 @@ export const CATEGORY_DEFINITIONS = [
     key: 'Ensaladas',
     es: 'Ensaladas',
     eu: 'Entsaladak',
+    en: 'Salads',
     subEs: 'Frescas',
     subEu: 'produktu',
+    subEn: 'Fresh salads',
     optional: false,
     nav: true,
   },
@@ -39,13 +45,15 @@ export const CATEGORY_DEFINITIONS = [
     key: 'Bocatas',
     es: 'Bocatas',
     eu: 'Bokatak',
+    en: 'Sandwiches',
     subEs: 'Entero / 1/2',
     subEu: 'Osoa / Erdia',
+    subEn: 'Whole / Half',
     optional: false,
     nav: true,
     subcategories: [
-      { key: 'Bocatas Tortillas', es: 'Tortillas (Entero / 1/2)', eu: 'Tortilak' },
-      { key: 'Bocatas Otros', es: 'Otros (Entero / 1/2)', eu: 'Bestelakoak' },
+      { key: 'Bocatas Tortillas', es: 'Tortillas (Entero / 1/2)', eu: 'Tortilak', en: 'Omelettes (Whole / Half)' },
+      { key: 'Bocatas Otros', es: 'Otros (Entero / 1/2)', eu: 'Bestelakoak', en: 'Classics (Whole / Half)' },
     ],
   },
   {
@@ -53,8 +61,10 @@ export const CATEGORY_DEFINITIONS = [
     key: 'Bocatas Especiales',
     es: 'Bocatas Especiales',
     eu: 'Bokata Bereziak',
+    en: 'House Specials',
     subEs: 'De la casa',
     subEu: 'produktu',
+    subEn: 'House specials',
     optional: false,
     nav: false,
   },
@@ -63,8 +73,10 @@ export const CATEGORY_DEFINITIONS = [
     key: 'Postres',
     es: 'Postres',
     eu: 'Postreak',
+    en: 'Desserts',
     subEs: 'Caseros',
     subEu: 'produktu',
+    subEn: 'Homemade',
     optional: false,
     nav: true,
   },
@@ -73,12 +85,140 @@ export const CATEGORY_DEFINITIONS = [
     key: 'Vinos / Ardoak',
     es: 'Vinos',
     eu: 'Ardoak',
+    en: 'Wines',
     subEs: 'Bodega',
     subEu: 'Upategia',
+    subEn: 'Winery',
     optional: true,
     nav: true,
   },
 ];
+
+export const ENGLISH_PRODUCT_TRANSLATIONS = {
+  // 1. Fritos
+  'frito-ind': {
+    name: 'Individual Fried Pintxos',
+    desc: 'Prawn, Ham & Cheese, Pepper, Roquefort, Spinach, Ham Croquette, Mushroom.',
+  },
+  'frito-mini': {
+    name: 'Assorted Mini Fried Pintxos (8 pcs)',
+    desc: 'Selection of mini house pintxos.',
+  },
+
+  // 2. Raciones
+  'rac-olivas': { name: 'Spanish Olives', desc: '' },
+  'rac-pollo': { name: 'Crispy Chicken Bites', desc: '' },
+  'rac-rabas': { name: 'Crispy Fried Squid Rings (Rabas)', desc: '' },
+  'rac-bravas': { name: 'Patatas Bravas (Spicy Potatoes)', desc: '' },
+  'rac-idiazabal': { name: 'Smoked Idiazabal Cheese', desc: '' },
+  'rac-chorizo': { name: 'Chorizo in White Wine', desc: '' },
+  'rac-txistorra': { name: 'Sizzling Txistorra Sausage Pot', desc: '' },
+  'rac-ajoarriero': { name: 'Navarrese Salt Cod "Ajoarriero" Pot', desc: '' },
+  'rac-ajoarriero-huevo': { name: 'Ajoarriero Salt Cod Pot + Fried Egg', desc: '' },
+
+  // 3. Ensaladas
+  'ens-mixta': {
+    name: 'Traditional Mixed Salad',
+    desc: 'Lettuce, tomato, onion, tuna, boiled egg and white asparagus.',
+  },
+  'ens-vegetariana': {
+    name: 'Vegetarian Salad',
+    desc: 'Mixed greens, red cabbage, bean sprouts, croutons, sweet corn, nutritional yeast, cider vinaigrette.',
+  },
+  'ens-pasta': {
+    name: 'Pasta Salad',
+    desc: 'Vegetable pasta twists, cooked ham, Emmental cheese, pineapple, boiled egg, mustard vinaigrette.',
+  },
+  'ens-cesar': {
+    name: 'Mesón Caesar Salad',
+    desc: 'Lettuce, oak leaf, cherry tomatoes, croutons, crispy chicken popcorn, parmesan cheese & Caesar dressing.',
+  },
+
+  // 4. Bocatas Tortillas
+  'boc-01': { name: '01. Cured Ham Omelette', desc: '' },
+  'boc-02': { name: '02. Ham & Cheese Omelette', desc: '' },
+  'boc-03': { name: '03. Cooked York Ham Omelette', desc: '' },
+  'boc-04': { name: '04. Melted Cheese Omelette', desc: '' },
+  'boc-05': { name: '05. Roquefort Blue Cheese Omelette', desc: '' },
+  'boc-06': {
+    name: '06. Mendizale Omelette',
+    desc: 'Tuna, onion, green & red peppers, chili pepper.',
+  },
+  'boc-07': { name: '07. Tuna & Onion Omelette', desc: '' },
+  'boc-08': { name: '08. White Asparagus & Tuna Omelette', desc: '' },
+  'boc-09': { name: '09. Prawns & Gulas (Baby Eels) Omelette', desc: '' },
+  'boc-10': { name: '10. Spinach & Cheese Omelette', desc: '' },
+  'boc-11': { name: '11. Spinach, Prawns & Salad Omelette', desc: '' },
+  'boc-12': { name: '12. Prawns & Garlic Sprouts Omelette', desc: '' },
+  'boc-13': { name: '13. Prawns & Fresh Salad Omelette', desc: '' },
+  'boc-14': { name: '14. Zucchini, Onion & Cheese Omelette', desc: '' },
+  'boc-15': { name: '15. Spanish Potato Omelette with Serrano Ham', desc: '' },
+  'boc-16': { name: '16. Potato Omelette with Crab Salad (Txaka)', desc: '' },
+  'boc-17': { name: '17. Wild Mushrooms & Ham Omelette', desc: '' },
+  'boc-19': { name: '19. Onion & Melted Cheese Omelette', desc: '' },
+  'boc-20': { name: '20. Navarrese Salt Cod (Ajoarriero) Omelette', desc: '' },
+  'boc-21': { name: '21. Traditional Txistorra Omelette', desc: '' },
+  'boc-22': { name: '22. French Omelette with Fresh Salad', desc: '' },
+
+  // 5. Bocatas Otros
+  'boc-23': { name: '23. Navarrese Salt Cod (Ajoarriero)', desc: '' },
+  'boc-24': { name: '24. Grilled Navarrese Txistorra', desc: '' },
+  'boc-25': {
+    name: '25. Vegetarian / Salad Sandwich',
+    desc: 'Lettuce, tomato, onion, mayonnaise — with or without tuna.',
+  },
+  'boc-26': { name: '26. Pork Loin, Bacon, Ham & Alioli', desc: '' },
+  'boc-27': { name: '27. Pork Loin with Cheese', desc: '' },
+  'boc-28': { name: '28. Pork Loin with Roasted Red Peppers', desc: '' },
+  'boc-29': { name: '29. Pork Loin, Cheese & Roasted Peppers', desc: '' },
+  'boc-30': { name: '30. Pork Loin, Cheese & Fresh Salad', desc: '' },
+  'boc-31': { name: '31. Cured Ham, Eggplant & Roasted Peppers', desc: '' },
+  'boc-32': { name: '32. Cured Ham with Tomato (Pan Tumaca)', desc: '' },
+  'boc-33': {
+    name: '33. Kamatxito',
+    desc: 'Fried cured ham, sautéed wild mushrooms and tomato rubbed bread.',
+  },
+  'boc-34': { name: '34. Cured Ham, Cheese & Roasted Peppers', desc: '' },
+  'boc-35': { name: '35. Cured Ham, Zucchini & Alioli', desc: '' },
+  'boc-36': { name: '36. Crispy Bacon & Cheese', desc: '' },
+  'boc-37': { name: '37. Crispy Bacon, Cheese & Roasted Peppers', desc: '' },
+  'boc-38': { name: '38. Grilled Chicken Breast with Alioli', desc: '' },
+  'boc-39': { name: '39. Chicken Breast, Cheese & Roasted Peppers', desc: '' },
+  'boc-40': { name: '40. Grilled Chicken Breast with Salad', desc: '' },
+  'boc-41': { name: '41. Crispy Squid Rings (Rabas) with Salad', desc: '' },
+  'boc-42': {
+    name: "42. P'al Fútbol (Match Day Special)",
+    desc: 'Chicken breast with salad, cooked ham and melted cheese.',
+  },
+  'boc-43': {
+    name: '43. Veggie Artichoke Burger',
+    desc: 'Artichoke patty, mayonnaise, fresh tomato and lettuce.',
+  },
+  'boc-44': { name: '44. Pork Tenderloin with Roasted Peppers', desc: '' },
+  'boc-45': { name: '45. House Burger «Mesón»', desc: '' },
+  'boc-46': { name: '46. Special Burger «Zaldiko»', desc: '' },
+  'boc-47': { name: '47. Aged Ribeye Burger «Txuletón»', desc: '' },
+  'boc-48': { name: '48. Frankfurt Sausage, Bacon & Caramelized Onion', desc: '' },
+
+  // 6. Bocatas Especiales
+  'esp-50': { name: '50. Cured Pork Belly with Smoked Idiazabal Cheese', desc: '' },
+  'esp-51': { name: '51. Black Pudding Omelette, Piquillo Peppers & Caramelized Onion', desc: '' },
+  'esp-52': { name: '52. Curry Chicken Chunks, Caramelized Onion & Fresh Arugula', desc: '' },
+  'esp-53': { name: '53. Smoked Salmon on Fresh Greens, Vinaigrette & Cream Cheese', desc: '' },
+  'esp-54': { name: '54. Pork Loin, Cheese, Anchovy & Tomato Rubbed Bread', desc: '' },
+  'esp-55': { name: '55. Pulled Pork, Red Onion & Gaucha Sauce in Brioche Bun', desc: '' },
+  'esp-56': { name: '56. Artichoke Burger, Ham, Cheddar Cheese, Sautéed Mushrooms & Mayo', desc: '' },
+
+  // 7. Postres
+  'pos-queso': { name: 'Homemade Baked Cheesecake', desc: '' },
+  'pos-brownie': { name: 'Warm Chocolate Brownie', desc: '' },
+
+  // 8. Vinos
+  'vin-tinto': { name: 'Red Wine Crianza D.O. Navarra', desc: '' },
+  'vin-rosado': { name: 'Rosé Wine D.O. Navarra', desc: '' },
+  'vin-blanco': { name: 'White Wine D.O. Navarra', desc: '' },
+  'vin-txakoli': { name: 'Txakoli White Wine from Getaria', desc: '' },
+};
 
 const RAW_INITIAL_PRODUCTS = [
   // 1. FRITOS / FRITOAK

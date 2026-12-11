@@ -28,10 +28,10 @@ export const ADMIN_ALLOWED_EMAILS = [
   "mesondelanabarreriasf@gmail.com",
   "richitarazon@gmail.com",
   "richitarazona@gmail.com",
+  "jabiermeson@gmail.com",
+  "alfredodomenoibarrola@gmail.com",
+  "itziarpreciado7@gmail.com",
 ];
-
-// Contraseña de acceso al Panel de Administración (cámbiala aquí cuando quieras)
-export const ADMIN_PASSWORD = "123";
 
 // URL del botón "Deja tu reseña en Google" en la pantalla inicial
 // Pega aquí tu enlace directo de reseñas de Google (ej: https://g.page/r/.../review)
