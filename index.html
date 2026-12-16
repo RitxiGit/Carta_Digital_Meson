@@ -93,13 +93,6 @@
     };
   </script>
   <style>
-    @font-face {
-      font-family: 'Vasca';
-      src: url('./Vasca.ttf') format('truetype');
-      font-weight: 100 900;
-      font-style: normal;
-      font-display: swap;
-    }
     html {
       scroll-behavior: smooth;
       background-color: #0b0b0b;
@@ -168,8 +161,8 @@
           <img src="./logo-meson.png" alt="Logo Mesón de la Nabarrería" class="h-9 sm:h-14 md:h-16 w-auto object-contain shrink-0" />
         </div>
         <div class="flex flex-col items-center justify-center leading-tight text-center px-1">
-          <span class="text-white uppercase font-extrabold tracking-tight whitespace-nowrap" style="font-family: 'Vasca', 'Syne', sans-serif; font-size: clamp(10.5px, 3.2vw, 20px);">Meson de la</span>
-          <span class="text-white uppercase font-extrabold tracking-tight whitespace-nowrap" style="font-family: 'Vasca', 'Syne', sans-serif; font-size: clamp(10.5px, 3.2vw, 20px);">Nabarreria</span>
+          <span class="text-white uppercase font-extrabold tracking-tight whitespace-nowrap" style="font-family: 'Syne', sans-serif; font-size: clamp(10.5px, 3.2vw, 20px);">Meson de la</span>
+          <span class="text-white uppercase font-extrabold tracking-tight whitespace-nowrap" style="font-family: 'Syne', sans-serif; font-size: clamp(10.5px, 3.2vw, 20px);">Nabarreria</span>
         </div>
         <div class="flex items-center justify-end min-w-0">
           <button type="button" data-action="open-admin" class="shrink-0 whitespace-nowrap h-7 sm:h-10 inline-flex items-center gap-1 sm:gap-2 px-2 sm:px-4 rounded-full bg-[#141414] border border-[#2e2e2e] hover:border-[#DC2626] hover:bg-[#1a1212] text-white font-label-md text-[10.5px] sm:text-sm font-semibold active:scale-95 transition-all shadow-md">
@@ -181,66 +174,105 @@
       </div>
     </header>
 
-    <div class="flex-1 w-full px-4 md:px-8 max-w-3xl mx-auto flex flex-col items-center justify-evenly sm:justify-center gap-3 sm:gap-8 py-2 sm:py-8 text-center">
-      <div class="space-y-1.5 sm:space-y-3 flex flex-col items-center text-center max-w-2xl mx-auto">
-        <span class="font-label-md text-[10.5px] sm:text-sm text-[#DC2626] font-bold uppercase tracking-wider">
-          Carta Digital · Karta Digitala · Digital Menu
-        </span>
-        <h1 class="font-extrabold uppercase tracking-tight text-white leading-[1.05] flex flex-col items-center text-center mx-auto" style="font-family: 'Vasca', 'Syne', sans-serif; font-size: clamp(27px, 7.2vw, 54px);">
-          <span class="whitespace-nowrap">Meson de la</span>
-          <span class="whitespace-nowrap">Nabarreria</span>
-        </h1>
-      </div>
-
-      <div class="w-full max-w-3xl mx-auto flex flex-col gap-3 sm:gap-8">
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-3.5 w-full">
-          <button type="button" data-select-lang="es" class="group text-left px-3.5 py-2.5 sm:p-4 rounded-DEFAULT bg-[#141414] border border-[#2e2e2e] hover:border-[#DC2626] hover:shadow-[0_0_20px_rgba(220,38,38,0.25)] active:scale-[0.98] transition-all duration-150 flex flex-col justify-center sm:justify-start gap-0.5 sm:gap-2 w-full">
-            <div class="flex items-center justify-between gap-2 w-full">
-              <h2 class="font-headline-sm text-sm sm:text-base text-white uppercase tracking-tight font-bold whitespace-nowrap">Ver la Carta</h2>
-              <span class="material-symbols-outlined text-[18px] sm:text-[20px] text-[#DC2626] group-hover:translate-x-0.5 transition-transform shrink-0">arrow_forward</span>
-            </div>
-            <p class="font-body-sm text-[11.5px] sm:text-xs text-[#eaeae6]/75 leading-snug">Fritos, raciones, ensaladas, bocatas, postres y vinos.</p>
-          </button>
-
-          <button type="button" data-select-lang="eu" class="group text-left px-3.5 py-2.5 sm:p-4 rounded-DEFAULT bg-[#141414] border border-[#2e2e2e] hover:border-[#DC2626] hover:shadow-[0_0_20px_rgba(220,38,38,0.25)] active:scale-[0.98] transition-all duration-150 flex flex-col justify-center sm:justify-start gap-0.5 sm:gap-2 w-full">
-            <div class="flex items-center justify-between gap-2 w-full">
-              <h2 class="font-headline-sm text-sm sm:text-base text-white uppercase tracking-tight font-bold whitespace-nowrap">Ikusi Karta</h2>
-              <span class="material-symbols-outlined text-[18px] sm:text-[20px] text-[#DC2626] group-hover:translate-x-0.5 transition-transform shrink-0">arrow_forward</span>
-            </div>
-            <p class="font-body-sm text-[11.5px] sm:text-xs text-[#eaeae6]/75 leading-snug">Fritoak, bestelakoak, entsaladak, bokatak, postreak eta ardoak.</p>
-          </button>
-
-          <button type="button" data-select-lang="en" class="group text-left px-3.5 py-2.5 sm:p-4 rounded-DEFAULT bg-[#141414] border border-[#2e2e2e] hover:border-[#DC2626] hover:shadow-[0_0_20px_rgba(220,38,38,0.25)] active:scale-[0.98] transition-all duration-150 flex flex-col justify-center sm:justify-start gap-0.5 sm:gap-2 w-full">
-            <div class="flex items-center justify-between gap-2 w-full">
-              <h2 class="font-headline-sm text-sm sm:text-base text-white uppercase tracking-tight font-bold whitespace-nowrap">View Menu</h2>
-              <span class="material-symbols-outlined text-[18px] sm:text-[20px] text-[#DC2626] group-hover:translate-x-0.5 transition-transform shrink-0">arrow_forward</span>
-            </div>
-            <p class="font-body-sm text-[11.5px] sm:text-xs text-[#eaeae6]/75 leading-snug">Pintxos, sharing plates, salads, sandwiches, desserts & wines.</p>
-          </button>
+    <div class="relative flex-1 w-full flex flex-col sm:bg-[radial-gradient(ellipse_at_top,rgba(220,38,38,0.10)_0%,rgba(11,11,11,0)_60%)]">
+      <div class="flex-1 w-full px-4 sm:px-8 md:px-10 lg:px-12 max-w-3xl sm:max-w-4xl lg:max-w-6xl xl:max-w-7xl mx-auto flex flex-col items-center justify-between gap-4 sm:gap-6 lg:gap-5 xl:gap-8 pt-4 pb-4 sm:py-7 lg:py-5 xl:py-9 text-center">
+        <div class="space-y-1.5 sm:space-y-2.5 xl:space-y-3 flex flex-col items-center text-center w-full max-w-2xl lg:max-w-5xl mx-auto shrink-0">
+          <span class="font-label-md text-[10.5px] sm:text-xs md:text-sm xl:text-base text-[#DC2626] font-bold uppercase tracking-wider sm:tracking-[0.22em]">
+            Carta Digital · Karta Digitala · Digital Menu
+          </span>
+          <h1 class="font-extrabold uppercase tracking-tight text-white leading-[1.05] sm:leading-[0.94] flex flex-col items-center text-center mx-auto text-[length:clamp(27px,7.2vw,46px)] sm:text-[length:clamp(46px,min(7vw,9.2vh),94px)]" style="font-family: 'Syne', sans-serif;">
+            <span class="whitespace-nowrap">Meson de la</span>
+            <span class="whitespace-nowrap">Nabarreria</span>
+          </h1>
+          <p class="hidden sm:block font-body-md text-sm md:text-base xl:text-lg text-[#EAEAE6]/75 max-w-xl lg:max-w-3xl leading-relaxed pt-0.5">
+            Barra tradicional, fritos, bocatas y cocina casera en el corazón de la Alde Zaharra de Iruñea.
+          </p>
         </div>
 
-        <div class="grid grid-cols-2 gap-2.5 sm:gap-4 w-full">
-          <a id="google-review-btn" href="https://www.google.com/maps/search/?api=1&query=Meson+de+la+Nabarreria+Pamplona" target="_blank" rel="noopener noreferrer" class="min-w-0 w-full h-10 sm:h-11 inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-4 rounded-full bg-[#141414] border border-[#2e2e2e] hover:border-[#DC2626] text-[#eaeae6] hover:text-white font-label-sm active:scale-95 transition-all whitespace-nowrap overflow-hidden" style="font-size: clamp(9.5px, 2.7vw, 12px);">
-            <span class="material-symbols-outlined text-[13px] sm:text-[15px] text-[#ffb95f] shrink-0" style="font-variation-settings: 'FILL' 1;">star</span>
-            <span class="truncate">Deja tu reseña</span>
-            <span class="hidden sm:inline material-symbols-outlined text-[13px] text-[#eaeae6]/60 shrink-0">open_in_new</span>
-          </a>
-          <button id="pwa-install-btn" type="button" data-pwa-install class="min-w-0 w-full h-10 sm:h-11 inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-4 rounded-full bg-[#141414] border border-[#DC2626]/70 hover:border-[#DC2626] hover:bg-[#DC2626]/15 text-white font-label-sm active:scale-95 transition-all whitespace-nowrap overflow-hidden" style="font-size: clamp(9.5px, 2.7vw, 12px);">
-            <span class="material-symbols-outlined text-[14px] sm:text-[16px] text-[#DC2626] shrink-0">install_mobile</span>
-            <span class="truncate">Acceso directo móvil</span>
-          </button>
+        <div class="w-full max-w-3xl sm:max-w-none mx-auto flex-1 flex flex-col justify-between gap-4 sm:gap-5 xl:gap-7 min-h-0">
+          <div class="grid grid-cols-1 grid-rows-3 lg:grid-rows-1 lg:grid-cols-3 gap-2.5 sm:gap-4 lg:gap-5 xl:gap-6 w-full flex-1 lg:max-h-[400px] xl:max-h-[440px] lg:my-auto">
+            <button type="button" data-select-lang="es" class="group text-left px-4 py-3.5 sm:px-8 sm:py-6 md:px-10 md:py-7 lg:p-6 xl:p-9 rounded-DEFAULT rounded bg-[#141414] bg-gradient-to-b from-[#191919] to-[#121212] border border-[#2e2e2e] hover:border-[#DC2626] active:border-[#DC2626] hover:from-[#221515] hover:to-[#151111] active:from-[#221515] active:to-[#151111] hover:-translate-y-1 active:translate-y-0 hover:shadow-[0_20px_48px_rgba(0,0,0,0.6),0_0_24px_rgba(220,38,38,0.2)] active:scale-[0.98] transition-all duration-200 flex flex-row items-center justify-between lg:flex-col lg:items-stretch lg:justify-between gap-3.5 sm:gap-6 lg:gap-4 w-full h-full min-h-[72px] sm:min-h-[116px] lg:min-h-[210px]">
+              <div class="hidden lg:flex items-center justify-between w-full shrink-0" aria-hidden="true">
+                <span class="w-10 xl:w-12 h-1 rounded-full bg-[#DC2626] group-hover:w-16 xl:group-hover:w-20 group-active:w-16 xl:group-active:w-20 transition-all duration-300"></span>
+                <span class="inline-flex items-center justify-center w-11 h-11 xl:w-14 xl:h-14 rounded-full bg-[#DC2626]/15 border border-[#DC2626]/45 group-hover:bg-[#DC2626] group-hover:border-[#DC2626] group-active:bg-[#DC2626] group-active:border-[#DC2626] transition-colors shrink-0">
+                  <span class="material-symbols-outlined text-[22px] xl:text-[26px] text-[#DC2626] group-hover:text-white group-active:text-white group-hover:translate-x-0.5 group-active:translate-x-0.5 transition-all">arrow_forward</span>
+                </span>
+              </div>
+              <div class="flex-1 lg:flex-none flex flex-col gap-1 sm:gap-2 xl:gap-3 min-w-0">
+                <span class="block lg:hidden w-8 sm:w-9 h-1 rounded-full bg-[#DC2626] mb-0.5 group-hover:w-12 sm:group-hover:w-14 group-active:w-12 sm:group-active:w-14 transition-all duration-300" aria-hidden="true"></span>
+                <h2 class="font-headline-sm text-[18px] sm:text-[28px] md:text-[34px] lg:text-[32px] xl:text-[42px] text-white uppercase tracking-tight font-extrabold leading-tight lg:leading-[0.96]"><span class="lg:block">Ver la</span> Carta</h2>
+                <p class="font-body-sm text-[13px] sm:text-sm md:text-base lg:text-[15px] xl:text-[17px] text-[#eaeae6]/80 leading-snug sm:leading-relaxed">Fritos, raciones, ensaladas, bocatas, postres y vinos.</p>
+              </div>
+              <span class="inline-flex lg:hidden items-center justify-center w-11 h-11 sm:w-14 sm:h-14 md:w-16 md:h-16 rounded-full bg-[#DC2626]/15 border border-[#DC2626]/45 group-hover:bg-[#DC2626] group-hover:border-[#DC2626] group-active:bg-[#DC2626] group-active:border-[#DC2626] transition-colors shrink-0" aria-hidden="true">
+                <span class="material-symbols-outlined text-[21px] sm:text-[26px] md:text-[28px] text-[#DC2626] group-hover:text-white group-active:text-white group-hover:translate-x-0.5 group-active:translate-x-0.5 transition-all">arrow_forward</span>
+              </span>
+            </button>
+
+            <button type="button" data-select-lang="eu" class="group text-left px-4 py-3.5 sm:px-8 sm:py-6 md:px-10 md:py-7 lg:p-6 xl:p-9 rounded-DEFAULT rounded bg-[#141414] bg-gradient-to-b from-[#191919] to-[#121212] border border-[#2e2e2e] hover:border-[#DC2626] active:border-[#DC2626] hover:from-[#221515] hover:to-[#151111] active:from-[#221515] active:to-[#151111] hover:-translate-y-1 active:translate-y-0 hover:shadow-[0_20px_48px_rgba(0,0,0,0.6),0_0_24px_rgba(220,38,38,0.2)] active:scale-[0.98] transition-all duration-200 flex flex-row items-center justify-between lg:flex-col lg:items-stretch lg:justify-between gap-3.5 sm:gap-6 lg:gap-4 w-full h-full min-h-[72px] sm:min-h-[116px] lg:min-h-[210px]">
+              <div class="hidden lg:flex items-center justify-between w-full shrink-0" aria-hidden="true">
+                <span class="w-10 xl:w-12 h-1 rounded-full bg-[#DC2626] group-hover:w-16 xl:group-hover:w-20 group-active:w-16 xl:group-active:w-20 transition-all duration-300"></span>
+                <span class="inline-flex items-center justify-center w-11 h-11 xl:w-14 xl:h-14 rounded-full bg-[#DC2626]/15 border border-[#DC2626]/45 group-hover:bg-[#DC2626] group-hover:border-[#DC2626] group-active:bg-[#DC2626] group-active:border-[#DC2626] transition-colors shrink-0">
+                  <span class="material-symbols-outlined text-[22px] xl:text-[26px] text-[#DC2626] group-hover:text-white group-active:text-white group-hover:translate-x-0.5 group-active:translate-x-0.5 transition-all">arrow_forward</span>
+                </span>
+              </div>
+              <div class="flex-1 lg:flex-none flex flex-col gap-1 sm:gap-2 xl:gap-3 min-w-0">
+                <span class="block lg:hidden w-8 sm:w-9 h-1 rounded-full bg-[#DC2626] mb-0.5 group-hover:w-12 sm:group-hover:w-14 group-active:w-12 sm:group-active:w-14 transition-all duration-300" aria-hidden="true"></span>
+                <h2 class="font-headline-sm text-[18px] sm:text-[28px] md:text-[34px] lg:text-[32px] xl:text-[42px] text-white uppercase tracking-tight font-extrabold leading-tight lg:leading-[0.96]"><span class="lg:block">Ikusi</span> Karta</h2>
+                <p class="font-body-sm text-[13px] sm:text-sm md:text-base lg:text-[15px] xl:text-[17px] text-[#eaeae6]/80 leading-snug sm:leading-relaxed">Fritoak, bestelakoak, entsaladak, bokatak, postreak eta ardoak.</p>
+              </div>
+              <span class="inline-flex lg:hidden items-center justify-center w-11 h-11 sm:w-14 sm:h-14 md:w-16 md:h-16 rounded-full bg-[#DC2626]/15 border border-[#DC2626]/45 group-hover:bg-[#DC2626] group-hover:border-[#DC2626] group-active:bg-[#DC2626] group-active:border-[#DC2626] transition-colors shrink-0" aria-hidden="true">
+                <span class="material-symbols-outlined text-[21px] sm:text-[26px] md:text-[28px] text-[#DC2626] group-hover:text-white group-active:text-white group-hover:translate-x-0.5 group-active:translate-x-0.5 transition-all">arrow_forward</span>
+              </span>
+            </button>
+
+            <button type="button" data-select-lang="en" class="group text-left px-4 py-3.5 sm:px-8 sm:py-6 md:px-10 md:py-7 lg:p-6 xl:p-9 rounded-DEFAULT rounded bg-[#141414] bg-gradient-to-b from-[#191919] to-[#121212] border border-[#2e2e2e] hover:border-[#DC2626] active:border-[#DC2626] hover:from-[#221515] hover:to-[#151111] active:from-[#221515] active:to-[#151111] hover:-translate-y-1 active:translate-y-0 hover:shadow-[0_20px_48px_rgba(0,0,0,0.6),0_0_24px_rgba(220,38,38,0.2)] active:scale-[0.98] transition-all duration-200 flex flex-row items-center justify-between lg:flex-col lg:items-stretch lg:justify-between gap-3.5 sm:gap-6 lg:gap-4 w-full h-full min-h-[72px] sm:min-h-[116px] lg:min-h-[210px]">
+              <div class="hidden lg:flex items-center justify-between w-full shrink-0" aria-hidden="true">
+                <span class="w-10 xl:w-12 h-1 rounded-full bg-[#DC2626] group-hover:w-16 xl:group-hover:w-20 group-active:w-16 xl:group-active:w-20 transition-all duration-300"></span>
+                <span class="inline-flex items-center justify-center w-11 h-11 xl:w-14 xl:h-14 rounded-full bg-[#DC2626]/15 border border-[#DC2626]/45 group-hover:bg-[#DC2626] group-hover:border-[#DC2626] group-active:bg-[#DC2626] group-active:border-[#DC2626] transition-colors shrink-0">
+                  <span class="material-symbols-outlined text-[22px] xl:text-[26px] text-[#DC2626] group-hover:text-white group-active:text-white group-hover:translate-x-0.5 group-active:translate-x-0.5 transition-all">arrow_forward</span>
+                </span>
+              </div>
+              <div class="flex-1 lg:flex-none flex flex-col gap-1 sm:gap-2 xl:gap-3 min-w-0">
+                <span class="block lg:hidden w-8 sm:w-9 h-1 rounded-full bg-[#DC2626] mb-0.5 group-hover:w-12 sm:group-hover:w-14 group-active:w-12 sm:group-active:w-14 transition-all duration-300" aria-hidden="true"></span>
+                <h2 class="font-headline-sm text-[18px] sm:text-[28px] md:text-[34px] lg:text-[32px] xl:text-[42px] text-white uppercase tracking-tight font-extrabold leading-tight lg:leading-[0.96]"><span class="lg:block">View</span> Menu</h2>
+                <p class="font-body-sm text-[13px] sm:text-sm md:text-base lg:text-[15px] xl:text-[17px] text-[#eaeae6]/80 leading-snug sm:leading-relaxed">Pintxos, sharing plates, salads, sandwiches, desserts & wines.</p>
+              </div>
+              <span class="inline-flex lg:hidden items-center justify-center w-11 h-11 sm:w-14 sm:h-14 md:w-16 md:h-16 rounded-full bg-[#DC2626]/15 border border-[#DC2626]/45 group-hover:bg-[#DC2626] group-hover:border-[#DC2626] group-active:bg-[#DC2626] group-active:border-[#DC2626] transition-colors shrink-0" aria-hidden="true">
+                <span class="material-symbols-outlined text-[21px] sm:text-[26px] md:text-[28px] text-[#DC2626] group-hover:text-white group-active:text-white group-hover:translate-x-0.5 group-active:translate-x-0.5 transition-all">arrow_forward</span>
+              </span>
+            </button>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5 sm:gap-4 lg:gap-5 w-full lg:max-w-3xl xl:max-w-4xl sm:mx-auto shrink-0">
+            <a id="google-review-btn" href="https://www.google.com/maps/search/?api=1&query=Meson+de+la+Nabarreria+Pamplona" target="_blank" rel="noopener noreferrer" class="min-w-0 w-full h-10 sm:h-12 md:h-14 inline-flex items-center justify-center gap-1.5 sm:gap-2.5 px-2.5 sm:px-6 rounded-full bg-[#141414] border border-[#2e2e2e] hover:border-[#DC2626] text-[#eaeae6] hover:text-white font-label-sm sm:font-semibold active:scale-95 transition-all whitespace-nowrap overflow-hidden text-[length:clamp(9.5px,2.7vw,12px)] sm:text-sm md:text-[15px] xl:text-base">
+              <span class="material-symbols-outlined text-[13px] sm:text-[18px] xl:text-[20px] text-[#ffb95f] shrink-0" style="font-variation-settings: 'FILL' 1;">star</span>
+              <span class="truncate">Deja tu reseña</span>
+              <span class="hidden sm:inline material-symbols-outlined text-[15px] text-[#eaeae6]/60 shrink-0">open_in_new</span>
+            </a>
+            <button id="pwa-install-btn" type="button" data-pwa-install class="min-w-0 w-full h-10 sm:h-12 md:h-14 inline-flex items-center justify-center gap-1.5 sm:gap-2.5 px-2.5 sm:px-6 rounded-full bg-[#141414] border border-[#DC2626]/70 hover:border-[#DC2626] hover:bg-[#DC2626]/20 text-white font-label-sm sm:font-semibold active:scale-95 transition-all whitespace-nowrap overflow-hidden text-[length:clamp(9.5px,2.7vw,12px)] sm:text-sm md:text-[15px] xl:text-base">
+              <span class="material-symbols-outlined text-[14px] sm:text-[19px] xl:text-[21px] text-[#DC2626] shrink-0">install_mobile</span>
+              <span class="truncate">Acceso directo móvil</span>
+            </button>
+          </div>
         </div>
       </div>
     </div>
 
-    <footer class="w-full max-w-3xl mx-auto px-4 md:px-8 pt-2.5 pb-4 sm:pt-3.5 sm:pb-6 border-t border-[#222222]/80 flex flex-col items-center justify-center gap-1 text-center shrink-0">
-      <p class="font-label-bilingual text-[10px] sm:text-xs text-[#DC2626] uppercase tracking-wider sm:tracking-widest font-semibold leading-snug">
-        ALDE ZAHARRA, CALLE NABARRERÍA 15, IRUÑEA
-      </p>
-      <div id="home-hours-text" class="font-label-md text-[10px] sm:text-xs text-[#eaeae6] text-center w-full font-medium tracking-wide space-y-0.5 leading-tight">
-        <p class="text-[#DC2626] font-bold uppercase tracking-wider">HORARIO DE COCINA:</p>
-        <p><strong class="text-white">Mediodía:</strong> Hasta 15:30h</p>
-        <p><strong class="text-white">Tarde:</strong> Dom-Mié hasta 22:00h · Jue-Sáb hasta 23:00h</p>
+    <footer class="w-full bg-[#0B0B0B] sm:bg-[#101010] border-t border-[#222222]/80 sm:border-[#242424] shrink-0">
+      <div class="w-full max-w-3xl sm:max-w-4xl lg:max-w-6xl xl:max-w-7xl mx-auto px-4 sm:px-8 md:px-10 lg:px-12 pt-2.5 pb-4 sm:py-4 xl:py-5 flex flex-col sm:flex-row items-center sm:justify-between gap-1 sm:gap-6 text-center sm:text-left">
+        <div class="flex flex-col items-center sm:items-start gap-0.5">
+          <p class="font-label-bilingual text-[10px] sm:text-xs md:text-sm text-[#DC2626] uppercase tracking-wider sm:tracking-widest font-semibold leading-snug">
+            ALDE ZAHARRA, CALLE NABARRERÍA 15, IRUÑEA
+          </p>
+          <p class="hidden sm:block font-body-sm text-xs md:text-sm text-[#eaeae6]/70">
+            Casco Antiguo · Pamplona / Iruñea
+          </p>
+        </div>
+        <div id="home-hours-text" class="font-label-md text-[10px] sm:text-xs md:text-sm text-[#eaeae6] text-center sm:text-right w-full sm:w-auto font-medium tracking-wide space-y-0.5 leading-tight">
+          <p class="text-[#DC2626] font-bold uppercase tracking-wider">HORARIO DE COCINA:</p>
+          <p><strong class="text-white">Mediodía:</strong> Hasta 15:30h</p>
+          <p><strong class="text-white">Tarde:</strong> Dom-Mié hasta 22:00h · Jue-Sáb hasta 23:00h</p>
+        </div>
       </div>
     </footer>
   </section>
@@ -259,8 +291,8 @@
           <img src="./logo-meson.png" alt="Logo Mesón de la Nabarrería" class="h-9 sm:h-14 md:h-16 w-auto object-contain shrink-0" />
         </div>
         <div class="flex flex-col items-center justify-center leading-tight text-center px-1">
-          <span class="text-white uppercase font-extrabold tracking-tight whitespace-nowrap" style="font-family: 'Vasca', 'Syne', sans-serif; font-size: clamp(10.5px, 3.2vw, 20px);">Meson de la</span>
-          <span class="text-white uppercase font-extrabold tracking-tight whitespace-nowrap" style="font-family: 'Vasca', 'Syne', sans-serif; font-size: clamp(10.5px, 3.2vw, 20px);">Nabarreria</span>
+          <span class="text-white uppercase font-extrabold tracking-tight whitespace-nowrap" style="font-family: 'Syne', sans-serif; font-size: clamp(10.5px, 3.2vw, 20px);">Meson de la</span>
+          <span class="text-white uppercase font-extrabold tracking-tight whitespace-nowrap" style="font-family: 'Syne', sans-serif; font-size: clamp(10.5px, 3.2vw, 20px);">Nabarreria</span>
         </div>
         <div class="flex items-center justify-end min-w-0">
           <div id="menu-lang-dropdown" class="relative shrink-0" data-lang-dropdown>
@@ -345,8 +377,8 @@
             <img src="./logo-meson.png" alt="Logo Mesón de la Nabarrería" class="h-9 sm:h-14 md:h-16 w-auto object-contain shrink-0" />
           </div>
           <div class="flex flex-col items-center justify-center leading-tight text-center px-1">
-            <span class="text-white uppercase font-extrabold tracking-tight whitespace-nowrap" style="font-family: 'Vasca', 'Syne', sans-serif; font-size: clamp(10.5px, 3.2vw, 20px);">Meson de la</span>
-            <span class="text-white uppercase font-extrabold tracking-tight whitespace-nowrap" style="font-family: 'Vasca', 'Syne', sans-serif; font-size: clamp(10.5px, 3.2vw, 20px);">Nabarreria</span>
+            <span class="text-white uppercase font-extrabold tracking-tight whitespace-nowrap" style="font-family: 'Syne', sans-serif; font-size: clamp(10.5px, 3.2vw, 20px);">Meson de la</span>
+            <span class="text-white uppercase font-extrabold tracking-tight whitespace-nowrap" style="font-family: 'Syne', sans-serif; font-size: clamp(10.5px, 3.2vw, 20px);">Nabarreria</span>
           </div>
           <div class="flex items-center justify-end min-w-0">
             <div id="order-lang-dropdown" class="relative shrink-0" data-lang-dropdown>
@@ -439,8 +471,8 @@
             <img src="./logo-meson.png" alt="Logo Mesón de la Nabarrería" class="h-9 sm:h-14 md:h-16 w-auto object-contain shrink-0" />
           </div>
           <div class="flex flex-col items-center justify-center leading-tight text-center px-1">
-            <span class="text-white uppercase font-extrabold tracking-tight whitespace-nowrap" style="font-family: 'Vasca', 'Syne', sans-serif; font-size: clamp(10.5px, 3.2vw, 20px);">Meson de la</span>
-            <span class="text-white uppercase font-extrabold tracking-tight whitespace-nowrap" style="font-family: 'Vasca', 'Syne', sans-serif; font-size: clamp(10.5px, 3.2vw, 20px);">Nabarreria</span>
+            <span class="text-white uppercase font-extrabold tracking-tight whitespace-nowrap" style="font-family: 'Syne', sans-serif; font-size: clamp(10.5px, 3.2vw, 20px);">Meson de la</span>
+            <span class="text-white uppercase font-extrabold tracking-tight whitespace-nowrap" style="font-family: 'Syne', sans-serif; font-size: clamp(10.5px, 3.2vw, 20px);">Nabarreria</span>
           </div>
           <div class="flex items-center justify-end min-w-0">
             <span class="shrink-0 h-7 sm:h-10 inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-4 rounded-full bg-[#141414] border border-[#2e2e2e] text-[#DC2626] font-label-md text-[10.5px] sm:text-sm font-semibold shadow-md">
@@ -491,8 +523,8 @@
             <img src="./logo-meson.png" alt="Logo Mesón de la Nabarrería" class="h-9 sm:h-14 md:h-16 w-auto object-contain shrink-0" />
           </div>
           <div class="flex flex-col items-center justify-center leading-tight text-center px-1">
-            <span class="text-white uppercase font-extrabold tracking-tight whitespace-nowrap" style="font-family: 'Vasca', 'Syne', sans-serif; font-size: clamp(10.5px, 3.2vw, 20px);">Meson de la</span>
-            <span class="text-white uppercase font-extrabold tracking-tight whitespace-nowrap" style="font-family: 'Vasca', 'Syne', sans-serif; font-size: clamp(10.5px, 3.2vw, 20px);">Nabarreria</span>
+            <span class="text-white uppercase font-extrabold tracking-tight whitespace-nowrap" style="font-family: 'Syne', sans-serif; font-size: clamp(10.5px, 3.2vw, 20px);">Meson de la</span>
+            <span class="text-white uppercase font-extrabold tracking-tight whitespace-nowrap" style="font-family: 'Syne', sans-serif; font-size: clamp(10.5px, 3.2vw, 20px);">Nabarreria</span>
           </div>
           <div class="flex items-center justify-end min-w-0">
             <button id="admin-logout-btn" type="button" class="shrink-0 h-8 sm:h-10 flex items-center gap-1.5 px-3 sm:px-4 rounded-full border border-[#2e2e2e] bg-[#141414] text-white font-label-md text-xs sm:text-sm hover:border-[#DC2626] hover:bg-[#DC2626]/10 active:scale-95 transition-all duration-150 whitespace-nowrap shadow-md">
